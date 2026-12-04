@@ -1,0 +1,167 @@
+{
+ "name": "head_neck",
+ "parts": 41,
+ "valid": true,
+ "mass_g": 1270.0,
+ "com_mm": [
+  -1.8,
+  0.4,
+  48.3
+ ],
+ "bbox_mm": [
+  211.4,
+  151.5,
+  327.0
+ ],
+ "build_s": 110.4,
+ "largest_parts_bbox": [
+  [
+   "cranium_rear",
+   [
+    134.6,
+    151.5,
+    215.0
+   ],
+   182.3
+  ],
+  [
+   "face_plate",
+   [
+    76.7,
+    144.1,
+    158.8
+   ],
+   142.5
+  ],
+  [
+   "jaw",
+   [
+    89.0,
+    143.8,
+    81.0
+   ],
+   59.5
+  ],
+  [
+   "head_mount",
+   [
+    70.0,
+    128.0,
+    37.4
+   ],
+   47.4
+  ],
+  [
+   "neck_pitch_stage",
+   [
+    50.0,
+    40.0,
+    126.0
+   ],
+   121.2
+  ],
+  [
+   "neck_base",
+   [
+    120.0,
+    120.0,
+    46.0
+   ],
+   94.5
+  ]
+ ],
+ "printed_pla_solid_g": 999.5,
+ "detail": {
+  "detail_score": 88.78,
+  "detail_distinct_parts": 28.0,
+  "detail_face_count": 907.0,
+  "detail_round_chamfer_faces": 151.0,
+  "detail_round_chamfer_ratio": 0.1665,
+  "detail_curved_face_ratio": 0.4234,
+  "detail_hole_count": 0.0,
+  "detail_material_count": 5.0,
+  "detail_slab_count": 0.0,
+  "detail_slab_fraction": 0.0,
+  "detail_near_slab_count": 5.0,
+  "detail_bbox_fill_mean": 0.5516
+ },
+ "joint_metrics": {
+  "assembly_connected_components": 1.0,
+  "joint_count": 10.0,
+  "joint_pin_engaged": 10.0,
+  "joint_pin_missing": 0.0,
+  "fused_joint_count": 0.0,
+  "joint_clearance_min_mm": 0.2,
+  "joint_clearance_max_mm": 0.8
+ },
+ "joint_metrics_s": 184.3,
+ "rest_interference_pairs": [],
+ "rest_interference_s": 29.5,
+ "poses": {
+  "neutral": {
+   "q": {},
+   "interference": []
+  },
+  "look_left_up": {
+   "q": {
+    "neck_yaw": 45,
+    "neck_pitch": -15,
+    "eye_L_yaw": 20,
+    "eye_R_yaw": 20,
+    "eye_L_pitch": -15,
+    "eye_R_pitch": -15
+   },
+   "interference": []
+  },
+  "head_tilt": {
+   "q": {
+    "neck_roll": 6,
+    "neck_pitch": 15
+   },
+   "interference": []
+  },
+  "jaw_open": {
+   "q": {
+    "jaw": 8
+   },
+   "interference": []
+  },
+  "blink": {
+   "q": {
+    "eye_L_upper_lid": 40,
+    "eye_R_upper_lid": 40
+   },
+   "interference": []
+  },
+  "wide_eyes": {
+   "q": {
+    "eye_L_upper_lid": -8,
+    "eye_R_upper_lid": -8
+   },
+   "interference": []
+  },
+  "extremes": {
+   "q": {
+    "neck_yaw": 80,
+    "neck_pitch": 30,
+    "neck_roll": 6,
+    "jaw": 8
+   },
+   "interference": []
+  }
+ },
+ "bed_oversize_parts": [],
+ "extra": {
+  "constants": {
+   "XN": -10.0,
+   "ZPT": -12.0,
+   "ZR": 80.0,
+   "XJ": 4.0,
+   "ZJ": 84.0,
+   "XE": 57.534884788707785,
+   "YE": 36.0,
+   "ZE": 122.0,
+   "eye_radius": 14.0
+  }
+ }
+}

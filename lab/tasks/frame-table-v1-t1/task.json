@@ -1,0 +1,205 @@
+{
+ "id": "frame-table-v1-t1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference is hand-authored by us (4 diagonal braces). CAVEATS: section properties are typical catalogue values (assumed), bracket stiffness is an assumed value, joints are idealised, analysis is linear beam theory (no local buckling, no connection capacity, no fatigue); results are SIMULATED. A 'rigid' request on a T-slot member is treated as a bracket joint.",
+ "derivation": {
+  "reference_metrics": {
+   "bbox_x_mm": 820.1688,
+   "bbox_y_mm": 528.824,
+   "bbox_z_mm": 710.0,
+   "frame_mass_g": 6077.2515,
+   "member_count": 20.0,
+   "frame_total_length_mm": 11846.4942,
+   "frame_max_deflection_mm@F1": 0.6305,
+   "frame_max_stress_mpa@F1": 6.6904,
+   "frame_sf@F1": 21.6728,
+   "frame_buckling_factor@F1": 316.1163,
+   "frame_first_mode_hz@F1": 40.9385,
+   "frame_max_deflection_mm@F2": 0.0106,
+   "frame_max_stress_mpa@F2": 0.3513,
+   "frame_sf@F2": 412.7966,
+   "frame_buckling_factor@F2": 287.3005,
+   "frame_first_mode_hz@F2": 40.9413
+  },
+  "slack": "mass x1.15"
+ },
+ "reference": {
+  "id": "frametable-ref",
+  "name": "hand-authored braced workbench frame",
+  "urls": [],
+  "files": [
+   "frametable/ref_frame.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a workbench frame from 2020 T-slot aluminium extrusion (or a heavier T-slot series if you can afford the mass) as a STRUCTURAL FRAME: call set_frame with nodes (centre lines, mm; X length, Y width, Z up), members and joints, check it with frame_check F1 and frame_check F2, call build for the solids (BOM and cut list are produced from it), then finish. The overall envelope must be 800-850 x 500-550 x 700-730 mm (it includes the profile width). The harness fixes the supports (all nodes on the lowest plane are pinned feet) and two load cases: F1 = 15 kg spread over the top rails plus the frame's own weight; F2 = a 100 N horizontal push in +X shared by the top nodes. T-slot members that are not continuous at a node are always connected through corner brackets whose rotational stiffness is an assumed catalogue value, so an unbraced frame is soft: brace it. Mass is limited.",
+  "material": "Al6063-T5",
+  "frame_note": "Z up; floor at z = 0. Nodes are member centre lines.",
+  "frame_cases": [
+   {
+    "id": "F1",
+    "supports": [
+     {
+      "axis": "z",
+      "side": "min",
+      "fix": "pinned"
+     }
+    ],
+    "loads": [
+     {
+      "axis": "z",
+      "side": "max",
+      "mass_kg": 15,
+      "mode": "line"
+     }
+    ],
+    "self_weight": true,
+    "description": "15 kg spread over the top rails, frame weight included, feet pinned"
+   },
+   {
+    "id": "F2",
+    "supports": [
+     {
+      "axis": "z",
+      "side": "min",
+      "fix": "pinned"
+     }
+    ],
+    "loads": [
+     {
+      "axis": "z",
+      "side": "max",
+      "force": [
+       100,
+       0,
+       0
+      ],
+      "mode": "nodes"
+     }
+    ],
+    "self_weight": false,
+    "description": "100 N horizontal push (+X) shared by the top nodes, feet pinned"
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "overall length (X) at least 800 mm",
+    "metric": "bbox_x_mm",
+    "comparator": ">=",
+    "target": 800.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "overall width (Y) at least 500 mm",
+    "metric": "bbox_y_mm",
+    "comparator": ">=",
+    "target": 500.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "overall height (Z) at least 700 mm",
+    "metric": "bbox_z_mm",
+    "comparator": ">=",
+    "target": 700.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "overall length (X) at most 850 mm",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 850.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "overall width (Y) at most 550 mm",
+    "metric": "bbox_y_mm",
+    "comparator": "<=",
+    "target": 550.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "overall height (Z) at most 730 mm",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 730.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "worst displacement under the 15 kg load (F1) at most (mm)",
+    "metric": "frame_max_deflection_mm@F1",
+    "comparator": "<=",
+    "target": 0.706115,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "safety factor on yield under the 15 kg load at least",
+    "metric": "frame_sf@F1",
+    "comparator": ">=",
+    "target": 3.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "column buckling factor under the 15 kg load at least",
+    "metric": "frame_buckling_factor@F1",
+    "comparator": ">=",
+    "target": 5.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "first natural frequency with the 15 kg load as lumped mass at least (Hz)",
+    "metric": "frame_first_mode_hz@F1",
+    "comparator": ">=",
+    "target": 30.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "worst displacement under the 100 N sideways push (F2) at most (mm)",
+    "metric": "frame_max_deflection_mm@F2",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R13",
+    "text": "frame mass at most 1.15x the reference (g)",
+    "metric": "frame_mass_g",
+    "comparator": "<=",
+    "target": 6381.11,
+    "tolerance": 0
+   }
+  ]
+ },
+ "transform": {
+  "kind": "tighten",
+  "targets": {
+   "R8": 0.706115,
+   "R13": 6381.11,
+   "R11": 30.0
+  }
+ },
+ "derived_from": {
+  "task": "frame-table-v1",
+  "sha256": "e764754be44833949a249770bce5b8cab081dd10af000dc378f723fa9c9033ba"
+ }
+}

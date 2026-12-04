@@ -1,0 +1,14 @@
+{
+ "bore_mm": 40.5,
+ "stroke_mm": 40,
+ "rod_length_mm": 70,
+ "cylinders": 4,
+ "pitch_mm": 50,
+ "firing_crank_angles_deg": [
+  0,
+  180,
+  180,
+  0
+ ],
+ "cam_to_crank_ratio": 0.5
+}

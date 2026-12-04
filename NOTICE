@@ -1,0 +1,11 @@
+Oresme
+Copyright 2026 The Oresme authors
+
+Licensing by component:
+  - Source code (src/, tests/, scripts/): Apache License 2.0 (see LICENSE).
+  - Data packs (knowledge/): Creative Commons Attribution 4.0 (see LICENSES/CC-BY-4.0.md).
+  - Hardware designs in registry/ and generated bundles: CERN-OHL-P-2.0 by default
+    (see LICENSES/CERN-OHL-P-2.0.md) unless a design's manifest.json declares otherwise.
+
+Third-party tools (KiCad, ngspice, PrusaSlicer, FreeCAD, build123d, etc.) are invoked
+or imported under their own licenses; none of their code is redistributed here.

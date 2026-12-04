@@ -1,0 +1,120 @@
+{
+ "id": "C2",
+ "title": "LED current-limiting resistor, 5 V / 330 ohm",
+ "source_url": "https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds/all",
+ "source_note": "Series-resistor rule R=(Vs-Vf)/If; typical red LED Vf 1.8-2.2 V -> If=8.5-9.7 mA (9.09 mA at Vf=2.0) (SparkFun LED tutorial; same in H&H 3rd ed. Sec 2.2)",
+ "published_spec": {
+  "led_current_mA_range_for_Vf_1.8_to_2.2V": [
+   8.48,
+   9.7
+  ],
+  "nominal_mA(Vf=2.0V)": 9.09
+ },
+ "circuit": {
+  "parts": [
+   {
+    "ref": "V1",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "5",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "330",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "D1",
+    "lib": "Device:LED",
+    "value": "",
+    "_pins": {
+     "1": [
+      "1",
+      "K",
+      "passive",
+      -3.81,
+      0.0,
+      0.0
+     ],
+     "2": [
+      "2",
+      "A",
+      "passive",
+      3.81,
+      0.0,
+      180.0
+     ]
+    }
+   }
+  ],
+  "nets": {
+   "VCC": [
+    "V1.1",
+    "R1.1"
+   ],
+   "N1": [
+    "R1.2",
+    "D1.2"
+   ],
+   "GND": [
+    "V1.2",
+    "D1.1"
+   ]
+  },
+  "power_flags": [
+   "GND",
+   "VCC"
+  ]
+ },
+ "analysis": [
+  ".op"
+ ],
+ "probes": {
+  "dc": [
+   "N1"
+  ],
+  "currents": [
+   "V1"
+  ]
+ },
+ "measured": {
+  "led_current_mA": 9.58432,
+  "led_vf_V": 1.837176
+ },
+ "contamination_risk": "high"
+}

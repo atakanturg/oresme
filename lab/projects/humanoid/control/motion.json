@@ -1,0 +1,14 @@
+{
+  "sample_period_s": 0.02,
+  "limits": {
+    "velocity_deg_s": {"shoulder_yaw":30, "shoulder_pitch":35, "elbow_pitch":45, "wrist_pitch":60},
+    "acceleration_deg_s2": {"shoulder_yaw":60, "shoulder_pitch":70, "elbow_pitch":90, "wrist_pitch":120},
+    "jerk_deg_s3": {"shoulder_yaw":300, "shoulder_pitch":350, "elbow_pitch":450, "wrist_pitch":600}
+  },
+  "waypoints": [
+    {"joints":{"shoulder_yaw":0, "shoulder_pitch":0, "elbow_pitch":0, "wrist_pitch":0}},
+    {"joints":{"shoulder_yaw":-20, "shoulder_pitch":25, "elbow_pitch":55, "wrist_pitch":-20}},
+    {"joints":{"shoulder_yaw":15, "shoulder_pitch":60, "elbow_pitch":80, "wrist_pitch":20}},
+    {"joints":{"shoulder_yaw":0, "shoulder_pitch":10, "elbow_pitch":30, "wrist_pitch":0}}
+  ]
+}

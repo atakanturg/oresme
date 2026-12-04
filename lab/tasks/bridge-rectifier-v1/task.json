@@ -1,0 +1,131 @@
+{
+ "id": "bridge-rectifier-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "medium",
+ "fairness_note": "Textbook reference built from standard design formulas and verified in simulation; not a manufacturer-published component set.",
+ "derivation": {
+  "reference_note": "values chosen by the harness author from standard bias / rectifier / twin-T formulas; spec windows set just outside the reference's worst-case range"
+ },
+ "reference": {
+  "id": "circuit-TB2",
+  "name": "tier-B reference TB2",
+  "urls": [
+   "https://example.invalid/oresme-internal"
+  ],
+  "files": [
+   "circuits/TB2.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design a full-wave rectifier with a reservoir capacitor from the 12 V-peak 50 Hz source on ACP/ACN to OUT, feeding the fixed 120 ohm load. Diodes: Device:D (generic small-signal model). In steady state (t = 0.2 to 0.3 s) the mean OUT voltage must be at least 9.3 V and the peak-to-peak ripple at most 0.3 V at every tolerance corner (capacitors are +/-20% parts). Standard E24 values only.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets are fixed by the fixture (listed above). Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "mean output >= 9.3 V at every corner",
+    "metric": "wc:tran:OUT:mean_v:min",
+    "comparator": ">=",
+    "target": 9.3,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "ripple <= 0.3 V p-p at every corner",
+    "metric": "wc:tran:OUT:ripple_pp_v:max",
+    "comparator": "<=",
+    "target": 0.3,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "VAC",
+      "lib": "Simulation_SPICE:VSIN",
+      "value": "SIN(0 12 50)",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "RLOAD",
+      "lib": "Device:R",
+      "value": "120",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        3.81,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -3.81,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "ACP": [
+      "VAC.1"
+     ],
+     "ACN": [
+      "VAC.2"
+     ],
+     "OUT": [
+      "RLOAD.1"
+     ],
+     "GND": [
+      "RLOAD.2"
+     ]
+    },
+    "power_flags": [
+     "GND"
+    ]
+   },
+   "analysis": [
+    ".tran 50u 300m"
+   ],
+   "probes": {
+    "tran": {
+     "nodes": [
+      "OUT"
+     ],
+     "window": [
+      0.2,
+      0.3
+     ]
+    }
+   },
+   "e_series": "E24",
+   "tolerances": {
+    "C": 0.2
+   }
+  }
+ }
+}

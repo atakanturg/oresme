@@ -1,0 +1,64 @@
+{
+ "open": {},
+ "power_grip_60mm": {
+  "index_mcp": 50.4,
+  "index_pip": 61.0,
+  "index_dip": 18.6,
+  "middle_mcp": 59.1,
+  "middle_pip": 61.4,
+  "middle_dip": 22.4,
+  "ring_mcp": 50.6,
+  "ring_pip": 58.8,
+  "ring_dip": 20.4,
+  "pinky_mcp": 37.3,
+  "pinky_pip": 43.4,
+  "pinky_dip": 18.5,
+  "thumb_cmc": 15.0,
+  "thumb_mcp": 0.0,
+  "thumb_pip": 80.0,
+  "thumb_dip": 58.0,
+  "wrist_flex": 0.0
+ },
+ "pinch_thumb_index": {
+  "index_mcp": 39.0,
+  "index_pip": 49.5,
+  "index_dip": 14.1,
+  "thumb_cmc": 40.8,
+  "thumb_mcp": 19.4,
+  "thumb_pip": 21.7,
+  "thumb_dip": 7.7,
+  "middle_mcp": 30,
+  "middle_pip": 40,
+  "middle_dip": 25,
+  "ring_mcp": 35,
+  "ring_pip": 45,
+  "ring_dip": 28,
+  "pinky_mcp": 40,
+  "pinky_pip": 50,
+  "pinky_dip": 30
+ },
+ "relaxed": {
+  "index_mcp": 18,
+  "index_pip": 22,
+  "index_dip": 12,
+  "middle_mcp": 18,
+  "middle_pip": 22,
+  "middle_dip": 12,
+  "ring_mcp": 18,
+  "ring_pip": 22,
+  "ring_dip": 12,
+  "pinky_mcp": 18,
+  "pinky_pip": 22,
+  "pinky_dip": 12,
+  "thumb_cmc": 20,
+  "thumb_mcp": 10,
+  "thumb_pip": 10,
+  "thumb_dip": 8
+ },
+ "wrist_flex_30": {
+  "wrist_flex": 30
+ },
+ "wrist_dev_20": {
+  "wrist_dev": 20
+ }
+}

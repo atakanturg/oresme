@@ -1,0 +1,214 @@
+{
+ "id": "ldo-filtered-supply-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "medium",
+ "fairness_note": "Datasheet LDO typical application with an LC pre-filter. IC models are behavioral macro-models from datasheet-typical numbers (assumed), not vendor models; ratings are datasheet-typical (assumed).",
+ "derivation": {
+  "reference_note": "windows from the reference's own simulation with margin"
+ },
+ "reference": {
+  "id": "circuit-ldo-filtered-supply-v1",
+  "name": "ldo-filtered-supply-v1 reference",
+  "urls": [
+   "https://example.invalid/oresme-internal"
+  ],
+  "files": [
+   "circuits/ldo-filtered-supply.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Build a filtered 3.3 V supply from a noisy 5 V rail (fixture: 5 V + 0.3 V amplitude 100 kHz ripple on VRAW): an LC/RC pre-filter in front of an AMS1117-3.3-like LDO (Regulator_Linear:AMS1117-3.3: 1=GND, 2=OUT, 3=IN; dropout ~1.1 V at 0.8 A, behavioral macro-model) with polarized capacitors. Output 3.3 V +/-2 % over 0-500 mA, ripple < 1 mV pp, load-step undershoot <= 50 mV, >= 3.2 V from -40 to 85 C, and the regulator must stay within input voltage, current and junction-temperature ratings at 40 C ambient (theta-JA 90 K/W). Standard E24 values only.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets are fixed by the fixture. Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "mean output >= 3.234 V at 50 mA",
+    "metric": "pwr:vout_mean_v",
+    "comparator": ">=",
+    "target": 3.234,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "mean output <= 3.366 V at 50 mA",
+    "metric": "pwr:vout_mean_v",
+    "comparator": "<=",
+    "target": 3.366,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "output 3.3 V +/-2 % over the whole 0-500 mA sweep (max deviation <= 2 %)",
+    "metric": "sweep:vout_dev_pct",
+    "comparator": "<=",
+    "target": 2.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "ripple < 1 mV pp with 0.3 V pp / 100 kHz ripple on the raw 5 V rail",
+    "metric": "pwr:ripple_mv",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "load step 50 -> 500 mA: undershoot <= 50 mV",
+    "metric": "pwr:step_undershoot_mv",
+    "comparator": "<=",
+    "target": 50,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "output >= 3.2 V over -40..85 C",
+    "metric": "temp:pwr:vout_mean_v:min",
+    "comparator": ">=",
+    "target": 3.2,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "VIN",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "SIN(5 0.3 100k)",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "VISNS",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "0",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "ILOAD",
+      "lib": "Simulation_SPICE:IDC",
+      "value": "PULSE(0.05 0.5 1m 2u 2u 10m)",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "VRAW": [
+      "VIN.1"
+     ],
+     "GND": [
+      "VIN.2",
+      "ILOAD.2"
+     ],
+     "VOUT": [
+      "VISNS.1"
+     ],
+     "LOADN": [
+      "VISNS.2",
+      "ILOAD.1"
+     ]
+    },
+    "power_flags": [
+     "VRAW",
+     "GND",
+     "LOADN"
+    ]
+   },
+   "analysis": [
+    ".tran 1u 2.2m"
+   ],
+   "probes": {
+    "pwr": {
+     "vin_src": "VIN",
+     "out": "VOUT",
+     "load_src": "VISNS",
+     "window": [
+      0.0006,
+      0.00095
+     ],
+     "step": {
+      "t": 0.001,
+      "end": 0.0022,
+      "band_pct": 1.0
+     },
+     "startup": [
+      0.0006,
+      0.00095
+     ]
+    },
+    "sweep": {
+     "src": "ILOAD",
+     "start": 0,
+     "stop": 0.5,
+     "step": 0.05,
+     "out": "VOUT",
+     "nominal": 3.3
+    }
+   },
+   "net_currents": {
+    "VRAW": 0.6,
+    "VOUT": 0.5
+   },
+   "e_series": "E24",
+   "temps": [
+    -40,
+    25,
+    85
+   ],
+   "ambient_c": 40.0
+  }
+ }
+}

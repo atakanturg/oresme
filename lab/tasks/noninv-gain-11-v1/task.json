@@ -1,0 +1,161 @@
+{
+ "id": "noninv-gain-11-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "high",
+ "fairness_note": "Reference is a textbook design whose component values come from standard design formulas; its spec was verified by simulation. It is NOT a manufacturer-published component set (the source app notes were not read in full).",
+ "derivation": {
+  "published_spec": {
+   "gain_db": 20.83,
+   "gain_v_per_v": 11.0
+  },
+  "reference_measured": {
+   "gain_db": 20.82637396387056
+  },
+  "source_url": "https://ti.com/lit/pdf/snoa621",
+  "source_note": "TI AN-20 (SNOA621) non-inverting amplifier: Av=1+Rf/Rg; Rf=10k,Rg=1k -> 11 (20.83 dB)"
+ },
+ "reference": {
+  "id": "circuit-C6",
+  "name": "Non-inverting amplifier, gain 11",
+  "urls": [
+   "https://ti.com/lit/pdf/snoa621"
+  ],
+  "files": [
+   "circuits/C6.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design a non-inverting amplifier from IN to OUT with a voltage gain of 20.8 dB (11 V/V, within 0.5 dB) and a -3 dB bandwidth of at least 50 kHz. Uses the generic op-amp on VP/VN.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets (fixed by the fixture): IN (stimulus), OUT (measured), GND, VP (+5 V), VN (-5 V). Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "gain 20.8 dB +/-0.5",
+    "metric": "ac:OUT:dc_gain_db",
+    "comparator": "==",
+    "target": 20.8,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R2",
+    "text": "bandwidth >= 50 kHz",
+    "metric": "ac:OUT:f3db_hz",
+    "comparator": ">=",
+    "target": 50000,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "V1",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "AC 1",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "V2",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "5",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "V3",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "5",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "IN": [
+      "V1.1"
+     ],
+     "GND": [
+      "V1.2",
+      "V2.2",
+      "V3.1"
+     ],
+     "VP": [
+      "V2.1"
+     ],
+     "VN": [
+      "V3.2"
+     ]
+    },
+    "power_flags": [
+     "GND",
+     "IN",
+     "VN",
+     "VP"
+    ]
+   },
+   "analysis": [
+    ".ac dec 50 1 100k"
+   ],
+   "probes": {
+    "ac": [
+     "OUT"
+    ],
+    "gains_at_hz": [
+     1000
+    ],
+    "ac_in": "IN"
+   }
+  }
+ }
+}

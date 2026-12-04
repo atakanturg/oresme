@@ -1,0 +1,37 @@
+{
+  "profile": "jerk-limited S-curve, stop at every waypoint",
+  "samples": 299,
+  "duration_s": 5.917460317460318,
+  "joint_order": [
+    "shoulder_yaw",
+    "shoulder_pitch",
+    "elbow_pitch",
+    "wrist_pitch"
+  ],
+  "sample_period_s_nominal": 0.01981672394043528,
+  "max_velocity_deg_s": {
+    "shoulder_yaw": 30.0,
+    "shoulder_pitch": 35.0,
+    "elbow_pitch": 45.0,
+    "wrist_pitch": 34.285714285714285
+  },
+  "max_acceleration_deg_s2": {
+    "shoulder_yaw": 60.0,
+    "shoulder_pitch": 70.0,
+    "elbow_pitch": 90.0,
+    "wrist_pitch": 68.57142857142857
+  },
+  "outputs": [
+    "joint_trajectory.csv",
+    "ros2_joint_trajectory.yaml"
+  ],
+  "collision_check": {
+    "verdict": "clear",
+    "first_pose": null,
+    "path_s": 1.0,
+    "pair": null,
+    "interference_mm3": 0.0,
+    "samples": 75
+  },
+  "note": "Trajectory is an offline command reference. Collision checking is only the sampled rigid-CAD path check when --step is supplied; no feedback, watchdog, torque/current limit, or hardware validation is included."
+}

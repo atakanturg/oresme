@@ -1,0 +1,247 @@
+{
+ "id": "led-lamp-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference hand-authored by us around the same fixture (feasibility only). THERMAL CAVEAT: the harness thermal model sees only the enclosure solids (not the board), the heat is applied to the base's lowest face, convection is a constant h on ALL surfaces incl. vent walls and no radiation: the peak temperature is therefore only weakly sensitive to vents (they add wetted area / remove material) and is NOT the board-face temperature. Printability: the harness prints the ASSEMBLED compound as one mesh, where a closed lid over a cavity always needs supports, so a support-free gate is unsatisfiable and only watertightness/min-feature are gated (the two parts would print separately). Peak temperature limit = reference + 6 C; the PETG service gate (65 C, assumed handbook) binds automatically.",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 16049.3978,
+   "mass_g": 20.3827,
+   "com_x_mm": 45.75,
+   "com_y_mm": -39.875,
+   "com_z_mm": 1.9707,
+   "inertia_xx_g_mm2": 5242.9594,
+   "inertia_yy_g_mm2": 7547.9209,
+   "inertia_zz_g_mm2": 10852.3178,
+   "inertia_xy_g_mm2": -0.0,
+   "inertia_xz_g_mm2": 0.0,
+   "inertia_yz_g_mm2": -0.0,
+   "bbox_x_mm": 63.5,
+   "bbox_y_mm": 51.75,
+   "bbox_z_mm": 19.0,
+   "solid_count": 2.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.3272,
+   "hole_count": 31.0,
+   "min_hole_diameter_mm": 3.0,
+   "max_hole_diameter_mm": 3.0,
+   "pair_interference_mm3@base|lid": 0.0,
+   "pair_gap_mm@base|lid": 0.05,
+   "pair_interference_mm3@base|board": 0.0,
+   "pair_gap_mm@base|board": 0.0,
+   "pair_interference_mm3@lid|board": 0.0,
+   "pair_gap_mm@lid|board": 1.865,
+   "asm_interference_mm3": 0.0,
+   "asm_min_gap_mm": 0.0,
+   "min_wall_thickness_mm": 1.9999,
+   "wall_thickness_p05_mm": 1.9999,
+   "overhang_area_mm2": 1549.9307,
+   "surface_area_mm2": 15904.218,
+   "max_temp_c@T1": 55.1048,
+   "thermal_resistance_k_per_w@T1": 15.0524,
+   "thermal_change_pct@T1": 0.0328,
+   "max_temp_margin_c@T1": 9.8952,
+   "mesh_watertight": 1.0,
+   "degenerate_faces": 0.0,
+   "nonmanifold_edges": 0.0,
+   "open_edges": 0.0,
+   "body_count": 2.0,
+   "asmodeled_support_fraction": 0.0975,
+   "asmodeled_bed_contact_mm2": 3215.5563,
+   "asmodeled_longest_bridge_mm": 31.73,
+   "layer_load_alignment": 0.0,
+   "support_fraction": 0.0861,
+   "support_area_mm2": 1368.6525,
+   "support_volume_mm3": 11804.1942,
+   "longest_bridge_mm": 0.0,
+   "bed_contact_area_mm2": 0.0,
+   "print_height_mm": 58.1378,
+   "min_feature_mm": 1.9999,
+   "min_gap_between_walls_mm": 0.0499,
+   "warp_risk": 0.15,
+   "printable_orientation_ok": 0.0,
+   "print_time_min_est": 97.2037,
+   "filament_g_est": 20.5577
+  },
+  "slack": "peak T +6 C, mass x1.2, vents >=12"
+ },
+ "reference": {
+  "id": "led-lamp-ref",
+  "name": "hand-authored vented lamp head",
+  "urls": [],
+  "files": [
+   "led_lamp/ref_led_lamp.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design the head of a desk lamp: a two-part PETG enclosure (a base and a lid) around the LED/driver circuit board supplied by the harness. The board is available in your script as FIXTURES['board'] (a build123d Shape, already positioned; do not include it in your result). Return ONE build123d Compound of exactly two solids labelled 'base' and 'lid' (set .label), the lid seated on the base with a small print clearance (0.02-0.2 mm gap; truly touching solids make the print mesh non-manifold). The board must sit inside, supported by the base (e.g. standoffs under the board corners), with every component clearing the lid by at least 1 mm and nothing overlapping. Heat: the LED module dissipates 2 W into the lamp base; the harness models this as 2 W spread uniformly over the base's lowest (mounting) face, with natural convection (h = 10 W/m2K) on every surface and 25 C ambient (thermal case T1), and simulates the steady-state peak temperature. The head must be vented so air can flow through it (round holes through the lid and/or base), keep the peak temperature under the stated limit and below PETG's maximum service temperature, and be a watertight printable PETG mesh. Overall size at most 75 x 62 x 26 mm (X x Y x Z). Vents are round holes (at least 12, each at least 2.5 mm).",
+  "material": "PETG",
+  "supports_allowed": true,
+  "frame_note": "Z up. The board is fixed in space (board bottom face at z=0); your enclosure is built around it. The base's lowest face is the heat-input face of thermal case T1.",
+  "fixtures": [
+   {
+    "name": "board",
+    "step": "board.step",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "thermal_cases": [
+   {
+    "id": "T1",
+    "ambient_c": 25,
+    "description": "LED module dissipates 2 W into the lamp base: 2 W uniform over the base's lowest (mounting) face; natural convection h=10 W/m2K on all surfaces, 25 C ambient",
+    "heat": [
+     {
+      "axis": "z",
+      "side": "min",
+      "tol": 0.3,
+      "power_w": 2.0
+     }
+    ],
+    "convection": [
+     {
+      "all": true,
+      "h": 10.0,
+      "ambient_c": 25.0
+     }
+    ],
+    "fixed_temp": []
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "exactly two solids: 'base' and 'lid'",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 2.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "no overlap between any parts, including the board",
+    "metric": "asm_interference_mm3",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "board rests on the base (contact, no gap)",
+    "metric": "pair_gap_mm@base|board",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "lid clears every component by at least 1 mm",
+    "metric": "pair_gap_mm@lid|board",
+    "comparator": ">=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "lid seated on the base with a small print clearance: gap <= 0.2 mm",
+    "metric": "pair_gap_mm@base|lid",
+    "comparator": "<=",
+    "target": 0.2,
+    "tolerance": 0
+   },
+   {
+    "id": "R6b",
+    "text": "lid not fused to the base: gap >= 0.02 mm (touching solids make the print mesh non-manifold)",
+    "metric": "pair_gap_mm@base|lid",
+    "comparator": ">=",
+    "target": 0.02,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "ventilation: at least 12 round vent holes (counted by hole_count)",
+    "metric": "hole_count",
+    "comparator": ">=",
+    "target": 12.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R7b",
+    "text": "every vent hole >= 2.5 mm so it prints open",
+    "metric": "min_hole_diameter_mm",
+    "comparator": ">=",
+    "target": 2.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "peak temperature of the lamp head under the 2 W case at most (C)",
+    "metric": "max_temp_c@T1",
+    "comparator": "<=",
+    "target": 61.1048,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "thermal solution converged between meshes: change <= 5 %",
+    "metric": "thermal_change_pct@T1",
+    "comparator": "<=",
+    "target": 5.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "watertight printable mesh",
+    "metric": "mesh_watertight",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "overall length <= 75 mm",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 75.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "overall width <= 62 mm",
+    "metric": "bbox_y_mm",
+    "comparator": "<=",
+    "target": 62.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R13",
+    "text": "overall height <= 26 mm",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 26.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R14",
+    "text": "mass no more than 1.2x the reference head",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 24.4593,
+    "tolerance": 0
+   }
+  ]
+ }
+}

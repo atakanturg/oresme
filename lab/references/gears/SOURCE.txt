@@ -1,0 +1,1 @@
+Generated with bd_warehouse.gear.SpurGear (module 2, 20T/40T, 20 deg), MIT-licensed library.

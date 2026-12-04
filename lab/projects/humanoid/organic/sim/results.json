@@ -1,0 +1,1725 @@
+{
+ "started": "2026-11-01 08:45:18",
+ "assembly": {
+  "parts": 46,
+  "clashes_over_0p5mm3": [],
+  "mates": 107
+ },
+ "mass": {
+  "total_kg": 4.918497749226271,
+  "com_pelvis_frame_m": [
+   -0.0004723193985235796,
+   0.00014547396588989036,
+   -0.11228957514735517
+  ],
+  "links_g": {
+   "base": 1299.7639990172772,
+   "left_hipyaw_link": 286.27181322064246,
+   "left_hiproll_link": 151.91782607691707,
+   "left_thigh": 251.03037717529836,
+   "left_shank": 206.51364730265544,
+   "left_ankle_link": 277.93090923338207,
+   "left_foot": 122.01385858979638,
+   "left_shoulder_link": 172.8490629212936,
+   "left_uarm": 159.59080004459304,
+   "left_farm": 110.02213638746537,
+   "right_hipyaw_link": 286.6476527333742,
+   "right_hiproll_link": 151.6233228113386,
+   "right_thigh": 251.656432075454,
+   "right_shank": 206.47527329309546,
+   "right_ankle_link": 277.78329314059505,
+   "right_foot": 117.73263184229961,
+   "right_shoulder_link": 172.62894082622486,
+   "right_uarm": 159.83729103934635,
+   "right_farm": 109.85327732861525,
+   "head": 146.35520416660646
+  },
+  "by_group_g": {
+   "electronics (assumed lumps)": 380.0,
+   "actuators": 1869.2,
+   "printed shells+frames (PETG)": 2669.2977492262708
+  }
+ },
+ "unified_reference": {
+  "mass_kg": 4.076779282896489,
+  "com_m": [
+   0.0004274862359333104,
+   0.0015502433566895793,
+   -0.10482054933940749
+  ],
+  "by_group_g": {
+   "actuators": 1869.1999999999998,
+   "electronics (assumed lumps)": 379.99999999999994,
+   "printed structure (PETG, solid walls)": 1827.579282896489
+  },
+  "simulation": {
+   "stand_straight": true,
+   "stand_ready_knee30": true,
+   "walk": "WALKS in simulation: 6/6 steps completed upright (max tilt 2.5 deg), forward 20.7 cm"
+  }
+ },
+ "sizing_recheck": {
+  "choice_unified": {
+   "hip_roll": "XM540-W270",
+   "hip_pitch": "XM430-W350",
+   "knee_pitch": "XM430-W350",
+   "ankle_pitch": "STS3215",
+   "shoulder_pitch": "XM540-W270",
+   "shoulder_roll": "XM430-W350",
+   "elbow_pitch": "STS3215",
+   "neck_yaw": "XL430-W250",
+   "hip_yaw": "STS3215",
+   "ankle_roll": "XM540-W270"
+  },
+  "choice_organic_would_select": {
+   "hip_roll": "XM540-W270",
+   "hip_pitch": "STS3215",
+   "knee_pitch": "XM430-W350",
+   "ankle_pitch": "XM430-W350",
+   "ankle_roll": "XM540-W270",
+   "shoulder_pitch": "XM540-W270",
+   "shoulder_roll": "XM430-W350",
+   "elbow_pitch": "STS3215",
+   "neck_yaw": "XL430-W250",
+   "hip_yaw": "STS3215"
+  },
+  "unmet": [
+   "knee_pitch"
+  ],
+  "same_choice": false
+ },
+ "simulation": {
+  "stand_straight": {
+   "label": "stand_straight",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 4.990000000000001,
+   "max_tilt_deg": 0.04136740986673448,
+   "steps": [],
+   "stable_steps": 0,
+   "planned_steps": 0,
+   "forward_m": -0.00022536830551186514,
+   "lateral_drift_m": -6.007114793146646e-08,
+   "yaw_drift_deg": 8.132196766098762e-06,
+   "planned_forward_m": 0.0,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.0004200945704824578,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.001235078037218426,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.0006754405553077419,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.007159669886262063,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.006257700473791632,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.02565657194254569,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.006069742860952394,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.024885945729904813,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.008851951964663308,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.026024738776110123,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.0006178219275288625,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.006548912431805942,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.006504893509993421,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.06895187120593026,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.0004044573260336378,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0016582750367379149,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 3.56924185944884e-05,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00010493571066779589,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.00042539788840252466,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0012506697919034224,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.0005970827100415612,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.006329076726440549,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.006253085170370935,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.02563764919852083,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.006076424039244427,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.024913338560902148,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.00887419824724332,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.02609014284689536,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.0007022972601161021,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0074443509572306825,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.0065061359250682795,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.06896504080572376,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.0004039424037303542,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.001656163855294452,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 3.558806603665467e-05,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00010462891414776474,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 7.115260815952043e-08,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.0672891223928064e-07,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.00887419824724332,
+   "worst_joint": "right_ankle_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     24.381490184650882,
+     24.32319406832116
+    ],
+    "peak_fz_over_weight": 0.5054836274532313,
+    "max_friction_utilisation": 0.012210246369022218,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": 55.42961431597012,
+   "com_margin_min_mm": 56.30745322613502,
+   "zmp_margin_min_single_support_mm": null,
+   "zmp_margin_p05_single_support_mm": null,
+   "com_margin_min_single_support_mm": null,
+   "stands": true,
+   "com_xy_mm": [
+    -0.6929519598674567,
+    0.14544163077795896
+   ],
+   "cop_xy_mm": [
+    -0.6929521024121611,
+    0.14544241243858885
+   ],
+   "com_margin_mm": 56.30749378615771,
+   "fz_n": [
+    24.13705131661602,
+    24.096934639176084
+   ],
+   "weight_n": 48.233985950230846,
+   "height_com_m": 0.3848953996571804
+  },
+  "stand_ready_knee30": {
+   "label": "stand_ready_knee30",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 4.990000000000001,
+   "max_tilt_deg": 0.2103103667491129,
+   "steps": [],
+   "stable_steps": 0,
+   "planned_steps": 0,
+   "forward_m": -0.000599386814316644,
+   "lateral_drift_m": -6.296172168019704e-06,
+   "yaw_drift_deg": -1.2208424811657564e-05,
+   "planned_forward_m": 0.0,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.00010999999602662995,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00032339998831829204,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.0005450197232244329,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.005777209066178989,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.008857129178347885,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.036314229631226325,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.16416376487467774,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.6730714359861787,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.09880754046838512,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.29049416897705227,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.0004610148331099528,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0048867572309655,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.006640191186538154,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.07038602657730443,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.00040448030542511535,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0016583692522429729,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 2.4095975040507548e-05,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 7.084216661909219e-05,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.00016747777621741675,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0004923846620792053,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.0007926513957978904,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.008402104795457638,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.008846477458479537,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0362705575797661,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.16455357926573158,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.6746696749894994,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.09862375311422066,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.2899538341558087,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.0009177023467557098,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.009727644875610524,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.006641481697305056,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0703997059914336,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.00040391977796013374,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0016560710896365482,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 2.3949199772078038e-05,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 7.041064732990943e-05,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 2.1123631071829348e-07,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 3.1685446607744023e-07,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.16455357926573158,
+   "worst_joint": "right_knee_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     24.50298717663919,
+     24.490943649029337
+    ],
+    "peak_fz_over_weight": 0.5080025358452036,
+    "max_friction_utilisation": 0.02359704454682335,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": 58.51977142189844,
+   "com_margin_min_mm": 64.47581215948296,
+   "zmp_margin_min_single_support_mm": null,
+   "zmp_margin_p05_single_support_mm": null,
+   "com_margin_min_single_support_mm": null,
+   "stands": true,
+   "com_xy_mm": [
+    7.527937353812293,
+    -0.0047434699514604705
+   ],
+   "cop_xy_mm": [
+    7.527937206102968,
+    -0.004742303888922966
+   ],
+   "com_margin_mm": 64.52871162482775,
+   "fz_n": [
+    24.11393345457499,
+    24.120052501895124
+   ],
+   "weight_n": 48.233985950230846,
+   "height_com_m": 0.37675199640662943
+  },
+  "weight_shift_onto_left": {
+   "label": "weight_shift_onto_left",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 5.490000000000168,
+   "max_tilt_deg": 0.9740684850286474,
+   "steps": [],
+   "stable_steps": 0,
+   "planned_steps": 0,
+   "forward_m": -0.00046219839138988104,
+   "lateral_drift_m": 0.003879619052638866,
+   "yaw_drift_deg": -0.0019385203061035394,
+   "planned_forward_m": 1.6363932406407433e-06,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.009066426725871799,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.026655294574063088,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.09754659288185082,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.0339938845476186,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.2232053365108743,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.9151418796945845,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.4345068535834324,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.7814780996920727,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.24033363807884917,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.7065808959518165,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.18748054760325208,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.9872938045944721,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.006688186478554386,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.07089477667267649,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.0005802452637938468,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0023790055815547714,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 9.470530746428097e-05,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00027843360394498606,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.007148434260447594,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.021016396725715928,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.08708341370743534,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.9230841852988146,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.18932865068484292,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.7762474678078559,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.3969355220125898,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.6274356402516181,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.2026065831997296,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.595663354607205,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.10456526358092856,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.1083917939578427,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.006681809940329011,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.07082718536748751,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.000711343964392239,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0029165102540081797,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 9.44661358054218e-05,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00027773043926794007,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 0.00022621443332325537,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00033932164998488304,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.4345068535834324,
+   "worst_joint": "left_knee_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     52.77463944142277,
+     52.691952197783465
+    ],
+    "peak_fz_over_weight": 1.094138052282826,
+    "max_friction_utilisation": 0.2525540417265193,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": 36.74040968760292,
+   "com_margin_min_mm": 51.63521367781818,
+   "zmp_margin_min_single_support_mm": null,
+   "zmp_margin_p05_single_support_mm": null,
+   "com_margin_min_single_support_mm": null,
+   "stance_foot": "left",
+   "max_weight_fraction_on_stance_foot": 0.7766589303163126,
+   "com_y_max_toward_stance_mm": 74.5500161890684,
+   "swing_foot_unloaded_below_1N": false,
+   "ok": false
+  },
+  "weight_shift_onto_right": {
+   "label": "weight_shift_onto_right",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 5.490000000000168,
+   "max_tilt_deg": 0.9749949941658665,
+   "steps": [],
+   "stable_steps": 0,
+   "planned_steps": 0,
+   "forward_m": -0.0004607619269704393,
+   "lateral_drift_m": -0.0038931412067393285,
+   "yaw_drift_deg": 0.001960219012518973,
+   "planned_forward_m": 1.636393240642478e-06,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.007570826513981359,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.022258229951105196,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.0884303936033008,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.9373621721949884,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.20425132584539465,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.837430435966118,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.4262398689193367,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.7475834625692803,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.21968339462646183,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.6458691802017977,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.10791256089564726,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.1438731454938609,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.0066871147897244795,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.07088341677107948,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.0007139230298803239,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.002927084422509328,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 0.00010509545349826486,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0003089806332848987,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.009668925930538818,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.028426642235784127,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.09883741764398295,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.0476766270262192,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.28184740175287504,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.1555743471867876,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.5540127429408143,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.271452246057338,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.27509464490989616,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.8087782560350947,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.1881982998412981,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.9949019783177597,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.006699649224123645,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.07101628177571064,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.0005835585305588095,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.002392589975291119,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 0.00010484443795895471,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00030824264759932683,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 0.00022691891997628265,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.000340378379964424,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.5540127429408143,
+   "worst_joint": "right_knee_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     52.774635647039815,
+     52.69195601061772
+    ],
+    "peak_fz_over_weight": 1.0941379736166557,
+    "max_friction_utilisation": 0.2631540024005502,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": 36.584141301379425,
+   "com_margin_min_mm": 51.581371977427104,
+   "zmp_margin_min_single_support_mm": null,
+   "zmp_margin_p05_single_support_mm": null,
+   "com_margin_min_single_support_mm": null,
+   "stance_foot": "right",
+   "max_weight_fraction_on_stance_foot": 0.7806178727933709,
+   "com_y_max_toward_stance_mm": 74.6038915560947,
+   "swing_foot_unloaded_below_1N": false,
+   "ok": false
+  },
+  "march_in_place_4": {
+   "label": "march_in_place_4",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 7.990000000001003,
+   "max_tilt_deg": 2.8388028009285815,
+   "steps": [
+    {
+     "swing": "right",
+     "t0": 2.0,
+     "t1": 2.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.3682237275240584e-14,
+     "min_com_margin_mm": 38.154175133168806
+    },
+    {
+     "swing": "left",
+     "t0": 3.0,
+     "t1": 3.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 0.700194920633593,
+     "min_com_margin_mm": 30.85148738583505
+    },
+    {
+     "swing": "right",
+     "t0": 4.0,
+     "t1": 4.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.925231146709438e-14,
+     "min_com_margin_mm": 31.804328426666064
+    },
+    {
+     "swing": "left",
+     "t0": 5.0,
+     "t1": 5.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -2.949029909160572e-14,
+     "min_com_margin_mm": 31.576964166139213
+    }
+   ],
+   "stable_steps": 4,
+   "planned_steps": 4,
+   "forward_m": 0.00879472007513227,
+   "lateral_drift_m": 0.0019063217488142013,
+   "yaw_drift_deg": -0.0021562618330959937,
+   "planned_forward_m": 1.6363934381476847e-06,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.12827952033728132,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.37714178979160706,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.42845690936161435,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 4.541643239233112,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.2518931020651684,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.0327617184671904,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.4626357125752675,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.8968064215585965,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.5133573769670621,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.5092706882831624,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.24595399924572697,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.607112392004706,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.012538710134586045,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.13291032742661207,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.013864141357403617,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.05684297956535483,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 0.0001233578686977642,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0003626721339714268,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.14166156879609856,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.41648501226052975,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.4255324641298085,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 4.51064411977597,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.2614536919227945,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.0719601368834573,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.559339765386333,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.293293038083965,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.4900517824181434,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.4407522403093416,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.2411958872158224,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.5566764044877175,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.011738959339271871,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.12443296899628183,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.014041302941463161,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.05756934205999895,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 0.00011906122997525937,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.00035004001612726253,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 0.0007913586067837312,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0011870379101755967,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.559339765386333,
+   "worst_joint": "right_knee_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     54.957713660625785,
+     54.26887553918774
+    ],
+    "peak_fz_over_weight": 1.1393981355248697,
+    "max_friction_utilisation": 0.8000000000000003,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": -5.5619465775679635e-14,
+   "com_margin_min_mm": -36.49113109655665,
+   "zmp_margin_min_single_support_mm": -3.925231146709438e-14,
+   "zmp_margin_p05_single_support_mm": 1.1582630449184286e-14,
+   "com_margin_min_single_support_mm": 30.85148738583505
+  },
+  "walk": {
+   "label": "walk",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 9.989999999999903,
+   "max_tilt_deg": 2.8840325454960825,
+   "steps": [
+    {
+     "swing": "right",
+     "t0": 2.0,
+     "t1": 2.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.8045456020772465e-14,
+     "min_com_margin_mm": 38.170120176617665
+    },
+    {
+     "swing": "left",
+     "t0": 3.0,
+     "t1": 3.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 1.1258769006980842,
+     "min_com_margin_mm": 30.591099247641054
+    },
+    {
+     "swing": "right",
+     "t0": 4.0,
+     "t1": 4.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.1031676915590914e-14,
+     "min_com_margin_mm": 31.564990286010826
+    },
+    {
+     "swing": "left",
+     "t0": 5.0,
+     "t1": 5.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 3.7529356829081593,
+     "min_com_margin_mm": 30.285172801200936
+    },
+    {
+     "swing": "right",
+     "t0": 6.0,
+     "t1": 6.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -5.594315114139762e-14,
+     "min_com_margin_mm": 32.07259841857209
+    },
+    {
+     "swing": "left",
+     "t0": 7.0,
+     "t1": 7.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 8.307363568879023,
+     "min_com_margin_mm": 30.018909637862784
+    }
+   ],
+   "stable_steps": 6,
+   "planned_steps": 6,
+   "forward_m": 0.20906371445249675,
+   "lateral_drift_m": 0.002188458540995265,
+   "yaw_drift_deg": -0.06091109688037809,
+   "planned_forward_m": 0.20000152850272807,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.10094954567333946,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.296791664279618,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.43197471882378835,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 4.578932019532156,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.1970365399446016,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.8078498137728665,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.43669440717744223,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.790447069427513,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.5814824019885443,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.70955826184632,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.24681394658732633,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.616227833825659,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.011395360214830622,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.12079081827720459,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.014568158066185086,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.05972944807135885,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 0.00024970360182833266,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.000734128589375298,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.12894580101024375,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.3791006549701166,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.42622970940090726,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 4.518034919649617,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.2853405680585629,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.1698963290401077,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.5280556553891204,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.1650281870953934,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.5631845238597152,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.6557625001475627,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.24180091388007677,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.5630896871288136,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.011011030450534356,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.11671692277566417,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.015706403242488697,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.06439625329420365,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 0.000255399548229702,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0007508746717953238,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 0.0008242327810833458,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0012363491716250188,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.5814824019885443,
+   "worst_joint": "left_ankle_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     55.710741723196506,
+     54.461099392118285
+    ],
+    "peak_fz_over_weight": 1.1550101163250406,
+    "max_friction_utilisation": 0.8000000000000003,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": -6.206335383118183e-14,
+   "com_margin_min_mm": -36.4687641764178,
+   "zmp_margin_min_single_support_mm": -5.594315114139762e-14,
+   "zmp_margin_p05_single_support_mm": 0.0,
+   "com_margin_min_single_support_mm": 30.018909637862784,
+   "verdict": "WALKS in simulation: 6/6 steps completed upright (max tilt 2.9 deg), forward 20.9 cm"
+  },
+  "walk_10_steps": {
+   "label": "walk",
+   "fell": false,
+   "t_fall": null,
+   "duration_s": 13.989999999997686,
+   "max_tilt_deg": 2.945033119784388,
+   "steps": [
+    {
+     "swing": "right",
+     "t0": 2.0,
+     "t1": 2.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.8045456020772465e-14,
+     "min_com_margin_mm": 38.170120176617665
+    },
+    {
+     "swing": "left",
+     "t0": 3.0,
+     "t1": 3.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 1.1258769006980842,
+     "min_com_margin_mm": 30.591099247641054
+    },
+    {
+     "swing": "right",
+     "t0": 4.0,
+     "t1": 4.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.1031676915590914e-14,
+     "min_com_margin_mm": 31.564990286010826
+    },
+    {
+     "swing": "left",
+     "t0": 5.0,
+     "t1": 5.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 3.7529356829081593,
+     "min_com_margin_mm": 30.285172801200936
+    },
+    {
+     "swing": "right",
+     "t0": 6.0,
+     "t1": 6.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -3.925231146709438e-14,
+     "min_com_margin_mm": 32.07291670434491
+    },
+    {
+     "swing": "left",
+     "t0": 7.0,
+     "t1": 7.7,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 8.374719952580136,
+     "min_com_margin_mm": 29.262520654351704
+    },
+    {
+     "swing": "right",
+     "t0": 8.0,
+     "t1": 8.700000000000001,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -6.206335383118183e-14,
+     "min_com_margin_mm": 32.27046671588522
+    },
+    {
+     "swing": "left",
+     "t0": 9.0,
+     "t1": 9.700000000000001,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 13.069849670954397,
+     "min_com_margin_mm": 29.736611436277453
+    },
+    {
+     "swing": "right",
+     "t0": 10.0,
+     "t1": 10.700000000000001,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": -6.206335383118183e-14,
+     "min_com_margin_mm": 32.27265587182576
+    },
+    {
+     "swing": "left",
+     "t0": 11.0,
+     "t1": 11.700000000000001,
+     "ok": true,
+     "loaded": true,
+     "upright": true,
+     "foot_lifted": true,
+     "min_zmp_margin_mm": 12.566844250108916,
+     "min_com_margin_mm": 30.566150828818355
+    }
+   ],
+   "stable_steps": 10,
+   "planned_steps": 10,
+   "forward_m": 0.3736574204115237,
+   "lateral_drift_m": 0.004047479358504848,
+   "yaw_drift_deg": -0.09142221948141463,
+   "planned_forward_m": 0.36000152850272815,
+   "torque_saturation": {
+    "left_hip_yaw": {
+     "peak_ratio": 0.10094954567333946,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.296791664279618,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_hip_roll": {
+     "peak_ratio": 0.43361274964440577,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 4.596295146230701,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_hip_pitch": {
+     "peak_ratio": 0.1970365399446016,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.8078498137728665,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_knee_pitch": {
+     "peak_ratio": 0.43669440717744223,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.790447069427513,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_ankle_pitch": {
+     "peak_ratio": 0.5847208832215526,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.7190793966713644,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "left_ankle_roll": {
+     "peak_ratio": 0.2468193074818483,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.616284659307592,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_pitch": {
+     "peak_ratio": 0.01141503419198782,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.1209993624350709,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "left_shoulder_roll": {
+     "peak_ratio": 0.014580190429922106,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.05977878076268063,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "left_elbow_pitch": {
+     "peak_ratio": 0.00024970360182833266,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.000734128589375298,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_yaw": {
+     "peak_ratio": 0.12894580101024375,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.3791006549701166,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_hip_roll": {
+     "peak_ratio": 0.42622970940090726,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 4.518034919649617,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_hip_pitch": {
+     "peak_ratio": 0.2844127482377148,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.1660922677746306,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_knee_pitch": {
+     "peak_ratio": 0.5280556553891204,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.1650281870953934,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_ankle_pitch": {
+     "peak_ratio": 0.5631845238597152,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 1.6557625001475627,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "right_ankle_roll": {
+     "peak_ratio": 0.24183848623161097,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 2.563487954055076,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_pitch": {
+     "peak_ratio": 0.011011030450534356,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.11671692277566417,
+     "limit_nm": 10.6,
+     "actuator": "XM540-W270"
+    },
+    "right_shoulder_roll": {
+     "peak_ratio": 0.015879314344569493,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.06510518881273492,
+     "limit_nm": 4.1,
+     "actuator": "XM430-W350"
+    },
+    "right_elbow_pitch": {
+     "peak_ratio": 0.00025589373080545536,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.0007523275685680387,
+     "limit_nm": 2.94,
+     "actuator": "STS3215"
+    },
+    "neck_yaw": {
+     "peak_ratio": 0.0008390461208174447,
+     "fraction_at_limit": 0.0,
+     "cmd_exceeds_available_fraction": 0.0,
+     "peak_nm": 0.001258569181226167,
+     "limit_nm": 1.5,
+     "actuator": "XL430-W250"
+    }
+   },
+   "worst_peak_ratio": 0.5847208832215526,
+   "worst_joint": "left_ankle_pitch",
+   "foot_force": {
+    "weight_n": 48.233985950230846,
+    "peak_fz_n": [
+     56.2872461952166,
+     54.461099392118285
+    ],
+    "peak_fz_over_weight": 1.1669623624573622,
+    "max_friction_utilisation": 0.8000000000000003,
+    "mu": 0.8
+   },
+   "zmp_margin_min_mm": -6.206335383118183e-14,
+   "com_margin_min_mm": -36.46206958357227,
+   "zmp_margin_min_single_support_mm": -6.206335383118183e-14,
+   "zmp_margin_p05_single_support_mm": 0.0,
+   "com_margin_min_single_support_mm": 29.262520654351704,
+   "verdict": "WALKS in simulation: 10/10 steps completed upright (max tilt 2.9 deg), forward 37.4 cm"
+  },
+  "step_length_envelope_m": {
+   "0.02": {
+    "stable_steps": 6,
+    "fell": false,
+    "zmp_margin_min_single_support_mm": -4.1777673608052095e-14,
+    "worst_peak_ratio": 0.5440666127898014,
+    "worst_joint": "right_knee_pitch",
+    "forward_m": 0.11139782453504055,
+    "max_tilt_deg": 2.905662545270217
+   },
+   "0.04": {
+    "stable_steps": 6,
+    "fell": false,
+    "zmp_margin_min_single_support_mm": -5.594315114139762e-14,
+    "worst_peak_ratio": 0.5814824019885443,
+    "worst_joint": "left_ankle_pitch",
+    "forward_m": 0.20906371445249675,
+    "max_tilt_deg": 2.8840325454960825
+   },
+   "0.08": {
+    "stable_steps": 6,
+    "fell": false,
+    "zmp_margin_min_single_support_mm": -3.469446951953614e-14,
+    "worst_peak_ratio": 0.8627661111478446,
+    "worst_joint": "right_knee_pitch",
+    "forward_m": 0.4064371236498195,
+    "max_tilt_deg": 2.705336357656785
+   },
+   "0.12": {
+    "stable_steps": 6,
+    "fell": false,
+    "zmp_margin_min_single_support_mm": -3.2730697083401685e-14,
+    "worst_peak_ratio": 0.9233365187291072,
+    "worst_joint": "right_knee_pitch",
+    "forward_m": 0.614561409854926,
+    "max_tilt_deg": 2.619097892672518
+   }
+  },
+  "push_limits": {
+   "+x": {
+    "max_push_n": 22.8125,
+    "impulse_ns": 2.28125,
+    "capped": false,
+    "com_height_m": 0.3769942652441481
+   },
+   "-x": {
+    "max_push_n": 22.421875,
+    "impulse_ns": 2.2421875,
+    "capped": false,
+    "com_height_m": 0.3769942652441481
+   },
+   "+y": {
+    "max_push_n": 40.0,
+    "impulse_ns": 4.0,
+    "capped": true,
+    "com_height_m": 0.3769942652441481
+   },
+   "-y": {
+    "max_push_n": 40.0,
+    "impulse_ns": 4.0,
+    "capped": true,
+    "com_height_m": 0.3769942652441481
+   },
+   "closed_form_rigid_tipping_impulse_ns": {
+    "forward": 1.217775068701545,
+    "lateral": 3.293868694549749,
+    "note": "rigid-body (locked joints, point-mass) tipping impulse about the toe / outer-edge; the simulated robot has compliant servos and 2 feet so it only roughly matches; pushes are 0.1 s at the whole-body COM"
+   }
+  }
+ },
+ "finished": "2026-11-01 08:55:56"
+}

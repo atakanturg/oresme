@@ -1,0 +1,140 @@
+{
+ "id": "twin-t-notch-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "medium",
+ "fairness_note": "Textbook reference built from standard design formulas and verified in simulation; not a manufacturer-published component set.",
+ "derivation": {
+  "reference_note": "values chosen by the harness author from standard bias / rectifier / twin-T formulas; spec windows set just outside the reference's worst-case range"
+ },
+ "reference": {
+  "id": "circuit-TB3",
+  "name": "tier-B reference TB3",
+  "urls": [
+   "https://example.invalid/oresme-internal"
+  ],
+  "files": [
+   "circuits/TB3.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design a passive RC notch filter between IN and OUT (the OUT node is lightly loaded: 10 Mohm in the fixture) that attenuates every frequency from 49 Hz to 51 Hz by at least 26 dB at every tolerance corner, leaves the 1 kHz region within 1 dB of 0 dB, and loses no more than 3 dB at 10 Hz. Standard E24 values only; resistors 1%, capacitors 5%.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets are fixed by the fixture (listed above). Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "49-51 Hz at least 26 dB down at every corner",
+    "metric": "wc:ac:OUT:max_gain_db@49-51:max",
+    "comparator": "<=",
+    "target": -26,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "gain near 1 kHz within 1 dB of 0 dB at every corner",
+    "metric": "wc:ac:OUT:peak_gain_db:min",
+    "comparator": ">=",
+    "target": -1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "gain at 10 Hz >= -3 dB at every corner",
+    "metric": "wc:ac:OUT:dc_gain_db:min",
+    "comparator": ">=",
+    "target": -3.0,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "VS",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "AC 1",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "RL",
+      "lib": "Device:R",
+      "value": "10Meg",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        3.81,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -3.81,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "IN": [
+      "VS.1"
+     ],
+     "GND": [
+      "VS.2",
+      "RL.2"
+     ],
+     "OUT": [
+      "RL.1"
+     ]
+    },
+    "power_flags": [
+     "GND",
+     "IN"
+    ]
+   },
+   "analysis": [
+    ".ac dec 200 10 1k"
+   ],
+   "probes": {
+    "ac": [
+     "OUT"
+    ],
+    "ac_in": "IN",
+    "ac_windows": [
+     [
+      49,
+      51
+     ]
+    ]
+   },
+   "e_series": "E24",
+   "tolerances": {
+    "R": 0.01,
+    "C": 0.05
+   }
+  }
+ }
+}

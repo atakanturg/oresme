@@ -1,0 +1,240 @@
+{
+ "joints": [
+  {
+   "name": "neck_yaw",
+   "type": "revolute",
+   "parent": "neck_yaw_cartridge",
+   "child": "neck_turret",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -10.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -80.0,
+    80.0
+   ]
+  },
+  {
+   "name": "neck_pitch",
+   "type": "revolute",
+   "parent": "neck_turret",
+   "child": "neck_pitch_stage",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    -10.0,
+    0.0,
+    -12.0
+   ],
+   "range": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "neck_roll",
+   "type": "revolute",
+   "parent": "neck_pitch_stage",
+   "child": "head_mount",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -10.0,
+    0.0,
+    80.0
+   ],
+   "range": [
+    -6.0,
+    6.0
+   ]
+  },
+  {
+   "name": "jaw",
+   "type": "revolute",
+   "parent": "cranium_rear",
+   "child": "jaw",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    4.0,
+    0.0,
+    84.0
+   ],
+   "range": [
+    0.0,
+    8.0
+   ]
+  },
+  {
+   "name": "eye_L_yaw",
+   "type": "revolute",
+   "parent": "face_plate",
+   "child": "eye_L_ring",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    57.534884788707785,
+    36.0,
+    122.0
+   ],
+   "range": [
+    -35.0,
+    35.0
+   ]
+  },
+  {
+   "name": "eye_L_pitch",
+   "type": "revolute",
+   "parent": "eye_L_ring",
+   "child": "eye_L_eyeball",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    57.534884788707785,
+    36.0,
+    122.0
+   ],
+   "range": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "eye_L_upper_lid",
+   "type": "revolute",
+   "parent": "face_plate",
+   "child": "eye_L_upper_lid",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    57.534884788707785,
+    36.0,
+    122.0
+   ],
+   "range": [
+    -8.0,
+    40.0
+   ]
+  },
+  {
+   "name": "eye_R_yaw",
+   "type": "revolute",
+   "parent": "face_plate",
+   "child": "eye_R_ring",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    57.534884788707785,
+    -36.0,
+    122.0
+   ],
+   "range": [
+    -35.0,
+    35.0
+   ]
+  },
+  {
+   "name": "eye_R_pitch",
+   "type": "revolute",
+   "parent": "eye_R_ring",
+   "child": "eye_R_eyeball",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    57.534884788707785,
+    -36.0,
+    122.0
+   ],
+   "range": [
+    -30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "eye_R_upper_lid",
+   "type": "revolute",
+   "parent": "face_plate",
+   "child": "eye_R_upper_lid",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    57.534884788707785,
+    -36.0,
+    122.0
+   ],
+   "range": [
+    -8.0,
+    40.0
+   ]
+  }
+ ],
+ "drive": {
+  "joint": "neck_yaw"
+ },
+ "loops": [],
+ "rigid": {
+  "neck_yaw_cartridge": "neck_base",
+  "neck_servo_yaw": "neck_base",
+  "neck_servo_pitch": "neck_turret",
+  "neck_servo_roll": "neck_pitch_stage",
+  "neck_pin_pitch": "neck_pitch_stage",
+  "neck_pin_roll": "head_mount",
+  "cranium_rear": "head_mount",
+  "face_plate": "head_mount",
+  "mic_L": "head_mount",
+  "mic_R": "head_mount",
+  "servo_jaw": "head_mount",
+  "servo_eye_yaw": "head_mount",
+  "servo_eye_pitch": "head_mount",
+  "servo_lid": "head_mount",
+  "jaw_pin_L": "jaw",
+  "jaw_pin_R": "jaw",
+  "eye_L_yaw_pin_top": "eye_L_ring",
+  "eye_L_yaw_pin_bot": "eye_L_ring",
+  "eye_L_pitch_pin": "eye_L_eyeball",
+  "eye_L_eyeball_cap": "eye_L_eyeball",
+  "eye_L_iris": "eye_L_eyeball",
+  "eye_L_camera": "eye_L_eyeball",
+  "eye_L_lid_pin_up": "eye_L_upper_lid",
+  "eye_R_yaw_pin_top": "eye_R_ring",
+  "eye_R_yaw_pin_bot": "eye_R_ring",
+  "eye_R_pitch_pin": "eye_R_eyeball",
+  "eye_R_eyeball_cap": "eye_R_eyeball",
+  "eye_R_iris": "eye_R_eyeball",
+  "eye_R_camera": "eye_R_eyeball",
+  "eye_R_lid_pin_up": "eye_R_upper_lid"
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "id": "C4",
+ "title": "Inverting op-amp lossy integrator, gain -10, corner 159 Hz",
+ "source_url": "https://ti.com/lit/SBOA275",
+ "source_note": "TI SBOA275 integrator circuit (feedback resistor Rf in parallel with Cf sets DC gain -Rf/R1 and corner 1/(2*pi*Rf*Cf)); R1=10k,Rf=100k,Cf=10n",
+ "published_spec": {
+  "dc_gain_db": 20.0,
+  "f3db_hz": 159.15
+ },
+ "circuit": {
+  "parts": [
+   {
+    "ref": "V1",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "AC 1",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "10k",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R2",
+    "lib": "Device:R",
+    "value": "100k",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "10n",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "U1",
+    "lib": "Simulation_SPICE:OPAMP",
+    "value": "",
+    "_pins": {
+     "1": [
+      "1",
+      "+",
+      "input",
+      -7.62,
+      2.54,
+      0.0
+     ],
+     "2": [
+      "2",
+      "-",
+      "input",
+      -7.62,
+      -2.54,
+      0.0
+     ],
+     "3": [
+      "3",
+      "V+",
+      "power_in",
+      -2.54,
+      7.62,
+      270.0
+     ],
+     "4": [
+      "4",
+      "V-",
+      "power_in",
+      -2.54,
+      -7.62,
+      90.0
+     ],
+     "5": [
+      "5",
+      "",
+      "output",
+      7.62,
+      0.0,
+      180.0
+     ]
+    }
+   },
+   {
+    "ref": "V2",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "5",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "V3",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "5",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   }
+  ],
+  "nets": {
+   "IN": [
+    "V1.1",
+    "R1.1"
+   ],
+   "INV": [
+    "R1.2",
+    "R2.1",
+    "C1.1",
+    "U1.2"
+   ],
+   "OUT": [
+    "R2.2",
+    "C1.2",
+    "U1.5"
+   ],
+   "GND": [
+    "V1.2",
+    "U1.1",
+    "V2.2",
+    "V3.1"
+   ],
+   "VP": [
+    "V2.1",
+    "U1.3"
+   ],
+   "VN": [
+    "V3.2",
+    "U1.4"
+   ]
+  },
+  "power_flags": [
+   "GND",
+   "IN",
+   "VP",
+   "VN"
+  ]
+ },
+ "analysis": [
+  ".ac dec 100 1 100k"
+ ],
+ "probes": {
+  "ac": [
+   "OUT"
+  ],
+  "gains_at_hz": [
+   1000
+  ]
+ },
+ "measured": {
+  "dc_gain_db": 19.99887264773864,
+  "f3db_hz": 158.920053073083
+ },
+ "contamination_risk": "medium"
+}

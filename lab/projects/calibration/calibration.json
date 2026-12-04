@@ -1,0 +1,1122 @@
+{
+  "title": "Deterministic formula and FEA calibration",
+  "n": 1,
+  "reference_quality": "mixed: hand-derived closed forms (cal_formulas, cal_fea, cal_thermal) and published datasheet/paper numbers with URLs (cal_materials, cal_actuators, cal_spice, cal_thermal); URLs came from web search snippets, full PDFs were not all opened",
+  "published_data_verified": "partial",
+  "suites": {
+    "cal_formulas": {
+      "status": "completed",
+      "seconds": 0.14553820801666006,
+      "rows": [
+        {
+          "area": "beam",
+          "item": "ss_point_center deflection",
+          "tool": 7.812499999999998,
+          "ref": 7.812499999999998,
+          "unit": "mm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "beam",
+          "item": "cant_point_end deflection",
+          "tool": 124.99999999999997,
+          "ref": 124.99999999999997,
+          "unit": "mm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "beam",
+          "item": "ss_udl deflection",
+          "tool": 4.8828125,
+          "ref": 4.8828125,
+          "unit": "mm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "beam",
+          "item": "fixed_point_center deflection",
+          "tool": 1.9531249999999996,
+          "ref": 1.9531249999999996,
+          "unit": "mm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "beam",
+          "item": "ss_point_center max stress M c/I",
+          "tool": 375.0,
+          "ref": 375.0,
+          "unit": "MPa",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "column",
+          "item": "Euler Pcr",
+          "tool": 15503.13834014991,
+          "ref": 15503.13834014991,
+          "unit": "N",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "vessel",
+          "item": "thin-wall hoop pD/2t (1 MPa, D100, t2)",
+          "tool": 25.0,
+          "ref": 25.0,
+          "unit": "MPa",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "vessel",
+          "item": "Lame inner hoop (a50,b100,pi100)",
+          "tool": 166.66666666666669,
+          "ref": 166.66666666666666,
+          "unit": "MPa",
+          "err_pct": 1.7053025658242404e-14,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "vessel",
+          "item": "thin-wall formula used OUTSIDE its D/t>20 range (D/t=3) vs Lame",
+          "tool": 150.0,
+          "ref": 166.66666666666669,
+          "unit": "MPa",
+          "err_pct": -10.00000000000001,
+          "verdict": "OPTIMISTIC",
+          "source": "Lame exact; library warns D/t>20",
+          "note": "library documents this limit; user must switch to Lame"
+        },
+        {
+          "area": "thread",
+          "item": "M6 tensile stress area",
+          "tool": 20.1233297739974,
+          "ref": 20.1,
+          "unit": "mm2",
+          "err_pct": 0.11606852735024815,
+          "verdict": "OK",
+          "source": "ISO 898-1 / ISO 724 / Shigley Table 8-1 (coarse pitch)",
+          "note": ""
+        },
+        {
+          "area": "thread",
+          "item": "M8 tensile stress area",
+          "tool": 36.60846284207682,
+          "ref": 36.6,
+          "unit": "mm2",
+          "err_pct": 0.02312251933556533,
+          "verdict": "OK",
+          "source": "ISO 898-1 / ISO 724 / Shigley Table 8-1 (coarse pitch)",
+          "note": ""
+        },
+        {
+          "area": "thread",
+          "item": "M10 tensile stress area",
+          "tool": 57.98947542534723,
+          "ref": 58.0,
+          "unit": "mm2",
+          "err_pct": -0.01814581836684485,
+          "verdict": "OK",
+          "source": "ISO 898-1 / ISO 724 / Shigley Table 8-1 (coarse pitch)",
+          "note": ""
+        },
+        {
+          "area": "thread",
+          "item": "M12 tensile stress area",
+          "tool": 84.26636752380863,
+          "ref": 84.3,
+          "unit": "mm2",
+          "err_pct": -0.039896175790476336,
+          "verdict": "OK",
+          "source": "ISO 898-1 / ISO 724 / Shigley Table 8-1 (coarse pitch)",
+          "note": ""
+        },
+        {
+          "area": "thread",
+          "item": "M16 tensile stress area",
+          "tool": 156.66814448611206,
+          "ref": 157.0,
+          "unit": "mm2",
+          "err_pct": -0.21137293878213037,
+          "verdict": "OK",
+          "source": "ISO 898-1 / ISO 724 / Shigley Table 8-1 (coarse pitch)",
+          "note": ""
+        },
+        {
+          "area": "thread",
+          "item": "M20 tensile stress area",
+          "tool": 244.79397575955002,
+          "ref": 245.0,
+          "unit": "mm2",
+          "err_pct": -0.08409152671427651,
+          "verdict": "OK",
+          "source": "ISO 898-1 / ISO 724 / Shigley Table 8-1 (coarse pitch)",
+          "note": ""
+        },
+        {
+          "area": "screw",
+          "item": "power screw raise torque (hand 26.18 N m)",
+          "tool": 26.176954744992933,
+          "ref": 26.176954744992933,
+          "unit": "N m",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived): Shigley Ex.8-1 inputs",
+          "note": ""
+        },
+        {
+          "area": "screw",
+          "item": "power screw efficiency (hand 0.311)",
+          "tool": 0.31129415799840937,
+          "ref": 0.3112941579984093,
+          "unit": "",
+          "err_pct": 1.7832378091573914e-14,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "spring",
+          "item": "helical spring rate d4 G/(8 D3 N) (d2,D20,N10,G79.3)",
+          "tool": 1.9825,
+          "ref": 1.9825,
+          "unit": "N/mm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "spring",
+          "item": "Wahl factor C=10",
+          "tool": 1.1448333333333331,
+          "ref": 1.1448333333333331,
+          "unit": "",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Eq.10-5",
+          "note": ""
+        },
+        {
+          "area": "bearing",
+          "item": "ball L10 hours C/P=2 @1000 rpm",
+          "tool": 133.33333333333334,
+          "ref": 133.33333333333334,
+          "unit": "h",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "ISO 281 basic rating life (hand)",
+          "note": ""
+        },
+        {
+          "area": "fatigue",
+          "item": "Se = ka kb Se' (Sut690, d32, machined)",
+          "tool": 235.54357665217336,
+          "ref": 235.54357665217336,
+          "unit": "MPa",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Eqs.6-8,6-19,6-20 (hand)",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "contact ratio 20/40 m2 20deg (hand 1.635)",
+          "tool": 1.6351859635714583,
+          "ref": 1.6355,
+          "unit": "",
+          "err_pct": -0.019201249070110924,
+          "verdict": "OK",
+          "source": "Shigley MED / Roark (hand-derived)",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Nmin undercut 20deg = 2/sin^2",
+          "tool": 17.09726434082606,
+          "ref": 17.09726434082606,
+          "unit": "",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Eq.13-11",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Lewis Y z=17",
+          "tool": 0.302,
+          "ref": 0.303,
+          "unit": "",
+          "err_pct": -0.33003300330033036,
+          "verdict": "OK",
+          "source": "Shigley Table 14-2",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Lewis Y z=20",
+          "tool": 0.322,
+          "ref": 0.322,
+          "unit": "",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Table 14-2",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Lewis Y z=30",
+          "tool": 0.359,
+          "ref": 0.359,
+          "unit": "",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Table 14-2",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Lewis Y z=50",
+          "tool": 0.409,
+          "ref": 0.409,
+          "unit": "",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Table 14-2",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Lewis stress Wt/(b m Y)",
+          "tool": 38.81987577639752,
+          "ref": 38.81987577639752,
+          "unit": "MPa",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Eq.14-3",
+          "note": ""
+        },
+        {
+          "area": "gear",
+          "item": "Cp steel-steel sqrt(MPa)",
+          "tool": 189.68694731093876,
+          "ref": 191.0,
+          "unit": "sqrt(MPa)",
+          "err_pct": -0.6874621408697578,
+          "verdict": "OK",
+          "source": "Shigley Table 14-8 (rounded value 191)",
+          "note": ""
+        },
+        {
+          "area": "Kt",
+          "item": "plate hole Kt d/w=0.2",
+          "tool": 2.506464,
+          "ref": 2.506464,
+          "unit": "",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Peterson/Shigley A-15-1 fit",
+          "note": ""
+        },
+        {
+          "area": "flywheel",
+          "item": "E=1/2 I w^2 (0.5 kg m2, 3000 rpm)",
+          "tool": 24674.011002723397,
+          "ref": 24674.011002723397,
+          "unit": "J",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "hand",
+          "note": ""
+        },
+        {
+          "area": "bolt",
+          "item": "preload T/(K d): 40 N m, M10, K=0.2",
+          "tool": 20000.0,
+          "ref": 20000.0,
+          "unit": "N",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "Shigley Eq.8-27 (hand)",
+          "note": ""
+        }
+      ]
+    },
+    "cal_fea": {
+      "status": "completed",
+      "seconds": 31.383955790952314,
+      "rows": [
+        {
+          "area": "FEA",
+          "item": "cantilever tip deflection h=5.0 mm",
+          "tool": 0.45233191698032926,
+          "ref": 0.45714285714285713,
+          "unit": "mm",
+          "err_pct": -1.0523931605529706,
+          "verdict": "OK",
+          "source": "Euler-Bernoulli closed form (hand)",
+          "note": ""
+        },
+        {
+          "area": "FEA",
+          "item": "cantilever tip deflection h=2.5 mm",
+          "tool": 0.4534858848383879,
+          "ref": 0.45714285714285713,
+          "unit": "mm",
+          "err_pct": -0.7999626916026393,
+          "verdict": "OK",
+          "source": "Euler-Bernoulli closed form (hand)",
+          "note": ""
+        },
+        {
+          "area": "FEA",
+          "item": "cantilever tip deflection h=1.25 mm",
+          "tool": 0.45408755311113647,
+          "ref": 0.45714285714285713,
+          "unit": "mm",
+          "err_pct": -0.6683477569388949,
+          "verdict": "OK",
+          "source": "Euler-Bernoulli closed form (hand)",
+          "note": ""
+        },
+        {
+          "area": "FEA",
+          "item": "cantilever peak von Mises (clamped-end singularity) h=1.25",
+          "tool": 25.15793016368103,
+          "ref": 24.0,
+          "unit": "MPa",
+          "err_pct": 4.824709015337625,
+          "verdict": "OK",
+          "source": "6FL/(b h^2); FEA peak at fixed face is mesh dependent",
+          "note": "peak near a rigid clamp is a singularity: value drifts with mesh; do not gate on it without convergence guard"
+        },
+        {
+          "area": "FEA",
+          "item": "plate with hole peak vM h=2.0 mm",
+          "tool": 59.704303626610994,
+          "ref": 62.66159999999999,
+          "unit": "MPa",
+          "err_pct": -4.719471531829701,
+          "verdict": "OK",
+          "source": "Peterson Kt=2.5065 x net-section stress (infinite-plate fit, finite end effects ignored)",
+          "note": "clamped end adds its own stress; Poisson restraint at x=min raises peak"
+        },
+        {
+          "area": "FEA",
+          "item": "plate-hole h=1.0",
+          "tool": "nan",
+          "ref": 62.66159999999999,
+          "unit": "MPa",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "mesh too large: 115604 elements at mesh_size=1 (limit 40000); retry with mesh_si",
+          "note": ""
+        },
+        {
+          "area": "FEA",
+          "item": "plate-hole h=0.6",
+          "tool": "nan",
+          "ref": 62.66159999999999,
+          "unit": "MPa",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "mesh too large: 516440 elements at mesh_size=0.6 (limit 40000); retry with mesh_",
+          "note": ""
+        }
+      ]
+    },
+    "cal_materials": {
+      "status": "completed",
+      "seconds": 0.004025666043162346,
+      "rows": [
+        {
+          "area": "FDM",
+          "item": "PLA E_mpa (DB vs printed literature 2300-3368)",
+          "tool": 2600,
+          "ref": 2834.0,
+          "unit": "MPa",
+          "err_pct": -8.256880733944955,
+          "verdict": "OK",
+          "source": "Prusament PLA TDS (reseller copy) https://www.matterhackers.com/r/xFvGl8 (2.3-2.4 GPa printed); Bambu PLA Basic TDS via retailers https://filament2print.com/en/bio-sustainable/3506-pla-basic-bambu-lab.html (2.58); Tymrak, Kreiger, Pearce, Mater. Des. 58 (2014) https://digitalcommons.mtu.edu/materials_fp/49 (3.37)",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "PLA yield_mpa (DB vs printed literature 35-59)",
+          "tool": 50,
+          "ref": 47.0,
+          "unit": "MPa",
+          "err_pct": 6.382978723404255,
+          "verdict": "OK",
+          "source": "Bambu PLA Basic TDS via retailers https://filament2print.com/en/bio-sustainable/3506-pla-basic-bambu-lab.html (35+-4); Prusament PLA TDS (reseller copy) https://www.matterhackers.com/r/xFvGl8 (51-59); Tymrak, Kreiger, Pearce, Mater. Des. 58 (2014) https://digitalcommons.mtu.edu/materials_fp/49 (56.6)",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "PETG E_mpa (DB vs printed literature 1500-1600)",
+          "tool": 1600,
+          "ref": 1550.0,
+          "unit": "MPa",
+          "err_pct": 3.225806451612903,
+          "verdict": "OK",
+          "source": "Prusament PETG TDS (reseller copy) https://www.3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf printed 1.5-1.6 GPa (another PETG sheet quotes 2.98 GPa: unreconciled)",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "PETG yield_mpa (DB vs printed literature 47-50)",
+          "tool": 45,
+          "ref": 48.5,
+          "unit": "MPa",
+          "err_pct": -7.216494845360824,
+          "verdict": "OK",
+          "source": "Prusament PETG TDS (reseller copy) https://www.3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf",
+          "note": "below range"
+        },
+        {
+          "area": "FDM",
+          "item": "ABS E_mpa (DB vs printed literature 1807-2400)",
+          "tool": 2200,
+          "ref": 2103.5,
+          "unit": "MPa",
+          "err_pct": 4.587592108390777,
+          "verdict": "OK",
+          "source": "Stratasys ABS-M30 datasheet https://go.stratasys.com/rs/533-LAV-099/images/MDS_FDM_ABS-M30_A4_0920a.pdf (2.3-2.4); Tymrak, Kreiger, Pearce, Mater. Des. 58 (2014) https://digitalcommons.mtu.edu/materials_fp/49 (1.81)",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "ABS yield_mpa (DB vs printed literature 27.5-30.8)",
+          "tool": 30,
+          "ref": 29.15,
+          "unit": "MPa",
+          "err_pct": 2.9159519725557512,
+          "verdict": "OK",
+          "source": "Stratasys ABS-M30 datasheet https://go.stratasys.com/rs/533-LAV-099/images/MDS_FDM_ABS-M30_A4_0920a.pdf; Tymrak, Kreiger, Pearce, Mater. Des. 58 (2014) https://digitalcommons.mtu.edu/materials_fp/49 (28.5 UTS)",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "PA12 E_mpa (DB vs printed literature 1250-1510)",
+          "tool": 1500,
+          "ref": 1380.0,
+          "unit": "MPa",
+          "err_pct": 8.695652173913043,
+          "verdict": "OK",
+          "source": "Stratasys FDM Nylon 12 datasheet https://go.stratasys.com/rs/533-LAV-099/images/12_FDM_Nylon_12_A4_0921a.pdf",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "PA12 yield_mpa (DB vs printed literature 41.8-49.3)",
+          "tool": 45,
+          "ref": 45.55,
+          "unit": "MPa",
+          "err_pct": -1.2074643249176666,
+          "verdict": "OK",
+          "source": "Stratasys FDM Nylon 12 datasheet https://go.stratasys.com/rs/533-LAV-099/images/12_FDM_Nylon_12_A4_0921a.pdf",
+          "note": "inside range"
+        },
+        {
+          "area": "FDM",
+          "item": "PLA Z-strength knock-down (DB vs 0.8-0.8)",
+          "tool": 0.5,
+          "ref": 0.8,
+          "unit": "ratio",
+          "err_pct": -37.50000000000001,
+          "verdict": "OK",
+          "source": "Sacramento State MS thesis (Bambu P1S, single printer, not peer reviewed) https://scholars.csus.edu/esploro/outputs/graduate/Mechanical-and-FEA-comparison-of-FDM/99258311232901671 (derived 1/1.246); one Prusament sheet shows vertical >= horizontal, i.e. NOT a Z-tension test",
+          "note": "lower = safer; DB is at or below the literature => not optimistic, but literature spread is wide and printer/chamber dependent"
+        },
+        {
+          "area": "FDM",
+          "item": "PETG Z-strength knock-down (DB vs 0.44-0.44)",
+          "tool": 0.5,
+          "ref": 0.44,
+          "unit": "ratio",
+          "err_pct": 13.636363636363635,
+          "verdict": "OPTIMISTIC",
+          "source": "Sacramento State MS thesis (Bambu P1S, single printer, not peer reviewed) https://scholars.csus.edu/esploro/outputs/graduate/Mechanical-and-FEA-comparison-of-FDM/99258311232901671 (derived 1/2.279)",
+          "note": "lower = safer; DB is at or below the literature => not optimistic, but literature spread is wide and printer/chamber dependent"
+        },
+        {
+          "area": "FDM",
+          "item": "ABS Z-strength knock-down (DB vs 0.7-0.89)",
+          "tool": 0.6,
+          "ref": 0.7949999999999999,
+          "unit": "ratio",
+          "err_pct": -24.528301886792452,
+          "verdict": "OK",
+          "source": "Sacramento State MS thesis (Bambu P1S, single printer, not peer reviewed) https://scholars.csus.edu/esploro/outputs/graduate/Mechanical-and-FEA-comparison-of-FDM/99258311232901671 (0.70); Stratasys ABS-M30 datasheet https://go.stratasys.com/rs/533-LAV-099/images/MDS_FDM_ABS-M30_A4_0920a.pdf ZX/XZ yield 27.5/30.8 = 0.89 (industrial heated chamber; ZX elongation only 1.8%)",
+          "note": "lower = safer; DB is at or below the literature => not optimistic, but literature spread is wide and printer/chamber dependent"
+        },
+        {
+          "area": "FDM",
+          "item": "PA12 Z-strength knock-down (DB vs 0.85-0.85)",
+          "tool": 0.6,
+          "ref": 0.85,
+          "unit": "ratio",
+          "err_pct": -29.411764705882355,
+          "verdict": "OK",
+          "source": "Stratasys FDM Nylon 12 datasheet https://go.stratasys.com/rs/533-LAV-099/images/12_FDM_Nylon_12_A4_0921a.pdf ZX/XZ yield 41.8/49.3 (industrial machine)",
+          "note": "lower = safer; DB is at or below the literature => not optimistic, but literature spread is wide and printer/chamber dependent"
+        },
+        {
+          "area": "FDM",
+          "item": "infill / wall-count effect on stiffness and strength",
+          "tool": "nan",
+          "ref": "nan",
+          "unit": "",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "FEA models a SOLID part (print3d.estimate_print uses infill only for mass/time); a 15% gyroid part is far weaker/softer than solid FEA. No calibration possible: not modelled",
+          "note": ""
+        },
+        {
+          "area": "FDM",
+          "item": "creep / stress relaxation of PLA, PETG under sustained load",
+          "tool": "nan",
+          "ref": "nan",
+          "unit": "",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "no creep modulus in DB; I found studies (e.g. https://www.scielo.br/j/rmat/a/k7YbRX5pcCNTvLYVJyPnMFt/abstract/?lang=en) but no usable number, so UNVERIFIED",
+          "note": ""
+        },
+        {
+          "area": "FDM",
+          "item": "moisture (nylon) and temperature (PLA near 50 C) knock-down",
+          "tool": "nan",
+          "ref": "nan",
+          "unit": "",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "not modelled; tmax_c is a single cut-off",
+          "note": ""
+        }
+      ]
+    },
+    "cal_actuators": {
+      "status": "completed",
+      "seconds": 0.001983333029784262,
+      "rows": [
+        {
+          "area": "motor",
+          "item": "XL430-W250 stall torque @12V",
+          "tool": 1.5,
+          "ref": 1.5,
+          "unit": "N m",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "XL430-W250 no-load speed @12V",
+          "tool": 61,
+          "ref": 61,
+          "unit": "rpm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "XL430-W250 stall current @12V",
+          "tool": 1.4,
+          "ref": 1.4,
+          "unit": "A",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (DB field is the stall current)",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "XM430-W350 stall torque @12V",
+          "tool": 4.1,
+          "ref": 4.1,
+          "unit": "N m",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "XM430-W350 no-load speed @12V",
+          "tool": 46,
+          "ref": 46,
+          "unit": "rpm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "XM430-W350 stall current @12V",
+          "tool": 2.3,
+          "ref": 2.3,
+          "unit": "A",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "MG996R stall torque @6V (11 kgf cm)",
+          "tool": 1.08,
+          "ref": 1.0787315,
+          "unit": "N m",
+          "err_pct": 0.11759181965114737,
+          "verdict": "OK",
+          "source": "TowerPro MG996R datasheet https://courses.ece.cornell.edu/ece5990/ECE5725_Spring2020_Projects/May_15_Demo/Smart%20Lock/W_pp445_yl656/datasheet/MG996R_Tower-Pro.pdf",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "MG996R no-load speed @6V (0.14 s/60deg)",
+          "tool": 71,
+          "ref": 71.42857142857143,
+          "unit": "rpm",
+          "err_pct": -0.6000000000000028,
+          "verdict": "OK",
+          "source": "TowerPro MG996R datasheet https://courses.ece.cornell.edu/ece5990/ECE5725_Spring2020_Projects/May_15_Demo/Smart%20Lock/W_pp445_yl656/datasheet/MG996R_Tower-Pro.pdf (DB had 100 rpm before the fix)",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "SG90 stall torque @4.8V (1.8 kgf cm)",
+          "tool": 0.18,
+          "ref": 0.1765197,
+          "unit": "N m",
+          "err_pct": 1.9716212977928198,
+          "verdict": "OK",
+          "source": "SG90 datasheet mirror https://bit.nkust.edu.tw/~csshieh/teach/111A/mc/datasheet/SG90.pdf (clone listings say 1.2: batch-dependent)",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "SG90 no-load speed (0.1 s/60deg)",
+          "tool": 100,
+          "ref": 100,
+          "unit": "rpm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "SG90 datasheet mirror https://bit.nkust.edu.tw/~csshieh/teach/111A/mc/datasheet/SG90.pdf",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "LX-16A stall torque @7.4V (19.5 kgf cm)",
+          "tool": 1.91,
+          "ref": 1.91229675,
+          "unit": "N m",
+          "err_pct": -0.12010426729011492,
+          "verdict": "OK",
+          "source": "Hiwonder LX-16A manual https://cdn.robotshop.com/rbm/a5e9ab51-86bc-497b-adac-003de3088fb7/9/92896585-5e83-4c7c-a663-650b81e5978b/67e9729b_lx-16a-serial-bus-servo-user-manual.pdf",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "LX-16A speed (0.19 s/60deg)",
+          "tool": 52.6,
+          "ref": 52.63157894736842,
+          "unit": "rpm",
+          "err_pct": -0.05999999999999091,
+          "verdict": "OK",
+          "source": "Hiwonder LX-16A manual https://cdn.robotshop.com/rbm/a5e9ab51-86bc-497b-adac-003de3088fb7/9/92896585-5e83-4c7c-a663-650b81e5978b/67e9729b_lx-16a-serial-bus-servo-user-manual.pdf (0.14 s in other listings: unresolved)",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "17HS4401 holding torque (40 N cm)",
+          "tool": 0.4,
+          "ref": 0.4,
+          "unit": "N m",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "17HS4401 listings https://www.datasheetcafe.com/17hs4401s-datasheet/ , https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm (43 N cm in one listing)",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "17HS4401 phase resistance",
+          "tool": 1.5,
+          "ref": 1.5,
+          "unit": "ohm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "17HS4401 listings https://www.datasheetcafe.com/17hs4401s-datasheet/ , https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "17HS4401 inductance",
+          "tool": 2.8,
+          "ref": 2.8,
+          "unit": "mH",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "17HS4401 listings https://www.datasheetcafe.com/17hs4401s-datasheet/ , https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "17HS4401 mass (220 g vs 280 g listings)",
+          "tool": 0.28,
+          "ref": 0.22,
+          "unit": "kg",
+          "err_pct": 27.27272727272728,
+          "verdict": "OK",
+          "source": "17HS4401 listings https://www.datasheetcafe.com/17hs4401s-datasheet/ , https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm listings disagree 220-280 g",
+          "note": "ambiguous reference"
+        },
+        {
+          "area": "motor",
+          "item": "17HS4401 rotor inertia (54 g cm2)",
+          "tool": 0.054,
+          "ref": 0.054,
+          "unit": "kg cm2",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "17HS4401 listings https://www.datasheetcafe.com/17hs4401s-datasheet/ , https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "17HS4401 winding rise at rated current (80 K vendor)",
+          "tool": 80.02009894504019,
+          "ref": 80.0,
+          "unit": "K",
+          "err_pct": 0.025123681300236456,
+          "verdict": "OK",
+          "source": "vendor listing: 80 C max rise, both phases on (https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm); old DB gave 13 K",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "D6374 torque constant",
+          "tool": 0.055,
+          "ref": 0.055,
+          "unit": "N m/A",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "ODrive motor guide https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "D6374 kv x V = no-load rpm",
+          "tool": 3600,
+          "ref": 3600,
+          "unit": "rpm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "ODrive motor guide https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html (150 rpm/V)",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "D6374 phase resistance (phase-neutral 39 mohm)",
+          "tool": 0.039,
+          "ref": 0.039,
+          "unit": "ohm",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "ODrive motor guide https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html",
+          "note": ""
+        },
+        {
+          "area": "motor",
+          "item": "D6374 DB continuous torque vs ODrive calc 2.76 N m (S1, 48 V)",
+          "tool": 2.0,
+          "ref": 2.756,
+          "unit": "N m",
+          "err_pct": -27.4310595065312,
+          "verdict": "OK",
+          "source": "ODrive motor guide https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html (calculator output; thermal setup dependent)",
+          "note": "DB lower = conservative"
+        },
+        {
+          "area": "motor",
+          "item": "A2212-1000KV kt vs 60/(2 pi Kv)",
+          "tool": 0.0095,
+          "ref": 0.009549296585513721,
+          "unit": "N m/A",
+          "err_pct": -0.5162326363232292,
+          "verdict": "OK",
+          "source": "physics identity 9.55/Kv; ODrive publishes 8.27/Kv (FOC Iq convention), DB mixes both conventions",
+          "note": "kt convention differs ~13%: check which current (line/Iq) the sizing uses"
+        },
+        {
+          "area": "motor",
+          "item": "T-Motor-MN5008-KV340 kt vs 60/(2 pi Kv)",
+          "tool": 0.028,
+          "ref": 0.02808616642798153,
+          "unit": "N m/A",
+          "err_pct": -0.3067931260838979,
+          "verdict": "OK",
+          "source": "physics identity 9.55/Kv; ODrive publishes 8.27/Kv (FOC Iq convention), DB mixes both conventions",
+          "note": "kt convention differs ~13%: check which current (line/Iq) the sizing uses"
+        },
+        {
+          "area": "motor",
+          "item": "ODrive-D6374-150KV kt vs 60/(2 pi Kv)",
+          "tool": 0.055,
+          "ref": 0.06366197723675814,
+          "unit": "N m/A",
+          "err_pct": -13.606202026280686,
+          "verdict": "OK",
+          "source": "physics identity 9.55/Kv; ODrive publishes 8.27/Kv (FOC Iq convention), DB mixes both conventions",
+          "note": "kt convention differs ~13%: check which current (line/Iq) the sizing uses"
+        }
+      ]
+    },
+    "cal_spice": {
+      "status": "completed",
+      "seconds": 0.7561755419592373,
+      "rows": [
+        {
+          "area": "SPICE",
+          "item": "LM317 Vout, 240/720 ohm",
+          "tool": 5.035981,
+          "ref": 5.036,
+          "unit": "V",
+          "err_pct": -0.0003772835583794926,
+          "verdict": "OK",
+          "source": "TI LM317 datasheet formula Vout=Vref(1+R2/R1)+Iadj*R2, Iadj 50 uA typ https://html.alldatasheet.com/html-pdf/95604/TI/LM317KTER/107/4/LM317KTER.html",
+          "note": ""
+        },
+        {
+          "area": "SPICE",
+          "item": "LM317 Vref tolerance 1.2-1.3 V (+-4%) => Vout 4.8-5.2 V (+-0.2 V)",
+          "tool": "nan",
+          "ref": "nan",
+          "unit": "V",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "TI datasheet Vref min/max not extracted in my search; the .op model uses exactly 1.25 V, so a single run hides +-4%; use worst_case/monte_carlo tools",
+          "note": ""
+        },
+        {
+          "area": "SPICE",
+          "item": "555 astable f = 1.44/((R1+2R2)C)",
+          "tool": 678.8082841763,
+          "ref": 685.7142857142858,
+          "unit": "Hz",
+          "err_pct": -1.0071252242895856,
+          "verdict": "OK",
+          "source": "textbook (ln2 derivation); datasheet initial accuracy ~1.5% typ / 2.25% max (ST/Fairchild) https://www.alldatasheet.jp/datasheet-pdf/pdf/447534/TGS/NE555D.html",
+          "note": "real parts also drift with VCC, temperature, capacitor tolerance (5-20% electrolytics/ceramics); not in a single run"
+        },
+        {
+          "area": "SPICE",
+          "item": "RC low-pass -3 dB (10k, 15.915 nF)",
+          "tool": 1000.0311493878003,
+          "ref": 1000.0310593270208,
+          "unit": "Hz",
+          "err_pct": 9.005798234437746e-06,
+          "verdict": "OK",
+          "source": "closed form",
+          "note": ""
+        },
+        {
+          "area": "SPICE",
+          "item": "LM358 gain-11 closed-loop f-3dB = GBW/11",
+          "tool": 92744.38042194762,
+          "ref": 90909.09090909091,
+          "unit": "Hz",
+          "err_pct": 2.0188184641423734,
+          "verdict": "OK",
+          "source": "LM358 GBW 1 MHz typ (ON Semi; TI quotes different, vendor-dependent; recalled, not web-verified)",
+          "note": ""
+        },
+        {
+          "area": "SPICE",
+          "item": "TL072 gain-11 closed-loop f-3dB = GBW/11",
+          "tool": 279013.73344644246,
+          "ref": 272727.2727272727,
+          "unit": "Hz",
+          "err_pct": 2.3050355970289114,
+          "verdict": "OK",
+          "source": "TL072 GBW 3 MHz typ (TI/ST; recalled, not web-verified)",
+          "note": ""
+        },
+        {
+          "area": "SPICE",
+          "item": "buck Vout = Vref(1+R1/R2) (1.23 V ref)",
+          "tool": 5.063186939428253,
+          "ref": 5.0635,
+          "unit": "V",
+          "err_pct": -0.006182691255988136,
+          "verdict": "OK",
+          "source": "LM2596-ADJ datasheet formula Vout=Vref(1+R2/R1) https://www.ti.com/document-viewer/LM2596/datasheet",
+          "note": ""
+        },
+        {
+          "area": "SPICE",
+          "item": "buck inductor ripple dI = Vout(1-D)/(L f)",
+          "tool": 0.6279501659999999,
+          "ref": 0.5912858802953231,
+          "unit": "A",
+          "err_pct": 6.200771391051045,
+          "verdict": "OK",
+          "source": "textbook CCM buck; TI LM2596 33 uH / 12 V->5 V design point https://www.ti.com/document-viewer/LM2596/datasheet",
+          "note": "Vout=5.06 V; real inductor tolerance +-20% and saturation (Isat) alter ripple; model uses ind_params table"
+        }
+      ]
+    },
+    "cal_thermal": {
+      "status": "completed",
+      "seconds": 4.254454790963791,
+      "rows": [
+        {
+          "area": "thermal",
+          "item": "FEA bar conduction Rth = L/(kA) (Al6061 100x10x10, 10 W)",
+          "tool": 5.988023952095624,
+          "ref": 5.9880239520958085,
+          "unit": "K/W",
+          "err_pct": -3.085176558670355e-12,
+          "verdict": "OK",
+          "source": "Fourier closed form (hand)",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "FEA block with convection: Tmax-Tamb = Q/(hA) (Bi<<1)",
+          "tool": 125.04824024582274,
+          "ref": 125.0,
+          "unit": "K",
+          "err_pct": 0.03859219665819182,
+          "verdict": "OK",
+          "source": "lumped closed form (hand)",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "long straight fin Q = sqrt(hPkA) theta",
+          "tool": 4.195006003156189,
+          "ref": 4.195235392680606,
+          "unit": "W",
+          "err_pct": -0.005467858247394808,
+          "verdict": "OK",
+          "source": "Incropera Eq.3.80 (hand)",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "default natural-convection h=10 (defaults.json range 5-15) vs Churchill-Chu + radiation, painted/plastic eps 0.9, 10 cm plate, dT 30 K",
+          "tool": 10.0,
+          "ref": 11.77656569412774,
+          "unit": "W/m2K",
+          "err_pct": -15.08560084722837,
+          "verdict": "OK",
+          "source": "Incropera Eq.9.27 + linearised radiation (hand-evaluated in cal_thermal.py), air props at 40 C; gases 2-25 W/m2K (Incropera Table 1.1)",
+          "note": "h_conv=5.49 W/m2K; real enclosures, shading, orientation vary +-50%"
+        },
+        {
+          "area": "thermal",
+          "item": "same default vs BARE/shiny metal (eps 0.1): radiation nearly absent",
+          "tool": 10.0,
+          "ref": 6.192048803949782,
+          "unit": "W/m2K",
+          "err_pct": 61.49743512391574,
+          "verdict": "OPTIMISTIC",
+          "source": "same correlation; the DB cannot distinguish surface finish, so bare aluminium parts run hotter than predicted",
+          "note": "h_conv=5.49 W/m2K; real enclosures, shading, orientation vary +-50%"
+        },
+        {
+          "area": "thermal",
+          "item": "L7805 TO-220 theta_JA",
+          "tool": 50,
+          "ref": 50.0,
+          "unit": "K/W",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "ST L78xx datasheet mirror https://html.alldatasheet.com/html-pdf/555057/STMICROELECTRONICS/L7805/13630/7/L7805.html",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "AMS1117 SOT-223 theta_JA",
+          "tool": 90,
+          "ref": 90.0,
+          "unit": "K/W",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "AMS1117 datasheet (spec 90; 45 with good copper; 60-150 in other listings) https://html.alldatasheet.net/html-pdf/205691/ADMOS/AMS1117-3.3/794/5/AMS1117-3.3.html",
+          "note": "strongly layout dependent: DB value is a mid-conservative single number"
+        },
+        {
+          "area": "thermal",
+          "item": "LM317 theta_JA = 50 K/W",
+          "tool": 50.0,
+          "ref": "nan",
+          "unit": "K/W",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "no datasheet value verified (TI LM317 TO-220 lists a much lower RthJA than 50 in some revisions; not confirmed)",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "MIC5219-3.3 theta_JA = 220 K/W",
+          "tool": 220.0,
+          "ref": "nan",
+          "unit": "K/W",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "no datasheet value verified (TI LM317 TO-220 lists a much lower RthJA than 50 in some revisions; not confirmed)",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "LP2985-3.3 theta_JA = 220 K/W",
+          "tool": 220.0,
+          "ref": "nan",
+          "unit": "K/W",
+          "err_pct": "nan",
+          "verdict": "UNVERIFIED",
+          "source": "no datasheet value verified (TI LM317 TO-220 lists a much lower RthJA than 50 in some revisions; not confirmed)",
+          "note": ""
+        },
+        {
+          "area": "thermal",
+          "item": "Tj = Ta + P theta: 7805, 12->5 V @0.5 A, 25 C, no heatsink",
+          "tool": 200.0,
+          "ref": 200.0,
+          "unit": "C",
+          "err_pct": 0.0,
+          "verdict": "OK",
+          "source": "hand; exceeds Tjmax 125 C => needs heatsink",
+          "note": ""
+        }
+      ]
+    }
+  }
+}

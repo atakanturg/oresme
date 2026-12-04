@@ -1,0 +1,44 @@
+oresme circuit
+X_U1 0 IN2 IN1 VM OUT1 OUT2 HBRIDGE
+R_U1_ilim ILIM 0 1e9
+C_CB VM 0 100n
+R_RILIM ILIM 0 33k tc1=1e-4
+V_VVM VM 0 DC 12
+V_V1 IN1 0 PWL(0 0 1m 0 1.01m 3.3 2m 3.3 2.01m 0 3m 0 3.01m 3.3 4m 3.3)
+V_V2 IN2 0 PWL(0 0 2m 0 2.01m 3.3 3m 3.3 3.01m 3.3 4m 3.3 4.01m 0 5m 0)
+R_RM OUT1 MOTOR 12 tc1=1e-4
+L_LM MOTOR OUT2 10m
+* DRV8871-like brushed-DC H-bridge: behavioral macro-model from datasheet-typical numbers (assumed): IN1/IN2 logic (1.5 V threshold): 10 forward, 01 reverse, 11 brake (both low-side FETs on), 00 coast (all FETs off); Rds(HS+LS)=0.565, body diodes.
+* Truth table and ILIM interface follow TI DRV8871 datasheet Rev B, Table 1, §7.3.1. Current regulation/timing/protection are not modeled.
+.subckt HBRIDGE gn in1 in2 vm out1 out2
+Bl1 l1 0 V=(v(in1)-v(gn))>1.5?0:(v(in2)-v(gn))>1.5?1:0
+Bl2 l2 0 V=(v(in2)-v(gn))>1.5?0:(v(in1)-v(gn))>1.5?1:0
+Bb b 0 V=((v(in1)-v(gn))>1.5&&(v(in2)-v(gn))>1.5)?1:0
+Bh1c h1c 0 V=((v(in1)-v(gn))>1.5&&(v(in2)-v(gn))<=1.5)?1:0
+Bh2c h2c 0 V=((v(in2)-v(gn))>1.5&&(v(in1)-v(gn))<=1.5)?1:0
+Sh1 vm o1 h1c 0 SWH
+Sl1 o1 gn l1 0 SWL
+Sb1 o1 gn b 0 SWL
+Sh2 vm o2 h2c 0 SWH
+Sl2 o2 gn l2 0 SWL
+Sb2 o2 gn b 0 SWL
+Dh1 o1 vm DBD
+Dl1 gn o1 DBD
+Dh2 o2 vm DBD
+Dl2 gn o2 DBD
+Rout1 o1 out1 1m
+Rout2 o2 out2 1m
+Iq vm gn DC 3m
+.model SWH SW(VT=0.5 VH=0.1 RON=0.3 ROFF=10meg)
+.model SWL SW(VT=0.5 VH=0.1 RON=0.265 ROFF=10meg)
+.model DBD D(IS=1e-9 N=1.2 RS=0.1 CJO=100p BV=60)
+.ends HBRIDGE
+.tran 2u 5m
+.control
+save all
+set wr_singlescale
+set wr_vecnames
+run
+wrdata vectors.txt v(OUT2)
+.endc
+.end

@@ -1,0 +1,166 @@
+{
+ "id": "hinged-box-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference is hand-authored by us; it shows feasibility, not professional quality. Motion metrics are rigid-body geometric sweeps.",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 18577.363,
+   "mass_g": 23.5933,
+   "com_x_mm": 29.9903,
+   "com_y_mm": 22.6355,
+   "com_z_mm": 12.066,
+   "inertia_xx_g_mm2": 6972.4084,
+   "inertia_yy_g_mm2": 10175.7702,
+   "inertia_zz_g_mm2": 13771.0199,
+   "inertia_xy_g_mm2": 4.8898,
+   "inertia_xz_g_mm2": 2.0448,
+   "inertia_yz_g_mm2": -525.2634,
+   "bbox_x_mm": 60.0,
+   "bbox_y_mm": 48.0,
+   "bbox_z_mm": 25.0,
+   "solid_count": 4.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.3012,
+   "hole_count": 2.0,
+   "min_hole_diameter_mm": 3.0,
+   "max_hole_diameter_mm": 3.4,
+   "asm_interference_mm3": 0.0,
+   "asm_min_gap_mm": 0.0,
+   "mech_joint_count": 1.0,
+   "mech_loop_count": 0.0
+  }
+ },
+ "reference": {
+  "id": "hinged-box-ref",
+  "name": "hand-authored hinged box",
+  "urls": [],
+  "files": [
+   "hinged_box/ref_hinged_box.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a small PETG storage box with a hinged lid, as ONE build123d Compound whose solids are labelled: 'base' (open-top box, internal cavity at least 50x30x15 mm), 'lid' (seated on top of the base, covering it) and the hinge hardware (use standard parts: `from oresme.tools.standard_parts import screw, nut`, or A.Assembly().hardware(...) with an M3 screw and nut as the hinge pin, clearance holes per ISO 273). Declare the mechanism in the script: MECH = {'joints':[{'name':'hinge','type':'revolute','parent':'base','child':'lid','axis':[...],'origin':[x,y,z] (a point on the hinge axis),'range':[0,120]}],'drive':{'joint':'hinge'},'rigid':{...hardware label: link it is bolted to...}}. The lid must open 100 degrees (hinge joint value 0 -> 100 deg; choose the axis sign so it opens upward) without any part touching or overlapping another, keeping a measurable clearance. Use mechanism_check M1 to verify the sweep.",
+  "material": "PETG",
+  "frame_note": "Z up. Box footprint in the XY plane, lid on top; the hinge axis is horizontal along one of the box edges.",
+  "motion_cases": [
+   {
+    "id": "M1",
+    "joint": "hinge",
+    "range": [
+     0,
+     100
+    ],
+    "steps": 12,
+    "tol_mm3": 0.5
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "at least base, lid and the hinge hardware (3+ solids)",
+    "metric": "solid_count",
+    "comparator": ">=",
+    "target": 3.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "closed box: no overlap between any parts",
+    "metric": "asm_interference_mm3",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "lid seated on the base when closed",
+    "metric": "pair_gap_mm@base|lid",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "lid opens 100 degrees (joint value 0 -> 100)",
+    "metric": "achieved_range@M1",
+    "comparator": ">=",
+    "target": 100.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "no interference at any step of the opening sweep",
+    "metric": "motion_max_interference_mm3@M1",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "at least 0.05 mm clearance between moving and fixed parts while opening",
+    "metric": "motion_min_gap_mm@M1",
+    "comparator": ">=",
+    "target": 0.05,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "hinge axis really sits on the lid/base geometry",
+    "metric": "mech_anchor_error_mm@M1",
+    "comparator": "<=",
+    "target": 4.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "open-lid envelope height <= 70 mm",
+    "metric": "motion_envelope_z_mm@M1",
+    "comparator": "<=",
+    "target": 70.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "overall closed length <= 70 mm",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 70.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "overall closed width <= 55 mm",
+    "metric": "bbox_y_mm",
+    "comparator": "<=",
+    "target": 55.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "overall closed height <= 30 mm",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 30.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R13",
+    "text": "mass no more than 1.4x the reference",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 33.0306,
+    "tolerance": 0
+   }
+  ]
+ }
+}

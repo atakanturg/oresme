@@ -1,0 +1,1 @@
+Hand-authored by the Oresme authors (frame description + tools/frames.py solids). Not a professional design.

@@ -1,0 +1,64 @@
+{
+ "id": "h4-hexapod-leg",
+ "difficulty": "hard",
+ "discipline": "mechanical",
+ "prompt": "Design one hexapod leg (3 DOF: coxa yaw, femur pitch, tibia pitch) for a 1.5 kg six-legged robot: static stance on 3 legs, 120 mm femur and 150 mm tibia, 35 mm step height, servos sized with 2x torque margin at the worst stance pose.",
+ "playbook": {
+  "classes": [
+   "gait",
+   "arm"
+  ],
+  "concept": true,
+  "refine": true
+ },
+ "acceptance": [
+  {
+   "id": "L1",
+   "text": "worst-pose joint torque margin >= 2",
+   "metric": "motor_torque_margin@A1",
+   "comparator": ">=",
+   "target": 2
+  },
+  {
+   "id": "L2",
+   "text": "reach >= 270 mm",
+   "metric": "reach_mm@P1",
+   "comparator": ">=",
+   "target": 270
+  },
+  {
+   "id": "L3",
+   "text": "range of motion achieved",
+   "metric": "achieved_range@M1",
+   "comparator": ">=",
+   "target": 90
+  },
+  {
+   "id": "L4",
+   "text": "interference 0",
+   "metric": "motion_max_interference_mm3@M1",
+   "comparator": "<=",
+   "target": 1
+  },
+  {
+   "id": "L5",
+   "text": "stance stability margin >= 0",
+   "metric": "stability_margin_mm",
+   "comparator": ">=",
+   "target": 0
+  }
+ ],
+ "required_artifacts": [
+  "concept(>=3 alternatives, hand-calc backed, rejection reasons)",
+  "backers for gait,arm",
+  "weakest-link iteration"
+ ],
+ "failure_modes_targeted": [
+  "fused blob",
+  "unverified claim",
+  "stub detail",
+  "joint does not assemble",
+  "echoed measurement",
+  "passes gates but looks wrong"
+ ]
+}

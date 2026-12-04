@@ -1,0 +1,124 @@
+{
+ "id": "zanchor-proxy-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "medium",
+ "fairness_note": "SYNTHETIC PROXY: the professional part was not designed for this load case. A win here shows stiffness-to-weight efficiency under a stated load inside the same envelope, NOT superiority at the part's real function. Real-interface task (mounting holes, fasteners) is planned as v2.",
+ "derivation": {
+  "reference_metrics": {
+   "bbox_x_mm": 44.2202,
+   "bbox_y_mm": 40.8,
+   "bbox_z_mm": 15.0,
+   "mass_g": 10.6896,
+   "volume_mm3": 10278.4678,
+   "min_wall_thickness_mm": 1.189,
+   "overhang_area_mm2": 203.8009,
+   "deflection_mm@LC1": 0.3053,
+   "safety_factor@LC1": 1.7212,
+   "max_von_mises_mpa@LC1": 23.2401,
+   "fea_deflection_change_pct@LC1": 1.2333
+  },
+  "slack": "mass +1%, deflection +1%; envelope +/-0.5 mm",
+  "safety_factor_note": "peak stress at the clamp is singular and mesh-dependent (knowledge/mechanical.md #15); reported, not a requirement",
+  "material_assumption": "ABS typical values; the Voron BOM material is not asserted"
+ },
+ "reference": {
+  "id": "M2-z_chain_bottom_anchor",
+  "name": "Voron 2.4 z chain bottom anchor",
+  "urls": [
+   "https://github.com/VoronDesign/Voron-2"
+  ],
+  "files": [
+   "M2/z_chain_bottom_anchor/z_chain_bottom_anchor.stl"
+  ]
+ },
+ "spec": {
+  "objective": "Design a single-piece printed ABS bracket that spans a rectangular envelope of about 44.2 x 40.8 x 15.0 mm (X x Y x Z; Z is up and the print bed). It is clamped across its whole x-min end and carries a 20 N downward (-Z) load spread over its whole x-max end. Match or beat the stiffness, strength and mass targets below.",
+  "material": "ABS",
+  "fea_mesh_size": 2.5,
+  "frame_note": "X runs from the clamped end (min) to the loaded end (max); Z up; the part must touch both end planes so the clamp and load regions exist.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solid",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "single solid",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 1,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "length X spans the envelope",
+    "metric": "bbox_x_mm",
+    "comparator": "==",
+    "target": 44.22,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R4",
+    "text": "width Y spans the envelope",
+    "metric": "bbox_y_mm",
+    "comparator": "==",
+    "target": 40.8,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R5",
+    "text": "height Z spans the envelope",
+    "metric": "bbox_z_mm",
+    "comparator": "==",
+    "target": 15.0,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R6",
+    "text": "mass no more than the professional design",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 10.797,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "tip deflection no worse than the professional design",
+    "metric": "deflection_mm@LC1",
+    "comparator": "<=",
+    "target": 0.308,
+    "tolerance": 0
+   }
+  ],
+  "load_cases": [
+   {
+    "id": "LC1",
+    "description": "Clamp the x-min end, 20 N downward (-Z) on the x-max end (synthetic stiffness test)",
+    "fixed": [
+     {
+      "axis": "x",
+      "side": "min",
+      "tol": 0.3
+     }
+    ],
+    "loads": [
+     {
+      "axis": "x",
+      "side": "max",
+      "tol": 0.3,
+      "force": [
+       0,
+       0,
+       -20
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

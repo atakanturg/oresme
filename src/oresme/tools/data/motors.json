@@ -1,0 +1,827 @@
+{
+ "_note": "Curated motor DB. assumed_typical=true: representative class values, NOT exact datasheet numbers; verify with the vendor datasheet at the source URL before purchase. torque in N.m, inertia kg.cm2, mass kg. Stepper ts_points = [rpm, pull-out N.m] at the listed drive voltage (assumed curve shape). Stepper rth_c_w = 80 K / (2 phases x I_rated^2 x R): vendor listings give 80 C max winding rise at rated current with two phases on (17HS4401: https://thepihut.com/products/nema-17-stepper-motor-42mm-x-40mm); applied to the whole family by assumption. Old value 3.0 C/W under-predicted winding temperature ~3x (see docs/CALIBRATION.md).",
+ "motors": [
+  {
+   "id": "17HS4401",
+   "type": "stepper",
+   "family": "nema17",
+   "name": "NEMA17 40 mm 1.7 A",
+   "voltage_v": 24,
+   "rated_current_a": 1.7,
+   "holding_torque_nm": 0.4,
+   "rated_torque_nm": 0.32,
+   "resistance_ohm": 1.5,
+   "inductance_mh": 2.8,
+   "rotor_inertia_kgcm2": 0.054,
+   "mass_kg": 0.28,
+   "step_deg": 1.8,
+   "no_load_rpm": 1200,
+   "kt_nm_a": 0.2353,
+   "rth_c_w": 9.23,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     0.36
+    ],
+    [
+     100,
+     0.32
+    ],
+    [
+     300,
+     0.248
+    ],
+    [
+     600,
+     0.16
+    ],
+    [
+     900,
+     0.108
+    ],
+    [
+     1200,
+     0.076
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-40ncm-56-6oz-in-1-7a-3-4v-42x42x40mm-4-wires-17hs4401.html",
+   "assumed_typical": true
+  },
+  {
+   "id": "17HS3401",
+   "type": "stepper",
+   "family": "nema17",
+   "name": "NEMA17 34 mm 1.3 A",
+   "voltage_v": 24,
+   "rated_current_a": 1.3,
+   "holding_torque_nm": 0.28,
+   "rated_torque_nm": 0.224,
+   "resistance_ohm": 2.1,
+   "inductance_mh": 2.5,
+   "rotor_inertia_kgcm2": 0.034,
+   "mass_kg": 0.22,
+   "step_deg": 1.8,
+   "no_load_rpm": 1200,
+   "kt_nm_a": 0.2154,
+   "rth_c_w": 11.27,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     0.252
+    ],
+    [
+     100,
+     0.224
+    ],
+    [
+     300,
+     0.1736
+    ],
+    [
+     600,
+     0.112
+    ],
+    [
+     900,
+     0.0756
+    ],
+    [
+     1200,
+     0.0532
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/17HS3401",
+   "assumed_typical": true
+  },
+  {
+   "id": "17HS2408",
+   "type": "stepper",
+   "family": "nema17",
+   "name": "NEMA17 28 mm 0.6 A",
+   "voltage_v": 24,
+   "rated_current_a": 0.6,
+   "holding_torque_nm": 0.12,
+   "rated_torque_nm": 0.096,
+   "resistance_ohm": 6.5,
+   "inductance_mh": 6.0,
+   "rotor_inertia_kgcm2": 0.018,
+   "mass_kg": 0.13,
+   "step_deg": 1.8,
+   "no_load_rpm": 1200,
+   "kt_nm_a": 0.2,
+   "rth_c_w": 17.09,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     0.108
+    ],
+    [
+     100,
+     0.096
+    ],
+    [
+     300,
+     0.0744
+    ],
+    [
+     600,
+     0.048
+    ],
+    [
+     900,
+     0.0324
+    ],
+    [
+     1200,
+     0.0228
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/17HS2408",
+   "assumed_typical": true
+  },
+  {
+   "id": "17HS19-2004S1",
+   "type": "stepper",
+   "family": "nema17",
+   "name": "NEMA17 48 mm 2.0 A",
+   "voltage_v": 24,
+   "rated_current_a": 2.0,
+   "holding_torque_nm": 0.59,
+   "rated_torque_nm": 0.472,
+   "resistance_ohm": 1.4,
+   "inductance_mh": 2.8,
+   "rotor_inertia_kgcm2": 0.082,
+   "mass_kg": 0.4,
+   "step_deg": 1.8,
+   "no_load_rpm": 1200,
+   "kt_nm_a": 0.295,
+   "rth_c_w": 7.14,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     0.531
+    ],
+    [
+     100,
+     0.472
+    ],
+    [
+     300,
+     0.3658
+    ],
+    [
+     600,
+     0.236
+    ],
+    [
+     900,
+     0.1593
+    ],
+    [
+     1200,
+     0.1121
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/17HS19-2004S1",
+   "assumed_typical": true
+  },
+  {
+   "id": "14HS13-0804S",
+   "type": "stepper",
+   "family": "nema14",
+   "name": "NEMA14 35 mm 0.8 A",
+   "voltage_v": 24,
+   "rated_current_a": 0.8,
+   "holding_torque_nm": 0.13,
+   "rated_torque_nm": 0.104,
+   "resistance_ohm": 4.5,
+   "inductance_mh": 4.2,
+   "rotor_inertia_kgcm2": 0.013,
+   "mass_kg": 0.17,
+   "step_deg": 1.8,
+   "no_load_rpm": 1200,
+   "kt_nm_a": 0.1625,
+   "rth_c_w": 13.89,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     0.117
+    ],
+    [
+     150,
+     0.0975
+    ],
+    [
+     400,
+     0.065
+    ],
+    [
+     800,
+     0.039
+    ],
+    [
+     1200,
+     0.026
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/14HS13-0804S",
+   "assumed_typical": true
+  },
+  {
+   "id": "23HS22-2804S",
+   "type": "stepper",
+   "family": "nema23",
+   "name": "NEMA23 56 mm 2.8 A",
+   "voltage_v": 48,
+   "rated_current_a": 2.8,
+   "holding_torque_nm": 1.26,
+   "rated_torque_nm": 1.008,
+   "resistance_ohm": 0.9,
+   "inductance_mh": 2.5,
+   "rotor_inertia_kgcm2": 0.3,
+   "mass_kg": 0.7,
+   "step_deg": 1.8,
+   "no_load_rpm": 2000,
+   "kt_nm_a": 0.45,
+   "rth_c_w": 5.67,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     1.134
+    ],
+    [
+     200,
+     1.008
+    ],
+    [
+     500,
+     0.7812
+    ],
+    [
+     1000,
+     0.5292
+    ],
+    [
+     1500,
+     0.378
+    ],
+    [
+     2000,
+     0.252
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/23HS22-2804S",
+   "assumed_typical": true
+  },
+  {
+   "id": "23HS30-2804S",
+   "type": "stepper",
+   "family": "nema23",
+   "name": "NEMA23 76 mm 2.8 A",
+   "voltage_v": 48,
+   "rated_current_a": 2.8,
+   "holding_torque_nm": 1.89,
+   "rated_torque_nm": 1.512,
+   "resistance_ohm": 1.13,
+   "inductance_mh": 3.6,
+   "rotor_inertia_kgcm2": 0.48,
+   "mass_kg": 1.0,
+   "step_deg": 1.8,
+   "no_load_rpm": 2000,
+   "kt_nm_a": 0.675,
+   "rth_c_w": 4.52,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     1.701
+    ],
+    [
+     200,
+     1.512
+    ],
+    [
+     500,
+     1.1718
+    ],
+    [
+     1000,
+     0.7938
+    ],
+    [
+     1500,
+     0.567
+    ],
+    [
+     2000,
+     0.378
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/23HS30-2804S",
+   "assumed_typical": true
+  },
+  {
+   "id": "23HS45-4204S",
+   "type": "stepper",
+   "family": "nema23",
+   "name": "NEMA23 112 mm 4.2 A",
+   "voltage_v": 48,
+   "rated_current_a": 4.2,
+   "holding_torque_nm": 3.0,
+   "rated_torque_nm": 2.4,
+   "resistance_ohm": 0.8,
+   "inductance_mh": 3.2,
+   "rotor_inertia_kgcm2": 0.78,
+   "mass_kg": 1.4,
+   "step_deg": 1.8,
+   "no_load_rpm": 2000,
+   "kt_nm_a": 0.7143,
+   "rth_c_w": 2.83,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     2.7
+    ],
+    [
+     200,
+     2.4
+    ],
+    [
+     500,
+     1.86
+    ],
+    [
+     1000,
+     1.26
+    ],
+    [
+     1500,
+     0.9
+    ],
+    [
+     2000,
+     0.6
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/23HS45-4204S",
+   "assumed_typical": true
+  },
+  {
+   "id": "34HS59-4204S",
+   "type": "stepper",
+   "family": "nema34",
+   "name": "NEMA34 59 mm 4.2 A",
+   "voltage_v": 60,
+   "rated_current_a": 4.2,
+   "holding_torque_nm": 4.5,
+   "rated_torque_nm": 3.6,
+   "resistance_ohm": 0.9,
+   "inductance_mh": 5.5,
+   "rotor_inertia_kgcm2": 1.4,
+   "mass_kg": 2.3,
+   "step_deg": 1.8,
+   "no_load_rpm": 1500,
+   "kt_nm_a": 1.0714,
+   "rth_c_w": 2.52,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     4.05
+    ],
+    [
+     150,
+     3.6
+    ],
+    [
+     400,
+     2.79
+    ],
+    [
+     800,
+     1.89
+    ],
+    [
+     1200,
+     1.35
+    ],
+    [
+     1500,
+     0.99
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/34HS59-4204S",
+   "assumed_typical": true
+  },
+  {
+   "id": "34HS46-4204S",
+   "type": "stepper",
+   "family": "nema34",
+   "name": "NEMA34 96 mm 4.2 A",
+   "voltage_v": 60,
+   "rated_current_a": 4.2,
+   "holding_torque_nm": 8.5,
+   "rated_torque_nm": 6.8,
+   "resistance_ohm": 1.0,
+   "inductance_mh": 7.7,
+   "rotor_inertia_kgcm2": 2.8,
+   "mass_kg": 3.6,
+   "step_deg": 1.8,
+   "no_load_rpm": 1500,
+   "kt_nm_a": 2.0238,
+   "rth_c_w": 2.27,
+   "tmax_winding_c": 130,
+   "ts_points": [
+    [
+     0,
+     7.65
+    ],
+    [
+     150,
+     6.8
+    ],
+    [
+     400,
+     5.27
+    ],
+    [
+     800,
+     3.57
+    ],
+    [
+     1200,
+     2.55
+    ],
+    [
+     1500,
+     1.87
+    ]
+   ],
+   "source": "https://www.omc-stepperonline.com/products/34HS46-4204S",
+   "assumed_typical": true
+  },
+  {
+   "id": "SG90",
+   "type": "servo",
+   "family": "hobby_servo",
+   "name": "TowerPro SG90 micro servo",
+   "voltage_v": 4.8,
+   "stall_torque_nm": 0.18,
+   "rated_torque_nm": 0.06,
+   "no_load_rpm": 100,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.009,
+   "source": "http://www.towerpro.com.tw/product/sg90-7/",
+   "assumed_typical": true,
+   "gear_ratio": null,
+   "note": "0.1 s/60 deg at 4.8 V; plastic gears"
+  },
+  {
+   "id": "MG90S",
+   "type": "servo",
+   "family": "hobby_servo",
+   "name": "TowerPro MG90S metal-gear micro servo",
+   "voltage_v": 4.8,
+   "stall_torque_nm": 0.21,
+   "rated_torque_nm": 0.07,
+   "no_load_rpm": 100,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.013,
+   "source": "http://www.towerpro.com.tw/product/mg90s/",
+   "assumed_typical": true
+  },
+  {
+   "id": "MG996R",
+   "type": "servo",
+   "family": "hobby_servo",
+   "name": "TowerPro MG996R servo",
+   "voltage_v": 6.0,
+   "stall_torque_nm": 1.08,
+   "rated_torque_nm": 0.35,
+   "no_load_rpm": 71,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.055,
+   "source": "http://www.towerpro.com.tw/product/mg996r/",
+   "assumed_typical": true,
+   "note": "stall 9.4 kg.cm at 4.8 V, 11 at 6 V; speed 0.17 s/60deg @4.8 V, 0.14 s/60deg @6 V = 71 rpm (was 100: optimistic, fixed per calibration); datasheet https://courses.ece.cornell.edu/ece5990/ECE5725_Spring2020_Projects/May_15_Demo/Smart%20Lock/W_pp445_yl656/datasheet/MG996R_Tower-Pro.pdf"
+  },
+  {
+   "id": "DS3218",
+   "type": "servo",
+   "family": "hobby_servo",
+   "name": "DSServo DS3218 20 kg servo",
+   "voltage_v": 6.8,
+   "stall_torque_nm": 1.96,
+   "rated_torque_nm": 0.65,
+   "no_load_rpm": 100,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.06,
+   "source": "https://www.dsservo.com/",
+   "assumed_typical": true
+  },
+  {
+   "id": "XL430-W250",
+   "type": "servo",
+   "family": "smart_servo",
+   "name": "ROBOTIS Dynamixel XL430-W250-T",
+   "voltage_v": 12,
+   "stall_torque_nm": 1.5,
+   "rated_torque_nm": 0.5,
+   "no_load_rpm": 61,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.057,
+   "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+   "assumed_typical": true,
+   "rated_current_a": 1.4
+  },
+  {
+   "id": "XM430-W350",
+   "type": "servo",
+   "family": "smart_servo",
+   "name": "ROBOTIS Dynamixel XM430-W350-R",
+   "voltage_v": 12,
+   "stall_torque_nm": 4.1,
+   "rated_torque_nm": 1.4,
+   "no_load_rpm": 46,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.082,
+   "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+   "assumed_typical": true,
+   "rated_current_a": 2.3
+  },
+  {
+   "id": "LX-16A",
+   "type": "servo",
+   "family": "smart_servo",
+   "name": "Hiwonder LewanSoul LX-16A serial bus servo",
+   "voltage_v": 7.4,
+   "stall_torque_nm": 1.91,
+   "rated_torque_nm": 0.6,
+   "no_load_rpm": 52.6,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.055,
+   "source": "https://cdn.robotshop.com/rbm/a5e9ab51-86bc-497b-adac-003de3088fb7/9/92896585-5e83-4c7c-a663-650b81e5978b/67e9729b_lx-16a-serial-bus-servo-user-manual.pdf",
+   "assumed_typical": true,
+   "note": "manual: 19.5 kg.cm stall at 7.4 V (=1.91 N.m), 0.19 s/60deg (=52.6 rpm; some listings say 0.14 s = 71 rpm, unresolved so the slower is used); stall current listed 1.1-3 A (unresolved); mass NOT verified"
+  },
+  {
+   "id": "A2212-1000KV",
+   "type": "bldc",
+   "family": "hobby_bldc",
+   "name": "A2212/13T 1000 KV outrunner",
+   "voltage_v": 11.1,
+   "stall_torque_nm": 0.18,
+   "rated_torque_nm": 0.08,
+   "no_load_rpm": 11100,
+   "rotor_inertia_kgcm2": 0.9,
+   "mass_kg": 0.052,
+   "source": "https://www.hobbyking.com/",
+   "assumed_typical": true,
+   "kv": 1000,
+   "resistance_ohm": 0.09,
+   "kt_nm_a": 0.0095,
+   "rated_current_a": 12,
+   "rth_c_w": 6.0,
+   "tmax_winding_c": 100
+  },
+  {
+   "id": "2204-260KV",
+   "type": "bldc",
+   "family": "gimbal",
+   "name": "2204 260 KV gimbal motor",
+   "voltage_v": 12,
+   "stall_torque_nm": 0.04,
+   "rated_torque_nm": 0.02,
+   "no_load_rpm": 3100,
+   "rotor_inertia_kgcm2": 0.15,
+   "mass_kg": 0.026,
+   "source": "https://www.ebay.com/",
+   "assumed_typical": true,
+   "kv": 260,
+   "resistance_ohm": 11.0,
+   "kt_nm_a": 0.037,
+   "rated_current_a": 1.0,
+   "rth_c_w": 10.0,
+   "tmax_winding_c": 100
+  },
+  {
+   "id": "GM6208",
+   "type": "bldc",
+   "family": "gimbal",
+   "name": "iPower GM6208 gimbal motor",
+   "voltage_v": 24,
+   "stall_torque_nm": 0.4,
+   "rated_torque_nm": 0.15,
+   "no_load_rpm": 1000,
+   "rotor_inertia_kgcm2": 1.2,
+   "mass_kg": 0.16,
+   "source": "https://www.ipowerus.com/",
+   "assumed_typical": true,
+   "kv": 36,
+   "resistance_ohm": 12.0,
+   "kt_nm_a": 0.27,
+   "rated_current_a": 2.0,
+   "rth_c_w": 6.0,
+   "tmax_winding_c": 100
+  },
+  {
+   "id": "T-Motor-MN5008-KV340",
+   "type": "bldc",
+   "family": "hobby_bldc",
+   "name": "T-Motor MN5008 KV340",
+   "voltage_v": 24,
+   "stall_torque_nm": 1.0,
+   "rated_torque_nm": 0.55,
+   "no_load_rpm": 8160,
+   "rotor_inertia_kgcm2": 4.0,
+   "mass_kg": 0.18,
+   "source": "https://store.tmotor.com/",
+   "assumed_typical": true,
+   "kv": 340,
+   "resistance_ohm": 0.11,
+   "kt_nm_a": 0.028,
+   "rated_current_a": 18,
+   "rth_c_w": 2.5,
+   "tmax_winding_c": 120
+  },
+  {
+   "id": "ODrive-D6374-150KV",
+   "type": "bldc",
+   "family": "hobby_bldc",
+   "name": "ODrive D6374 150 KV",
+   "voltage_v": 24,
+   "stall_torque_nm": 5.0,
+   "rated_torque_nm": 2.0,
+   "no_load_rpm": 3600,
+   "rotor_inertia_kgcm2": 15.0,
+   "mass_kg": 0.88,
+   "source": "https://odriverobotics.com/shop/odrive-custom-motor-d6374",
+   "assumed_typical": true,
+   "kv": 150,
+   "resistance_ohm": 0.039,
+   "kt_nm_a": 0.055,
+   "rated_current_a": 50,
+   "rth_c_w": 1.0,
+   "tmax_winding_c": 120
+  },
+  {
+   "id": "Pololu-37D-50:1",
+   "type": "dc_gearmotor",
+   "family": "dc_gearmotor",
+   "name": "Pololu 37D 12 V 50:1 metal gearmotor",
+   "voltage_v": 12,
+   "stall_torque_nm": 0.88,
+   "rated_torque_nm": 0.25,
+   "no_load_rpm": 200,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.21,
+   "source": "https://www.pololu.com/product/4753",
+   "assumed_typical": true,
+   "gear_ratio": 50,
+   "stall_current_a": 5.5,
+   "resistance_ohm": 2.2,
+   "kt_nm_a": 0.16,
+   "rated_current_a": 1.0,
+   "rth_c_w": 8.0,
+   "tmax_winding_c": 100,
+   "efficiency": 0.7
+  },
+  {
+   "id": "Pololu-37D-131:1",
+   "type": "dc_gearmotor",
+   "family": "dc_gearmotor",
+   "name": "Pololu 37D 12 V 131:1 metal gearmotor",
+   "voltage_v": 12,
+   "stall_torque_nm": 2.1,
+   "rated_torque_nm": 0.6,
+   "no_load_rpm": 76,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.21,
+   "source": "https://www.pololu.com/product/4756",
+   "assumed_typical": true,
+   "gear_ratio": 131,
+   "stall_current_a": 5.5,
+   "resistance_ohm": 2.2,
+   "kt_nm_a": 0.38,
+   "rated_current_a": 1.0,
+   "rth_c_w": 8.0,
+   "tmax_winding_c": 100,
+   "efficiency": 0.6
+  },
+  {
+   "id": "JGA25-370-60rpm",
+   "type": "dc_gearmotor",
+   "family": "dc_gearmotor",
+   "name": "JGA25-370 12 V gearmotor 60 rpm",
+   "voltage_v": 12,
+   "stall_torque_nm": 0.6,
+   "rated_torque_nm": 0.15,
+   "no_load_rpm": 60,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.09,
+   "source": "https://www.aliexpress.com/",
+   "assumed_typical": true,
+   "gear_ratio": 150,
+   "stall_current_a": 1.2,
+   "resistance_ohm": 10.0,
+   "kt_nm_a": 0.5,
+   "rated_current_a": 0.3,
+   "rth_c_w": 12.0,
+   "tmax_winding_c": 90,
+   "efficiency": 0.6
+  },
+  {
+   "id": "N20-100:1-6V",
+   "type": "dc_gearmotor",
+   "family": "dc_gearmotor",
+   "name": "N20 micro metal gearmotor 6 V 100:1",
+   "voltage_v": 6,
+   "stall_torque_nm": 0.1,
+   "rated_torque_nm": 0.03,
+   "no_load_rpm": 300,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.011,
+   "source": "https://www.pololu.com/product/3074",
+   "assumed_typical": true,
+   "gear_ratio": 100,
+   "stall_current_a": 0.6,
+   "resistance_ohm": 10.0,
+   "kt_nm_a": 0.17,
+   "rated_current_a": 0.1,
+   "rth_c_w": 25.0,
+   "tmax_winding_c": 80,
+   "efficiency": 0.5
+  },
+  {
+   "id": "TT-motor-1:48",
+   "type": "dc_gearmotor",
+   "family": "dc_gearmotor",
+   "name": "TT hobby gearmotor 1:48 (3-6 V)",
+   "voltage_v": 6,
+   "stall_torque_nm": 0.08,
+   "rated_torque_nm": 0.03,
+   "no_load_rpm": 200,
+   "rotor_inertia_kgcm2": null,
+   "mass_kg": 0.03,
+   "source": "https://www.adafruit.com/product/3777",
+   "assumed_typical": true,
+   "gear_ratio": 48,
+   "stall_current_a": 0.8,
+   "resistance_ohm": 7.5,
+   "kt_nm_a": 0.1,
+   "rated_current_a": 0.25,
+   "rth_c_w": 20.0,
+   "tmax_winding_c": 80,
+   "efficiency": 0.55
+  },
+  {
+   "id": "RS775-12V",
+   "type": "dc_gearmotor",
+   "family": "dc_motor",
+   "name": "RS-775 12 V DC motor (no gearbox)",
+   "voltage_v": 12,
+   "stall_torque_nm": 0.35,
+   "rated_torque_nm": 0.09,
+   "no_load_rpm": 6000,
+   "rotor_inertia_kgcm2": 1.1,
+   "mass_kg": 0.37,
+   "source": "https://www.banebots.com/",
+   "assumed_typical": true,
+   "gear_ratio": 1,
+   "stall_current_a": 20,
+   "resistance_ohm": 0.6,
+   "kt_nm_a": 0.018,
+   "rated_current_a": 5,
+   "rth_c_w": 4.0,
+   "tmax_winding_c": 120
+  },
+  {
+   "id": "Maxon-RE35-90W",
+   "type": "dc_gearmotor",
+   "family": "dc_motor",
+   "name": "maxon RE 35 (273752) 90 W brushed",
+   "voltage_v": 24,
+   "stall_torque_nm": 0.9,
+   "rated_torque_nm": 0.1,
+   "no_load_rpm": 7000,
+   "rotor_inertia_kgcm2": 0.67,
+   "mass_kg": 0.34,
+   "source": "https://www.maxongroup.com/",
+   "assumed_typical": true,
+   "gear_ratio": 1,
+   "resistance_ohm": 0.317,
+   "kt_nm_a": 0.0302,
+   "stall_current_a": 75,
+   "rated_current_a": 3.5,
+   "rth_c_w": 4.0,
+   "tmax_winding_c": 125
+  }
+ ]
+}

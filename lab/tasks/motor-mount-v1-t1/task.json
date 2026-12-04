@@ -1,0 +1,283 @@
+{
+ "id": "motor-mount-v1-t1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference is hand-authored by us around the same fixture; it shows feasibility, not professional quality. Hole checks use hole_count/min/max diameter only (positional `features` slice at 25/50/75% of the axis extent and cannot see plate holes); hole positions are forced only by the fixture bolts/boss (interference) and pair_gap, base hole positions are unconstrained.",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 30197.4445,
+   "mass_g": 38.3508,
+   "bbox_x_mm": 62.0,
+   "bbox_y_mm": 45.0,
+   "bbox_z_mm": 56.0,
+   "solid_count": 1.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.3282,
+   "hole_count": 7.0,
+   "min_hole_diameter_mm": 3.4,
+   "max_hole_diameter_mm": 22.8,
+   "pair_interference_mm3@design|motor": 0.0,
+   "pair_gap_mm@design|motor": 0.0,
+   "asm_interference_mm3": 0.0,
+   "asm_min_gap_mm": 0.0,
+   "min_wall_thickness_mm": 0.1033,
+   "wall_thickness_p05_mm": 3.9999,
+   "overhang_area_mm2": 215.4952,
+   "surface_area_mm2": 14838.0498,
+   "max_displacement_mm@LC1": 0.051,
+   "deflection_mm@LC1": 0.0109,
+   "max_von_mises_mpa@LC1": 1.3675,
+   "fea_deflection_change_pct@LC1": 0.5134,
+   "fea_stress_growth_pct@LC1": 14.5605,
+   "safety_factor@LC1": 32.9065,
+   "first_mode_hz@M1": 687.454,
+   "modal_change_pct@M1": 0.4676,
+   "mesh_watertight": 1.0,
+   "degenerate_faces": 0.0,
+   "nonmanifold_edges": 0.0,
+   "open_edges": 0.0,
+   "body_count": 1.0,
+   "asmodeled_support_fraction": 0.0145,
+   "asmodeled_bed_contact_mm2": 2668.2441,
+   "asmodeled_longest_bridge_mm": 1.9901,
+   "layer_load_alignment": 0.0,
+   "support_fraction": 0.0061,
+   "support_area_mm2": 89.7989,
+   "support_volume_mm3": 400.9287,
+   "longest_bridge_mm": 1.9901,
+   "bed_contact_area_mm2": 2916.1385,
+   "print_height_mm": 45.0,
+   "min_feature_mm": 3.9999,
+   "min_gap_between_walls_mm": 3.3937,
+   "warp_risk": 0.732,
+   "printable_orientation_ok": 1.0,
+   "print_time_min_est": 98.7325,
+   "filament_g_est": 21.2844
+  },
+  "slack": "mass +15%, deflection x1.5, safety factor x0.5, first mode x0.8"
+ },
+ "reference": {
+  "id": "motor-mount-ref",
+  "name": "hand-authored PETG L mount",
+  "urls": [],
+  "files": [
+   "motor_mount/ref_motor_mount.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a single-piece PETG L-shaped mounting bracket (base plate + vertical motor plate, ribs allowed) for a NEMA17 stepper motor supplied by the harness. The motor is available in your script as FIXTURES['motor'] (a build123d Shape, already positioned; do not include it in your result). Its square mounting face (42.3 mm) has a 22 mm x 2 mm pilot boss and four M3 screw shanks on a 31 mm square pattern, and the 5 mm shaft points toward -Y; the motor body lies on the +Y side of the mounting face. Your vertical motor plate must seat flush against that face (touching, no gap, no overlap), with a 22.5-23 mm pilot hole and four M3 clearance holes for the shanks. The horizontal base plate carries two M4 clearance holes for fixing the bracket down; its underside is the bed/mounting face. Return ONE solid bracket shaped as a real L. Loads: the base underside is fixed; the motor loads the motor plate with 60 N down (-Z) and 20 N sideways (+X), applied over the plate's outer (min-Y) face. The bracket should also resist vibration (first resonance with the base fixed) and print in PETG without supports in some orientation.",
+  "material": "PETG",
+  "fea_mesh_size": 3.0,
+  "supports_allowed": false,
+  "frame_note": "Z up. The motor is fixed in space (its axis is parallel to Y at z=32, its mounting face at y=5); your bracket is built around it. Base underside at min Z.",
+  "fixtures": [
+   {
+    "name": "motor",
+    "step": "motor.step",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "load_cases": [
+   {
+    "id": "LC1",
+    "description": "Base underside fixed to the mounting surface; motor load applied on the motor plate (60 N down, 20 N sideways +X)",
+    "fixed": [
+     {
+      "axis": "z",
+      "side": "min",
+      "tol": 0.3
+     }
+    ],
+    "loads": [
+     {
+      "axis": "y",
+      "side": "min",
+      "tol": 0.3,
+      "force": [
+       20,
+       0,
+       -60
+      ]
+     }
+    ]
+   }
+  ],
+  "modal_cases": [
+   {
+    "id": "M1",
+    "n_modes": 3,
+    "fixed": [
+     {
+      "axis": "z",
+      "side": "min",
+      "tol": 0.3
+     }
+    ],
+    "description": "Base underside fixed"
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solid",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "single solid (the motor is not part of your result)",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "no overlap with the motor",
+    "metric": "pair_interference_mm3@design|motor",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "motor face seated flush on the motor plate (contact, no gap)",
+    "metric": "pair_gap_mm@design|motor",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "genuine L shape: volume / convex-hull volume <= 0.75",
+    "metric": "convexity_ratio",
+    "comparator": "<=",
+    "target": 0.75,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "overall width (X) <= 64 mm",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 64.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "overall depth (Y) <= 56 mm",
+    "metric": "bbox_y_mm",
+    "comparator": "<=",
+    "target": 56.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "overall height (Z) <= 62 mm",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 62.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "at least 7 holes (pilot hole, four motor-screw holes, two base screw holes)",
+    "metric": "hole_count",
+    "comparator": ">=",
+    "target": 7.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "smallest hole >= 3.3 mm (M3 / M4 clearance)",
+    "metric": "min_hole_diameter_mm",
+    "comparator": ">=",
+    "target": 3.3,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "pilot hole between 22.5 and 23 mm: largest hole <= 23 mm",
+    "metric": "max_hole_diameter_mm",
+    "comparator": "<=",
+    "target": 23.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "pilot hole between 22.5 and 23 mm: largest hole >= 22.5 mm",
+    "metric": "max_hole_diameter_mm",
+    "comparator": ">=",
+    "target": 22.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R13",
+    "text": "deflection of the loaded motor plate under the load case at most (tightened to 0.0115)",
+    "metric": "deflection_mm@LC1",
+    "comparator": "<=",
+    "target": 0.0115,
+    "tolerance": 0
+   },
+   {
+    "id": "R14",
+    "text": "safety factor under the load case at least",
+    "metric": "safety_factor@LC1",
+    "comparator": ">=",
+    "target": 16.4532,
+    "tolerance": 0
+   },
+   {
+    "id": "R15",
+    "text": "first natural frequency (base fixed) at least (tightened to 650.0)",
+    "metric": "first_mode_hz@M1",
+    "comparator": ">=",
+    "target": 650.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R16",
+    "text": "prints in some orientation without supports",
+    "metric": "printable_orientation_ok",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R17",
+    "text": "watertight printable mesh",
+    "metric": "mesh_watertight",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R18",
+    "text": "mass no more than 1.15x the reference mount (tightened to 40.27)",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 40.27,
+    "tolerance": 0
+   }
+  ]
+ },
+ "transform": {
+  "kind": "tighten",
+  "targets": {
+   "R13": 0.0115,
+   "R15": 650.0,
+   "R18": 40.27
+  }
+ },
+ "derived_from": {
+  "task": "motor-mount-v1",
+  "sha256": "1f363e7c7a6cd8f6be459f5fbbbe4192628fac2add0734f9ea8e8593c1df87bf"
+ }
+}

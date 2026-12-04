@@ -1,0 +1,70 @@
+{
+ "id": "h2-planetary3",
+ "difficulty": "hard",
+ "discipline": "mechanical",
+ "prompt": "Design a 3-stage planetary gearbox, total ratio 60:1 +-5%, 2 N.m continuous output, NEMA17 input, with stated tolerances (ISO 286 fits for bearings and carrier pins), backlash <= 1 deg, and a housing that assembles. Material choice per part must be justified.",
+ "playbook": {
+  "classes": [
+   "gearbox"
+  ],
+  "concept": true,
+  "refine": true
+ },
+ "acceptance": [
+  {
+   "id": "G1",
+   "text": "total ratio 60 +-5%",
+   "metric": "gear_ratio",
+   "comparator": "==",
+   "target": 60
+  },
+  {
+   "id": "G2",
+   "text": "tooth bending SF >= 1.5",
+   "metric": "gear_bending_sf@B1",
+   "comparator": ">=",
+   "target": 1.5
+  },
+  {
+   "id": "G3",
+   "text": "bearing fit clearance >= 0",
+   "metric": "fit_min_clearance_mm",
+   "comparator": ">=",
+   "target": 0
+  },
+  {
+   "id": "G4",
+   "text": "no interference",
+   "metric": "motion_max_interference_mm3@M1",
+   "comparator": "<=",
+   "target": 1
+  },
+  {
+   "id": "G5",
+   "text": "trapped parts 0",
+   "metric": "trapped_parts",
+   "comparator": "==",
+   "target": 0
+  },
+  {
+   "id": "G6",
+   "text": "mass <= 600 g",
+   "metric": "mass_g",
+   "comparator": "<=",
+   "target": 600
+  }
+ ],
+ "required_artifacts": [
+  "concept(>=3 alternatives, hand-calc backed, rejection reasons)",
+  "backers for gearbox",
+  "weakest-link iteration"
+ ],
+ "failure_modes_targeted": [
+  "fused blob",
+  "unverified claim",
+  "stub detail",
+  "joint does not assemble",
+  "echoed measurement",
+  "passes gates but looks wrong"
+ ]
+}

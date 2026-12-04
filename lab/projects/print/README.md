@@ -1,0 +1,7 @@
+# Articulated finger payload-screen task
+
+`finger_gripper_task.json` is the frozen v1 harness brief; the runnable task copy is `lab/tasks/finger-gripper-v1/task.json`. The hand-authored feasibility CAD is `finger_gripper_reference.py`; `prepare_finger_gripper.py` exports it and checks the reference using `measure_all` and the exact task gates. Label-specific part bounding-box metrics enforce a 60-70 mm finger length and 8-14 mm width, with overall envelope and bore-size limits to reject tiny stubs and oversized holes.
+
+This is a two-piece articulated finger and palm demo. A purchased 4 mm pin is required for physical assembly and is deliberately excluded from the printed solids. V1 permits localized print supports and caps the separated-parts support estimate at 5%; the initial support-free assumption was too strict for the fork geometry. This is not a tendon-driven hand: tendon routing, force transfer, pin retention, hinge friction, grasp force, fatigue and printed-material strength remain manual physical checks.
+
+The fixed 5 N selected-part FEA case clamps the finger root and loads the fingertip. It excludes the palm and pin, so its factor of safety and deflection are beam-screening values only; they do not establish load transfer through the revolute joint. Motion travel, pivot location, collisions, bore geometry, mesh validity and per-part print analysis are separate harness measurements.

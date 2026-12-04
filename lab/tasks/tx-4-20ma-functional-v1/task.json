@@ -1,0 +1,463 @@
+{
+  "id": "tx-4-20ma-functional-v1",
+  "discipline": "electronics",
+  "version": 1,
+  "contamination_risk": "low",
+  "fairness_note": "Harness-owned PWL command and 250-ohm loop fixture; transistor and op-amp are generic behavioral/textbook models. Catalogue ratings and simulated behavior are assumed and are not physical validation.",
+  "derivation": {
+    "reference_note": "Reference uses negative feedback V_E=V_CTRL and I_LOOP=V_E/R_S. The listed endpoints are checked independently before simulator scoring."
+  },
+  "reference": {
+    "id": "circuit-tx-ref-v1",
+    "name": "4-20 mA transmitter reference",
+    "urls": [],
+    "files": [
+      "functional_circuits/tx.dut.json"
+    ]
+  },
+  "spec": {
+    "objective": "Design a ground-referenced three-wire 4-20 mA current-loop sink with separate +12 V loop supply, CTRL voltage input, and common ground. The fixture commands 1, 3, and 5 V at 250 ohm and checks a second 5 V condition at 100 ohms. Include negative-feedback control, a BJT pass device, emitter current-sense resistor, base resistor, and supply bypass capacitor. Meet all three current endpoints at 250 ohms, retain 20 mA at 100 ohms, and provide at least 1 V collector headroom across the tested 100-250 ohm load range. Use E24 resistor values.",
+    "discipline": "electronics",
+    "material": "PLA",
+    "frame_note": "Fixed interface nets CTRL, VLOOP, GND, SENSE and COLL; fixed command waveform, loads, analyses and metrics are harness-owned.",
+    "requirements": [
+      {
+        "id": "TX1",
+        "text": "op:isrc(VMON) <= -0.0038",
+        "metric": "op:isrc(VMON)",
+        "comparator": "<=",
+        "target": -0.0038,
+        "tolerance": 0
+      },
+      {
+        "id": "TX2",
+        "text": "op:isrc(VMON) >= -0.0044",
+        "metric": "op:isrc(VMON)",
+        "comparator": ">=",
+        "target": -0.0044,
+        "tolerance": 0
+      },
+      {
+        "id": "TX3",
+        "text": "cmd3:op:isrc(VMON) <= -0.0115",
+        "metric": "cmd3:op:isrc(VMON)",
+        "comparator": "<=",
+        "target": -0.0115,
+        "tolerance": 0
+      },
+      {
+        "id": "TX4",
+        "text": "cmd3:op:isrc(VMON) >= -0.0131",
+        "metric": "cmd3:op:isrc(VMON)",
+        "comparator": ">=",
+        "target": -0.0131,
+        "tolerance": 0
+      },
+      {
+        "id": "TX5",
+        "text": "cmd5:op:isrc(VMON) <= -0.019",
+        "metric": "cmd5:op:isrc(VMON)",
+        "comparator": "<=",
+        "target": -0.019,
+        "tolerance": 0
+      },
+      {
+        "id": "TX6",
+        "text": "cmd5:op:isrc(VMON) >= -0.0215",
+        "metric": "cmd5:op:isrc(VMON)",
+        "comparator": ">=",
+        "target": -0.0215,
+        "tolerance": 0
+      },
+      {
+        "id": "TX7",
+        "text": "cmd5_load100:op:isrc(VMON) <= -0.019",
+        "metric": "cmd5_load100:op:isrc(VMON)",
+        "comparator": "<=",
+        "target": -0.019,
+        "tolerance": 0
+      },
+      {
+        "id": "TX8",
+        "text": "cmd5_load100:op:isrc(VMON) >= -0.0215",
+        "metric": "cmd5_load100:op:isrc(VMON)",
+        "comparator": ">=",
+        "target": -0.0215,
+        "tolerance": 0
+      },
+      {
+        "id": "TX9",
+        "text": "wc:op:isrc(VMON):min >= -0.0044",
+        "metric": "wc:op:isrc(VMON):min",
+        "comparator": ">=",
+        "target": -0.0044,
+        "tolerance": 0
+      },
+      {
+        "id": "TX10",
+        "text": "wc:op:isrc(VMON):max <= -0.0038",
+        "metric": "wc:op:isrc(VMON):max",
+        "comparator": "<=",
+        "target": -0.0038,
+        "tolerance": 0
+      },
+      {
+        "id": "TX11",
+        "text": "wc:cmd3:op:isrc(VMON):min >= -0.0131",
+        "metric": "wc:cmd3:op:isrc(VMON):min",
+        "comparator": ">=",
+        "target": -0.0131,
+        "tolerance": 0
+      },
+      {
+        "id": "TX12",
+        "text": "wc:cmd3:op:isrc(VMON):max <= -0.0115",
+        "metric": "wc:cmd3:op:isrc(VMON):max",
+        "comparator": "<=",
+        "target": -0.0115,
+        "tolerance": 0
+      },
+      {
+        "id": "TX13",
+        "text": "wc:cmd5:op:isrc(VMON):min >= -0.0215",
+        "metric": "wc:cmd5:op:isrc(VMON):min",
+        "comparator": ">=",
+        "target": -0.0215,
+        "tolerance": 0
+      },
+      {
+        "id": "TX14",
+        "text": "wc:cmd5:op:isrc(VMON):max <= -0.019",
+        "metric": "wc:cmd5:op:isrc(VMON):max",
+        "comparator": "<=",
+        "target": -0.019,
+        "tolerance": 0
+      },
+      {
+        "id": "TX15",
+        "text": "wc:cmd5_load100:op:isrc(VMON):min >= -0.0215",
+        "metric": "wc:cmd5_load100:op:isrc(VMON):min",
+        "comparator": ">=",
+        "target": -0.0215,
+        "tolerance": 0
+      },
+      {
+        "id": "TX16",
+        "text": "wc:cmd5_load100:op:isrc(VMON):max <= -0.019",
+        "metric": "wc:cmd5_load100:op:isrc(VMON):max",
+        "comparator": "<=",
+        "target": -0.019,
+        "tolerance": 0
+      },
+      {
+        "id": "TX17",
+        "text": "tran:SENSE:mean_v >= 4.9",
+        "metric": "tran:SENSE:mean_v",
+        "comparator": ">=",
+        "target": 4.9,
+        "tolerance": 0
+      },
+      {
+        "id": "TX18",
+        "text": "tran:SENSE:mean_v <= 5.1",
+        "metric": "tran:SENSE:mean_v",
+        "comparator": "<=",
+        "target": 5.1,
+        "tolerance": 0
+      },
+      {
+        "id": "TX19",
+        "text": "wc:tran:COLL:min_v:min >= 1.0",
+        "metric": "wc:tran:COLL:min_v:min",
+        "comparator": ">=",
+        "target": 1.0,
+        "tolerance": 0
+      },
+      {
+        "id": "TX20",
+        "text": "erc_errors == 0",
+        "metric": "erc_errors",
+        "comparator": "==",
+        "target": 0,
+        "tolerance": 0
+      },
+      {
+        "id": "TX21",
+        "text": "connectivity_ok == 1",
+        "metric": "connectivity_ok",
+        "comparator": "==",
+        "target": 1,
+        "tolerance": 0
+      },
+      {
+        "id": "TX22",
+        "text": "drc_violations == 0",
+        "metric": "drc_violations",
+        "comparator": "==",
+        "target": 0,
+        "tolerance": 0
+      },
+      {
+        "id": "TX23",
+        "text": "unconnected_items == 0",
+        "metric": "unconnected_items",
+        "comparator": "==",
+        "target": 0,
+        "tolerance": 0
+      },
+      {
+        "id": "TX24",
+        "text": "trace_width_short_count == 0",
+        "metric": "trace_width_short_count",
+        "comparator": "==",
+        "target": 0,
+        "tolerance": 0
+      }
+    ],
+    "sim": {
+      "fixture": {
+        "parts": [
+          {
+            "ref": "VCC",
+            "lib": "Simulation_SPICE:VDC",
+            "value": "12"
+          },
+          {
+            "ref": "VCTRL",
+            "lib": "Simulation_SPICE:VDC",
+            "value": "PWL(0 1 1m 1 1.1m 3 2.1m 3 2.2m 5 3.2m 5)"
+          },
+          {
+            "ref": "RLOAD",
+            "lib": "Device:R",
+            "value": "250"
+          },
+          {
+            "ref": "VMON",
+            "lib": "Simulation_SPICE:VDC",
+            "value": "0"
+          }
+        ],
+        "nets": {
+          "VLOOP": [
+            "VCC.1",
+            "RLOAD.1"
+          ],
+          "GND": [
+            "VCC.2",
+            "VCTRL.2"
+          ],
+          "CTRL": [
+            "VCTRL.1"
+          ],
+          "MON1": [
+            "RLOAD.2",
+            "VMON.1"
+          ],
+          "COLL": [
+            "VMON.2"
+          ]
+        },
+        "power_flags": [
+          "VLOOP",
+          "GND",
+          "CTRL"
+        ]
+      },
+      "analysis": [
+        ".tran 2u 3.2m",
+        ".meas tran sense_12ma find v(SENSE) at=1.6m",
+        ".meas tran loop_4ma avg i(V_VMON) from=0.4m to=0.8m",
+        ".meas tran loop_12ma avg i(V_VMON) from=1.4m to=1.8m",
+        ".meas tran loop_20ma avg i(V_VMON) from=2.5m to=3.1m"
+      ],
+      "probes": {
+        "tran": {
+          "nodes": [
+            "SENSE",
+            "COLL"
+          ],
+          "window": [
+            0.0022,
+            0.0032
+          ]
+        },
+        "op_voltages": [
+          "SENSE",
+          "COLL"
+        ],
+        "op_currents": [
+          "VMON"
+        ]
+      },
+      "variants": {
+        "cmd3": {
+          "fixture": {
+            "parts": [
+              {
+                "ref": "VCC",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "12"
+              },
+              {
+                "ref": "VCTRL",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "3"
+              },
+              {
+                "ref": "RLOAD",
+                "lib": "Device:R",
+                "value": "250"
+              },
+              {
+                "ref": "VMON",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "0"
+              }
+            ],
+            "nets": {
+              "VLOOP": [
+                "VCC.1",
+                "RLOAD.1"
+              ],
+              "GND": [
+                "VCC.2",
+                "VCTRL.2"
+              ],
+              "CTRL": [
+                "VCTRL.1"
+              ],
+              "MON1": [
+                "RLOAD.2",
+                "VMON.1"
+              ],
+              "COLL": [
+                "VMON.2"
+              ]
+            },
+            "power_flags": [
+              "VLOOP",
+              "GND",
+              "CTRL"
+            ]
+          }
+        },
+        "cmd5": {
+          "fixture": {
+            "parts": [
+              {
+                "ref": "VCC",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "12"
+              },
+              {
+                "ref": "VCTRL",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "5"
+              },
+              {
+                "ref": "RLOAD",
+                "lib": "Device:R",
+                "value": "250"
+              },
+              {
+                "ref": "VMON",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "0"
+              }
+            ],
+            "nets": {
+              "VLOOP": [
+                "VCC.1",
+                "RLOAD.1"
+              ],
+              "GND": [
+                "VCC.2",
+                "VCTRL.2"
+              ],
+              "CTRL": [
+                "VCTRL.1"
+              ],
+              "MON1": [
+                "RLOAD.2",
+                "VMON.1"
+              ],
+              "COLL": [
+                "VMON.2"
+              ]
+            },
+            "power_flags": [
+              "VLOOP",
+              "GND",
+              "CTRL"
+            ]
+          }
+        },
+        "cmd5_load100": {
+          "fixture": {
+            "parts": [
+              {
+                "ref": "VCC",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "12"
+              },
+              {
+                "ref": "VCTRL",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "5"
+              },
+              {
+                "ref": "RLOAD",
+                "lib": "Device:R",
+                "value": "100"
+              },
+              {
+                "ref": "VMON",
+                "lib": "Simulation_SPICE:VDC",
+                "value": "0"
+              }
+            ],
+            "nets": {
+              "VLOOP": [
+                "VCC.1",
+                "RLOAD.1"
+              ],
+              "GND": [
+                "VCC.2",
+                "VCTRL.2"
+              ],
+              "CTRL": [
+                "VCTRL.1"
+              ],
+              "MON1": [
+                "RLOAD.2",
+                "VMON.1"
+              ],
+              "COLL": [
+                "VMON.2"
+              ]
+            },
+            "power_flags": [
+              "VLOOP",
+              "GND",
+              "CTRL"
+            ]
+          }
+        }
+      },
+      "net_currents": {
+        "VLOOP": 0.021,
+        "COLL": 0.021,
+        "GND": 0.021,
+        "CTRL": 0.005,
+        "SENSE": 0.021
+      },
+      "e_series": "E24",
+      "tolerances": {
+        "R": 0.01,
+        "C": 0.1,
+        "BF": 0.5
+      }
+    }
+  }
+}

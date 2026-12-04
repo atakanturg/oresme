@@ -1,0 +1,14 @@
+{
+  "name": "oresme",
+  "description": "Oresme engineering harness for Claude Code: deterministic CAD/FEA, electronics, 3D-printing and robotics tools with a server-side finish gate",
+  "owner": {
+    "name": "Oresme maintainers"
+  },
+  "plugins": [
+    {
+      "name": "oresme",
+      "source": "./integrations/claude-code",
+      "description": "Design parts and circuits through Oresme's measured tools; delivery only when the finish gate passes"
+    }
+  ]
+}

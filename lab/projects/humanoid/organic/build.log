@@ -1,0 +1,9 @@
+[ 545.8s] organic assembly 545s mass 4.918 kg clashes []
+[ 560.8s] sizing re-check: same choice False unmet ['knee_pitch']
+[ 589.2s] exports written
+[ 591.2s] standing: {'stand_straight': True, 'stand_ready_knee30': True}
+[ 601.2s] shift/march: False False WALKS in simulation: 4/4 steps completed upright (max tilt 2.8 deg), forward 0.9 cm
+[ 605.7s] walk: WALKS in simulation: 6/6 steps completed upright (max tilt 2.9 deg), forward 20.9 cm
+[ 627.5s] step envelope {'0.02': (6, False), '0.04': (6, False), '0.08': (6, False), '0.12': (6, False)}
+[ 638.5s] pushes {'+x': 22.8, '-x': 22.4, '+y': 40.0, '-y': 40.0}
+[ 638.5s] done

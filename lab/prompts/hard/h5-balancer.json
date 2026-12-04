@@ -1,0 +1,63 @@
+{
+ "id": "h5-balancer",
+ "difficulty": "hard",
+ "discipline": "mechanical",
+ "prompt": "Self-balancing two-wheel robot, 0.8 kg, 120 mm wheels, 160 mm COM height: size motors for 0.5 m/s2 recovery with 2x torque margin, show the COM sits over the axle +-5 mm and the chassis first mode >= 40 Hz, include battery and board mounting.",
+ "playbook": {
+  "classes": [
+   "gait"
+  ],
+  "concept": true,
+  "refine": true
+ },
+ "acceptance": [
+  {
+   "id": "B1",
+   "text": "motor torque margin >= 2",
+   "metric": "motor_torque_margin@A1",
+   "comparator": ">=",
+   "target": 2
+  },
+  {
+   "id": "B2",
+   "text": "COM offset <= 5 mm",
+   "metric": "com_offset_mm",
+   "comparator": "<=",
+   "target": 5
+  },
+  {
+   "id": "B3",
+   "text": "first mode >= 40 Hz",
+   "metric": "first_mode_hz@MD1",
+   "comparator": ">=",
+   "target": 40
+  },
+  {
+   "id": "B4",
+   "text": "mass <= 900 g",
+   "metric": "mass_g",
+   "comparator": "<=",
+   "target": 900
+  },
+  {
+   "id": "B5",
+   "text": "trapped parts 0",
+   "metric": "trapped_parts",
+   "comparator": "==",
+   "target": 0
+  }
+ ],
+ "required_artifacts": [
+  "concept(>=3 alternatives, hand-calc backed, rejection reasons)",
+  "backers for gait",
+  "weakest-link iteration"
+ ],
+ "failure_modes_targeted": [
+  "fused blob",
+  "unverified claim",
+  "stub detail",
+  "joint does not assemble",
+  "echoed measurement",
+  "passes gates but looks wrong"
+ ]
+}

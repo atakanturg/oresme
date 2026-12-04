@@ -1,0 +1,1 @@
+{"joints": [{"name": "tilt", "type": "revolute", "parent": "pan_bracket", "child": "tilt_cradle", "axis": [1.0, 0.0, 0.0], "origin": [0.0, 0.0, 58.0], "range": [-60.0, 60.0]}], "drive": {"joint": "tilt"}, "loops": [], "rigid": {}}

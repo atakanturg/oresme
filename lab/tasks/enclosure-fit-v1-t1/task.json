@@ -1,0 +1,142 @@
+{
+ "id": "enclosure-fit-v1-t1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference is hand-authored by us around the same fixture; it shows feasibility, not professional quality.",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 11739.5,
+   "mass_g": 14.9092,
+   "bbox_x_mm": 47.5,
+   "bbox_y_mm": 35.75,
+   "bbox_z_mm": 19.0,
+   "solid_count": 2.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.3639,
+   "hole_count": 0.0,
+   "min_hole_diameter_mm": 0.0,
+   "max_hole_diameter_mm": 0.0,
+   "asm_interference_mm3": 0.0,
+   "asm_min_gap_mm": 0.0
+  }
+ },
+ "reference": {
+  "id": "enclosure-ref",
+  "name": "hand-authored two-part enclosure",
+  "urls": [],
+  "files": [
+   "enclosure/ref_enclosure.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a two-part PETG enclosure (a base and a lid) for the circuit board supplied by the harness. The board is available in your script as FIXTURES['board'] (a build123d Shape, already positioned; do not include it in your result). Return ONE build123d Compound of exactly two solids labelled 'base' and 'lid' (set .label), with the lid seated on top of the base. The board must sit inside, supported by the base (e.g. standoffs under the board corners), with every component clearing the lid by at least 1 mm and nothing overlapping. Printable in PETG without supports is preferred.",
+  "material": "PETG",
+  "frame_note": "Z up. The board is fixed in space (board bottom face at z=0); your enclosure is built around it.",
+  "fixtures": [
+   {
+    "name": "board",
+    "step": "board.step",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "exactly two solids: 'base' and 'lid'",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 2.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "no overlap between any parts, including the board",
+    "metric": "asm_interference_mm3",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "board rests on the base (contact, no gap)",
+    "metric": "pair_gap_mm@base|board",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "lid clears every component by at least 1 mm",
+    "metric": "pair_gap_mm@lid|board",
+    "comparator": ">=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "lid is seated on the base (touching)",
+    "metric": "pair_gap_mm@base|lid",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "overall length <= 60 mm (tightened to 49.0)",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 49.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "overall width <= 45 mm (tightened to 37.0)",
+    "metric": "bbox_y_mm",
+    "comparator": "<=",
+    "target": 37.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "overall height <= 22 mm (tightened to 19.5)",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 19.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "mass no more than 1.15x the reference enclosure",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 17.1455,
+    "tolerance": 0
+   }
+  ]
+ },
+ "transform": {
+  "kind": "tighten",
+  "targets": {
+   "R7": 49.0,
+   "R8": 37.0,
+   "R9": 19.5
+  }
+ },
+ "derived_from": {
+  "task": "enclosure-fit-v1",
+  "sha256": "bd10327e0a9a8bac9ce18f5f1f3705b0dad574bb67512210c09892c001ed851f"
+ }
+}

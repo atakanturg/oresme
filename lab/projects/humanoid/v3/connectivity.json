@@ -1,0 +1,216 @@
+{
+ "joints": [
+  {
+   "joint": "left_hip_roll",
+   "parent": "pelvis",
+   "child": "left_hiproll_link",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "act_left_hip_roll",
+    "left_hiproll_plate"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_hip_roll",
+   "parent": "pelvis",
+   "child": "right_hiproll_link",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "act_right_hip_roll",
+    "right_hiproll_plate"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_hip_pitch",
+   "parent": "left_hiproll_link",
+   "child": "left_thigh",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "left_hipcap",
+    "left_thigh"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_hip_pitch",
+   "parent": "right_hiproll_link",
+   "child": "right_thigh",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "right_hipcap",
+    "right_thigh"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_knee",
+   "parent": "left_thigh",
+   "child": "left_shank",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "left_thigh_knee",
+    "left_shank"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_knee",
+   "parent": "right_thigh",
+   "child": "right_shank",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "right_thigh_knee",
+    "right_shank"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_ankle_pitch",
+   "parent": "left_shank",
+   "child": "left_ankle_link",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "left_shank",
+    "left_ankle_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_ankle_pitch",
+   "parent": "right_shank",
+   "child": "right_ankle_link",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "right_shank",
+    "right_ankle_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_ankle_roll",
+   "parent": "left_ankle_link",
+   "child": "left_foot",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "left_ankle_front_plate",
+    "left_foot"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_ankle_roll",
+   "parent": "right_ankle_link",
+   "child": "right_foot",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "right_ankle_front_plate",
+    "right_foot"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_shoulder_roll",
+   "parent": "torso",
+   "child": "left_shoulder_link",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "act_left_shoulder_roll",
+    "left_shoulder_plate"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_shoulder_roll",
+   "parent": "torso",
+   "child": "right_shoulder_link",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "act_right_shoulder_roll",
+    "right_shoulder_plate"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_shoulder_pitch",
+   "parent": "left_shoulder_link",
+   "child": "left_uarm",
+   "min_gap_mm": 0.25,
+   "pair": [
+    "act_left_shoulder_pitch",
+    "left_shoulder_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_shoulder_pitch",
+   "parent": "right_shoulder_link",
+   "child": "right_uarm",
+   "min_gap_mm": 0.25,
+   "pair": [
+    "act_right_shoulder_pitch",
+    "right_shoulder_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "left_elbow",
+   "parent": "left_uarm",
+   "child": "left_farm",
+   "min_gap_mm": 0.275,
+   "pair": [
+    "act_left_elbow",
+    "left_elbow_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "right_elbow",
+   "parent": "right_uarm",
+   "child": "right_farm",
+   "min_gap_mm": 0.275,
+   "pair": [
+    "act_right_elbow",
+    "right_elbow_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "neck_yaw",
+   "parent": "torso",
+   "child": "neck",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "neck_collar",
+    "neck"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "neck_pitch",
+   "parent": "neck",
+   "child": "head",
+   "min_gap_mm": 0.275,
+   "pair": [
+    "act_neck_pitch",
+    "neck_pitch_stub"
+   ],
+   "ok": true
+  },
+  {
+   "joint": "waist_fixed",
+   "parent": "pelvis",
+   "child": "torso",
+   "min_gap_mm": 0.3,
+   "pair": [
+    "pelvis",
+    "torso"
+   ],
+   "ok": true
+  }
+ ],
+ "floating": [],
+ "pass": true,
+ "components_unreached": []
+}

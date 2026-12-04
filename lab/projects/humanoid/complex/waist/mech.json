@@ -1,0 +1,101 @@
+{
+ "joints": [
+  {
+   "name": "waist_yaw",
+   "type": "revolute",
+   "parent": "waist_outer_race",
+   "child": "waist_inner_race",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -60.0,
+    60.0
+   ]
+  },
+  {
+   "name": "waist_pitch",
+   "type": "revolute",
+   "parent": "yaw_turntable",
+   "child": "pitch_cradle",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    66.0
+   ],
+   "range": [
+    -25.0,
+    40.0
+   ]
+  },
+  {
+   "name": "waist_roll",
+   "type": "revolute",
+   "parent": "pitch_cradle",
+   "child": "torso_mount",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    146.6
+   ],
+   "range": [
+    -22.0,
+    22.0
+   ]
+  }
+ ],
+ "drive": {
+  "joint": "waist_pitch"
+ },
+ "loops": [],
+ "rigid": {
+  "yaw_turntable": "waist_inner_race",
+  "waist_servo_pitch": "yaw_turntable",
+  "waist_pin_pitch": "pitch_cradle",
+  "waist_servo_roll": "pitch_cradle",
+  "waist_pin_roll": "torso_mount",
+  "waist_outer_race": "pelvis_base",
+  "waist_servo_yaw": "pelvis_base",
+  "waist_ball_1": "waist_inner_race",
+  "waist_ball_2": "waist_inner_race",
+  "waist_ball_3": "waist_inner_race",
+  "waist_ball_4": "waist_inner_race",
+  "waist_ball_5": "waist_inner_race",
+  "waist_ball_6": "waist_inner_race",
+  "waist_ball_7": "waist_inner_race",
+  "waist_ball_8": "waist_inner_race",
+  "waist_ball_9": "waist_inner_race",
+  "waist_ball_10": "waist_inner_race",
+  "waist_ball_11": "waist_inner_race",
+  "waist_ball_12": "waist_inner_race",
+  "waist_ball_13": "waist_inner_race",
+  "waist_ball_14": "waist_inner_race",
+  "waist_ball_15": "waist_inner_race",
+  "waist_ball_16": "waist_inner_race",
+  "waist_ball_17": "waist_inner_race",
+  "waist_ball_18": "waist_inner_race",
+  "waist_ball_19": "waist_inner_race",
+  "waist_ball_20": "waist_inner_race",
+  "waist_ball_21": "waist_inner_race",
+  "waist_ball_22": "waist_inner_race",
+  "waist_ball_23": "waist_inner_race",
+  "waist_ball_24": "waist_inner_race"
+ }
+}

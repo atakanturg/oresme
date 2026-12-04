@@ -1,0 +1,24 @@
+[   2.5s] assembly under-constrained + over-constrained (redundant but consistent) mass 3.702
+[  19.9s] sizing iter 0 mass 3.702 unmet ['knee_pitch']
+[  20.6s] sizing done:  {'hip_roll': 'XM540-W270', 'hip_pitch': 'XM430-W350', 'knee_pitch': 'XM430-W350', 'ankle_pitch': 'STS3215', 'shoulder_pitch': 'XM540-W270', 'shoulder_roll': 'XM430-W350', 'elbow_pitch': 'STS3215', 'neck_yaw': 'XL430-W250', 'hip_yaw': 'STS3215', 'ankle_roll': 'XM540-W270'}
+[  20.9s] exports written
+[  22.6s] standing: {'stand_straight': True, 'stand_ready_knee30': True}
+[  32.9s] shift/march: False False WALKS in simulation: 4/4 steps completed upright (max tilt 2.5 deg), forward 0.7 cm
+[  37.1s] walk: WALKS in simulation: 6/6 steps completed upright (max tilt 2.5 deg), forward 20.7 cm
+[  58.2s] step envelope {'0.02': (6, False), '0.04': (6, False), '0.08': (6, False), '0.12': (6, False)}
+[  80.8s] pushes {'+x': 18.8, '-x': 18.5, '+y': 33.7, '-y': 33.6}
+[ 129.3s] robustness {'nominal': (6, False), 'friction_0.4': (6, False), 'mass_x1.15 (payload / heavier prints)': (6, False), 'mass_x0.85': (6, False), 'torque_limit_x0.7 (sagging battery)': (6, False), 'servo_kp_60 (soft)': (1, True), 'servo_latency_8ms': (6, False), 'top_heavy (+30 % base mass, COM +30 mm up)': (6, False), 'COM_forward_20mm (battery forward)': (6, False), 'COM_back_20mm': (6, False)}
+[ 133.9s]    v0a: all XM430, sole 70x130, servo kp=60 FELL at t=3.77 s after 1 stable step(s) zmp-min -4.3885418357208765e-14
+[ 138.4s]    v0b: all XM430, sole 70x130, servo kp=150 FELL at t=4.93 s after 2 stable step(s) zmp-min -5.003707553108401e-14
+[ 143.4s]    v1: sized actuators, sole 70x130 FELL at t=4.78 s after 2 stable step(s) zmp-min -5.051591013050332e-14
+[ 149.0s]    v2: sized actuators, sole 110x130 (FINAL) WALKS in simulation: 6/6 steps completed upright (max tilt 2.5 deg), forward 20.7 cm zmp-min -5.551115123125783e-14
+[ 153.8s]    sole_w=90 WALKS in simulation: 6/6 steps completed upright (max tilt 2.2 deg), forward 20.6 cm zmp-min -3.925231146709438e-14
+[ 158.6s]    sole_w=110 (final) WALKS in simulation: 6/6 steps completed upright (max tilt 2.0 deg), forward 20.6 cm zmp-min 5.387577290117476
+[ 163.3s]    sole_l=100 WALKS in simulation: 6/6 steps completed upright (max tilt 2.0 deg), forward 20.8 cm zmp-min 7.221741015183498
+[ 167.3s]    hip spacing HY=50 (feet 110 wide -> overlap) FELL at t=3.74 s after 0 stable step(s) zmp-min -3.3379343395030956e-14
+[ 172.9s]    hip spacing HY=75 WALKS in simulation: 6/6 steps completed upright (max tilt 2.5 deg), forward 20.7 cm zmp-min -5.551115123125783e-14
+[ 178.2s]    leg 130/190 (short thigh) WALKS in simulation: 6/6 steps completed upright (max tilt 2.0 deg), forward 20.7 cm zmp-min 5.526190604456593
+[ 183.0s]    leg 190/130 (short shank) WALKS in simulation: 6/6 steps completed upright (max tilt 2.1 deg), forward 20.5 cm zmp-min 4.942231179026733
+[ 188.1s]    legs 140/140 (low) WALKS in simulation: 6/6 steps completed upright (max tilt 2.1 deg), forward 20.6 cm zmp-min 4.4105356551896415
+[ 193.0s]    legs 190/190 (tall) WALKS in simulation: 6/6 steps completed upright (max tilt 2.1 deg), forward 20.7 cm zmp-min -2.5018537765542005e-14
+[ 208.7s] done

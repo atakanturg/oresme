@@ -1,0 +1,86 @@
+{
+ "joints": [
+  {
+   "name": "pan",
+   "type": "revolute",
+   "parent": "world",
+   "child": "yaw_bracket",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -170.0,
+    170.0
+   ]
+  },
+  {
+   "name": "tilt",
+   "type": "revolute",
+   "parent": "yaw_bracket",
+   "child": "camera_cradle",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    69.4
+   ],
+   "range": [
+    -30.0,
+    30.0
+   ]
+  }
+ ],
+ "drive": {
+  "joint": "tilt"
+ },
+ "loops": [],
+ "rigid": {
+  "pan_bell": "yaw_bracket",
+  "pan_magnets": "yaw_bracket",
+  "pan_shaft": "yaw_bracket",
+  "tilt_stator": "yaw_bracket",
+  "tilt_windings": "yaw_bracket",
+  "tilt_flange": "yaw_bracket",
+  "yaw_screw_1": "yaw_bracket",
+  "yaw_screw_2": "yaw_bracket",
+  "yaw_screw_3": "yaw_bracket",
+  "yaw_screw_4": "yaw_bracket",
+  "tilt_mount_screw_1": "yaw_bracket",
+  "tilt_mount_screw_2": "yaw_bracket",
+  "tilt_mount_screw_3": "yaw_bracket",
+  "tilt_mount_screw_4": "yaw_bracket",
+  "tilt_bearing_1": "yaw_bracket",
+  "tilt_bearing_2": "yaw_bracket",
+  "pivot_bearing_623": "yaw_bracket",
+  "tilt_bell": "camera_cradle",
+  "tilt_magnets": "camera_cradle",
+  "tilt_shaft": "camera_cradle",
+  "pivot_pin": "camera_cradle",
+  "camera_body": "camera_cradle",
+  "lens_barrel": "camera_cradle",
+  "lens_glass": "camera_cradle",
+  "camera_heatsink": "camera_cradle",
+  "imu_pcb": "camera_cradle",
+  "imu_chip": "camera_cradle",
+  "imu_connector": "camera_cradle",
+  "cradle_screw_1": "camera_cradle",
+  "cradle_screw_2": "camera_cradle",
+  "cradle_screw_3": "camera_cradle",
+  "cradle_screw_4": "camera_cradle",
+  "camera_screw_1": "camera_cradle",
+  "camera_screw_2": "camera_cradle",
+  "camera_screw_3": "camera_cradle",
+  "camera_screw_4": "camera_cradle"
+ }
+}

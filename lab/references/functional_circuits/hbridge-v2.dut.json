@@ -1,0 +1,53 @@
+{
+  "circuit": {
+    "parts": [
+      {
+        "ref": "U1",
+        "lib": "Driver_Motor:DRV8871DDA",
+        "value": "DRV8871DDA"
+      },
+      {
+        "ref": "CB",
+        "lib": "Device:C",
+        "value": "100n",
+        "vr": 25
+      },
+      {
+        "ref": "RILIM",
+        "lib": "Device:R",
+        "value": "33k"
+      }
+    ],
+    "nets": {
+      "GND": [
+        "U1.1",
+        "U1.7",
+        "U1.9",
+        "CB.2",
+        "RILIM.2"
+      ],
+      "IN1": [
+        "U1.3"
+      ],
+      "IN2": [
+        "U1.2"
+      ],
+      "VM": [
+        "U1.5",
+        "CB.1"
+      ],
+      "OUT1": [
+        "U1.6"
+      ],
+      "OUT2": [
+        "U1.8"
+      ],
+      "ILIM": [
+        "U1.4",
+        "RILIM.1"
+      ]
+    }
+  },
+  "analysis": [],
+  "probes": {}
+}

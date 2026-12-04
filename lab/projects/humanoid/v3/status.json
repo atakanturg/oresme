@@ -1,0 +1,83 @@
+{
+  "status": "verified_in_model",
+  "neutral_collision_pairs": 0,
+  "joint_sweep_cases": 36,
+  "joint_sweep_cases_with_new_collisions": 0,
+  "simulation": {
+    "stands": true,
+    "weight_shift_ok": true,
+    "single_support_ok": true
+  },
+  "visual_gate": "pass",
+  "connectivity": {
+    "pass": true,
+    "joint_min_gaps_mm": {
+      "left_hip_roll": 0.3,
+      "right_hip_roll": 0.3,
+      "left_hip_pitch": 0.3,
+      "right_hip_pitch": 0.3,
+      "left_knee": 0.3,
+      "right_knee": 0.3,
+      "left_ankle_pitch": 0.3,
+      "right_ankle_pitch": 0.3,
+      "left_ankle_roll": 0.3,
+      "right_ankle_roll": 0.3,
+      "left_shoulder_roll": 0.3,
+      "right_shoulder_roll": 0.3,
+      "left_shoulder_pitch": 0.25,
+      "right_shoulder_pitch": 0.25,
+      "left_elbow": 0.275,
+      "right_elbow": 0.275,
+      "neck_yaw": 0.3,
+      "neck_pitch": 0.275,
+      "waist_fixed": 0.3
+    },
+    "floating_parts": 0,
+    "unreached_links": []
+  },
+  "interference_tolerance_mm3": 100,
+  "measured_joint_limits_deg": {
+    "left_hip_roll": [
+      -12.5,
+      17.5
+    ],
+    "left_hip_pitch": [
+      -100.0,
+      25.0
+    ],
+    "left_knee": [
+      0.0,
+      80.0
+    ],
+    "left_ankle_pitch": [
+      -40.0,
+      40.0
+    ],
+    "left_ankle_roll": [
+      -20.0,
+      7.5
+    ],
+    "left_shoulder_roll": [
+      -10.0,
+      35.0
+    ],
+    "left_shoulder_pitch": [
+      -60.0,
+      10.0
+    ],
+    "left_elbow": [
+      0.0,
+      95.0
+    ],
+    "neck_yaw": [
+      -80.0,
+      80.0
+    ],
+    "neck_pitch": [
+      -25.0,
+      25.0
+    ]
+  },
+  "reasons": [],
+  "scope": "Software evidence only; no physical build or hardware validation"
+}

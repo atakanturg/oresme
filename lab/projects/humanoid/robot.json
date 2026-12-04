@@ -1,0 +1,20 @@
+{
+  "name": "humanoid_right_arm_module",
+  "units": {"length": "mm", "revolute_position": "deg", "mass": "g"},
+  "joints": [
+    {"name":"shoulder_yaw", "type":"revolute", "parent":"torso_mount", "child":"shoulder_yaw", "origin_xyz_mm":[78,-16,345], "axis":[0,0,1], "lower":-55, "upper":55, "velocity":45, "motor":{"id":"XM430-W350"}},
+    {"name":"shoulder_pitch", "type":"revolute", "parent":"shoulder_yaw", "child":"upper_arm", "origin_xyz_mm":[45,0,0], "axis":[0,1,0], "lower":-45, "upper":90, "velocity":45, "motor":{"id":"XM430-W350"}},
+    {"name":"elbow_pitch", "type":"revolute", "parent":"upper_arm", "child":"forearm", "origin_xyz_mm":[150,0,0], "axis":[0,1,0], "lower":0, "upper":135, "velocity":60, "motor":{"id":"XM430-W350"}},
+    {"name":"wrist_pitch", "type":"revolute", "parent":"forearm", "child":"hand", "origin_xyz_mm":[128,0,0], "axis":[0,1,0], "lower":-70, "upper":70, "velocity":90, "motor":{"id":"XL430-W250"}},
+    {"name":"wrist_housing_fixed", "type":"fixed", "parent":"forearm", "child":"wrist", "origin_xyz_mm":[128,0,0], "axis":[0,0,1]}
+  ],
+  "links": [
+    {"name":"torso_mount", "solid":0},
+    {"name":"shoulder_yaw", "solid":1},
+    {"name":"upper_arm", "solid":2},
+    {"name":"forearm", "solid":3},
+    {"name":"wrist", "solid":4},
+    {"name":"hand", "solid":5}
+  ],
+  "tip":{"link":"hand", "xyz_mm":[48,0,0]}
+}

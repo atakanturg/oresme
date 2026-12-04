@@ -1,0 +1,197 @@
+{
+ "id": "maxflat-lowpass-2nd-v2",
+ "discipline": "electronics",
+ "version": 2,
+ "contamination_risk": "high",
+ "fairness_note": "Reference is a textbook design whose component values come from standard design formulas; its spec was verified by simulation. It is NOT a manufacturer-published component set (the source app notes were not read in full).",
+ "derivation": {
+  "published_spec": {
+   "f3db_hz": 1000.0,
+   "dc_gain_db": 0.0,
+   "Q": 0.7071,
+   "gain_at_10kHz_db": -40.0
+  },
+  "reference_measured": {
+   "f3db_hz": 999.9834189239518,
+   "dc_gain_db": -8.569373504842642e-05,
+   "peak_gain_db": -7.846513614993215e-05,
+   "gain_at_10kHz_db": -40.01318264158768,
+   "Q_est": 0.7071
+  },
+  "source_url": "https://www.ti.com/document-viewer/lit/html/SLOA049",
+  "source_note": "TI SLOA049 (Karki) Sallen-Key LP: unity gain, R1=R2=R, C1(to output)=2*C2 gives Q=0.707; fc=1/(2*pi*R*sqrt(2)*C2). R=10k, C2=11.254n, C1=22.508n",
+  "note": "v2: reference values rounded to the nearest E24 value; windows chosen so the rounded reference passes at all corners"
+ },
+ "reference": {
+  "id": "circuit-C5",
+  "name": "Unity-gain Sallen-Key Butterworth low-pass, fc=1 kHz",
+  "urls": [
+   "https://www.ti.com/document-viewer/lit/html/SLOA049"
+  ],
+  "files": [
+   "circuits/C5.e24.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design a unity-gain second-order maximally-flat (Butterworth) low-pass from IN to OUT with a 1 kHz -3 dB corner (within 5%), no peaking above the low-frequency gain, and at least 36 dB attenuation at 10 kHz. Uses the generic op-amp on VP/VN. Every R, C and L must be a standard E24 value; resistors are 1% and capacitors 5% parts, and the requirements must hold at every tolerance corner (use the worst_case tool).",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets (fixed by the fixture): IN (stimulus), OUT (measured), GND, VP (+5 V), VN (-5 V). Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "corner >= 930 Hz at every corner",
+    "metric": "wc:ac:OUT:f3db_hz:min",
+    "comparator": ">=",
+    "target": 930,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "corner <= 1100 Hz at every corner",
+    "metric": "wc:ac:OUT:f3db_hz:max",
+    "comparator": "<=",
+    "target": 1100,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "low-frequency gain within +/-0.5 dB",
+    "metric": "wc:ac:OUT:dc_gain_db:min",
+    "comparator": ">=",
+    "target": -0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "peaking <= 0.5 dB at every corner",
+    "metric": "wc:ac:OUT:peak_gain_db:max",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "at least 37 dB down at 10 kHz at every corner",
+    "metric": "wc:ac:OUT:gain_db@10000:max",
+    "comparator": "<=",
+    "target": -37,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "V1",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "AC 1",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "V2",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "5",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "V3",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "5",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "IN": [
+      "V1.1"
+     ],
+     "GND": [
+      "V1.2",
+      "V2.2",
+      "V3.1"
+     ],
+     "VP": [
+      "V2.1"
+     ],
+     "VN": [
+      "V3.2"
+     ]
+    },
+    "power_flags": [
+     "GND",
+     "IN",
+     "VN",
+     "VP"
+    ]
+   },
+   "analysis": [
+    ".ac dec 100 10 1meg"
+   ],
+   "probes": {
+    "ac": [
+     "OUT"
+    ],
+    "gains_at_hz": [
+     10000
+    ],
+    "ac_in": "IN"
+   },
+   "e_series": "E24",
+   "tolerances": {
+    "R": 0.01,
+    "C": 0.05
+   }
+  }
+ }
+}

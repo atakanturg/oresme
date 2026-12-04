@@ -1,0 +1,9 @@
+{
+ "upper_arm_len_mm": 110,
+ "shoulder_axis_z_mm": 108,
+ "forearm_len_mm": 118,
+ "servos": {
+  "base_shoulder_elbow": "MG996R-class 40.7x19.7x42.9",
+  "wrist_gripper": "SG90-class 22.8x12.2x22.7"
+ }
+}

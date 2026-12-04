@@ -1,0 +1,146 @@
+{
+ "id": "C3",
+ "title": "Series RLC band-pass, f0=5.03 kHz, Q=3.16",
+ "source_url": "https://en.wikipedia.org/wiki/RLC_circuit#Series_circuit",
+ "source_note": "f0=1/(2*pi*sqrt(LC)), Q=(1/R)*sqrt(L/C); output across R (band-pass). L=10mH,C=100nF,R=100 -> f0=5032.9 Hz, Q=3.162, BW=f0/Q=1591.5 Hz",
+ "published_spec": {
+  "f0_hz": 5032.9,
+  "peak_gain_db": 0.0,
+  "bandwidth_hz": 1591.5
+ },
+ "circuit": {
+  "parts": [
+   {
+    "ref": "V1",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "AC 1",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "L1",
+    "lib": "Device:L",
+    "value": "10m",
+    "_pins": {
+     "1": [
+      "1",
+      "1",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "2",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "100n",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "100",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   }
+  ],
+  "nets": {
+   "IN": [
+    "V1.1",
+    "L1.1"
+   ],
+   "N1": [
+    "L1.2",
+    "C1.1"
+   ],
+   "OUT": [
+    "C1.2",
+    "R1.1"
+   ],
+   "GND": [
+    "V1.2",
+    "R1.2"
+   ]
+  },
+  "power_flags": [
+   "GND",
+   "IN"
+  ]
+ },
+ "analysis": [
+  ".ac dec 400 100 100k"
+ ],
+ "probes": {
+  "ac": [
+   "OUT"
+  ],
+  "gains_at_hz": [
+   5033
+  ]
+ },
+ "measured": {
+  "f0_hz": 5040.80619,
+  "peak_gain_db": -0.000425697142430959,
+  "bandwidth_hz": 1573.2457800000002
+ },
+ "contamination_risk": "medium"
+}

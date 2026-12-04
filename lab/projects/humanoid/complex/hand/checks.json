@@ -1,0 +1,476 @@
+{
+ "name": "hand",
+ "parts": 56,
+ "valid": true,
+ "mass_g": 629.2,
+ "com_mm": [
+  5.9,
+  -1.7,
+  -43.7
+ ],
+ "bbox_mm": [
+  151.6,
+  58.2,
+  448.6
+ ],
+ "build_s": 22.4,
+ "largest_parts_bbox": [
+  [
+   "forearm_palmar",
+   [
+    68.2,
+    29.1,
+    210.0
+   ],
+   110.0
+  ],
+  [
+   "forearm_dorsal",
+   [
+    68.2,
+    29.1,
+    210.0
+   ],
+   40.2
+  ],
+  [
+   "palm",
+   [
+    110.5,
+    35.6,
+    127.1
+   ],
+   161.8
+  ],
+  [
+   "palm_pad",
+   [
+    53.2,
+    9.2,
+    75.0
+   ],
+   6.5
+  ],
+  [
+   "carpus",
+   [
+    38.0,
+    30.4,
+    74.0
+   ],
+   35.3
+  ],
+  [
+   "middle_proximal_phalanx",
+   [
+    17.3,
+    21.1,
+    59.5
+   ],
+   8.4
+  ]
+ ],
+ "printed_pla_solid_g": 542.0,
+ "detail": {
+  "detail_score": 89.93,
+  "detail_distinct_parts": 42.0,
+  "detail_face_count": 1144.0,
+  "detail_round_chamfer_faces": 171.0,
+  "detail_round_chamfer_ratio": 0.1495,
+  "detail_curved_face_ratio": 0.4685,
+  "detail_hole_count": 0.0,
+  "detail_material_count": 5.0,
+  "detail_slab_count": 0.0,
+  "detail_slab_fraction": 0.0,
+  "detail_near_slab_count": 0.0,
+  "detail_bbox_fill_mean": 0.5697
+ },
+ "joint_metrics": {
+  "assembly_connected_components": 1.0,
+  "joint_count": 18.0,
+  "joint_pin_engaged": 18.0,
+  "joint_pin_missing": 0.0,
+  "fused_joint_count": 0.0,
+  "joint_clearance_min_mm": 0.2,
+  "joint_clearance_max_mm": 0.2,
+  "slender_part_ratio_min": 1.278,
+  "palm_finger_length_ratio": 1.922
+ },
+ "joint_metrics_s": 141.8,
+ "rest_interference_pairs": [],
+ "rest_interference_s": 9.0,
+ "poses": {
+  "open": {
+   "q": {},
+   "interference": []
+  },
+  "power_grip_60mm": {
+   "q": {
+    "index_mcp": 50.4,
+    "index_pip": 61.0,
+    "index_dip": 18.6,
+    "middle_mcp": 59.1,
+    "middle_pip": 61.4,
+    "middle_dip": 22.4,
+    "ring_mcp": 50.6,
+    "ring_pip": 58.8,
+    "ring_dip": 20.4,
+    "pinky_mcp": 37.3,
+    "pinky_pip": 43.4,
+    "pinky_dip": 18.5,
+    "thumb_cmc": 15.0,
+    "thumb_mcp": 0.0,
+    "thumb_pip": 80.0,
+    "thumb_dip": 58.0,
+    "wrist_flex": 0.0
+   },
+   "interference": []
+  },
+  "pinch_thumb_index": {
+   "q": {
+    "index_mcp": 39.0,
+    "index_pip": 49.5,
+    "index_dip": 14.1,
+    "thumb_cmc": 40.8,
+    "thumb_mcp": 19.4,
+    "thumb_pip": 21.7,
+    "thumb_dip": 7.7,
+    "middle_mcp": 30,
+    "middle_pip": 40,
+    "middle_dip": 25,
+    "ring_mcp": 35,
+    "ring_pip": 45,
+    "ring_dip": 28,
+    "pinky_mcp": 40,
+    "pinky_pip": 50,
+    "pinky_dip": 30
+   },
+   "interference": []
+  },
+  "relaxed": {
+   "q": {
+    "index_mcp": 18,
+    "index_pip": 22,
+    "index_dip": 12,
+    "middle_mcp": 18,
+    "middle_pip": 22,
+    "middle_dip": 12,
+    "ring_mcp": 18,
+    "ring_pip": 22,
+    "ring_dip": 12,
+    "pinky_mcp": 18,
+    "pinky_pip": 22,
+    "pinky_dip": 12,
+    "thumb_cmc": 20,
+    "thumb_mcp": 10,
+    "thumb_pip": 10,
+    "thumb_dip": 8
+   },
+   "interference": []
+  },
+  "wrist_flex_30": {
+   "q": {
+    "wrist_flex": 30
+   },
+   "interference": []
+  },
+  "wrist_dev_20": {
+   "q": {
+    "wrist_dev": 20
+   },
+   "interference": []
+  }
+ },
+ "sweeps": {
+  "wrist_flex": [],
+  "wrist_dev": [],
+  "index_mcp": [],
+  "index_pip": [],
+  "index_dip": [],
+  "middle_mcp": [],
+  "middle_pip": [],
+  "middle_dip": [],
+  "ring_mcp": [],
+  "ring_pip": [],
+  "ring_dip": [],
+  "pinky_mcp": [],
+  "pinky_pip": [],
+  "pinky_dip": [],
+  "thumb_cmc": [],
+  "thumb_mcp": [],
+  "thumb_pip": [],
+  "thumb_dip": []
+ },
+ "bed_oversize_parts": [],
+ "extra": {
+  "joints": [],
+  "poses": {},
+  "spool_radius_mm": 12.0,
+  "servo_travel_mm_180deg": 37.7,
+  "wrist_coupling_worst_mm": 13.88,
+  "spool_margin": {
+   "index": 1.34,
+   "middle": 1.31,
+   "ring": 1.36,
+   "pinky": 1.48
+  },
+  "spool_margin_full_flex": {
+   "index": 0.78,
+   "middle": 0.76,
+   "ring": 0.83,
+   "pinky": 1.01
+  },
+  "joint_axes": {
+   "wrist_flex": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     0.0,
+     0.0,
+     -63.6
+    ]
+   },
+   "wrist_dev": {
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "origin": [
+     0.0,
+     0.0,
+     -17.6
+    ]
+   },
+   "index_mcp": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     27.0,
+     0.0,
+     83.0
+    ]
+   },
+   "index_pip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     27.0,
+     0.0,
+     127.0
+    ]
+   },
+   "index_dip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     27.0,
+     0.0,
+     153.0
+    ]
+   },
+   "middle_mcp": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     9.0,
+     0.0,
+     88.0
+    ]
+   },
+   "middle_pip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     9.0,
+     0.0,
+     135.0
+    ]
+   },
+   "middle_dip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     9.0,
+     0.0,
+     163.0
+    ]
+   },
+   "ring_mcp": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -9.0,
+     0.0,
+     83.0
+    ]
+   },
+   "ring_pip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -9.0,
+     0.0,
+     126.0
+    ]
+   },
+   "ring_dip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -9.0,
+     0.0,
+     152.0
+    ]
+   },
+   "pinky_mcp": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -27.0,
+     0.0,
+     75.0
+    ]
+   },
+   "pinky_pip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -27.0,
+     0.0,
+     109.0
+    ]
+   },
+   "pinky_dip": {
+    "axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "origin": [
+     -27.0,
+     0.0,
+     129.0
+    ]
+   },
+   "thumb_cmc": {
+    "axis": [
+     0.8389498755164844,
+     -0.18142579952629212,
+     -0.5130767833737178
+    ],
+    "origin": [
+     51.5,
+     -5.0,
+     40.0
+    ]
+   },
+   "thumb_mcp": {
+    "axis": [
+     -0.060194186659820896,
+     -0.9928027853093123,
+     -0.10353400105489194
+    ],
+    "origin": [
+     70.46211362132523,
+     -9.550907269118056,
+     72.6148354286794
+    ]
+   },
+   "thumb_pip": {
+    "axis": [
+     -0.060194186659820896,
+     -0.9928027853093123,
+     -0.10353400105489194
+    ],
+    "origin": [
+     84.43419734230173,
+     -12.904207362152412,
+     96.64681942875896
+    ]
+   },
+   "thumb_dip": {
+    "axis": [
+     -0.060194186659820896,
+     -0.9928027853093123,
+     -0.10353400105489194
+    ],
+    "origin": [
+     94.41425714299922,
+     -15.29942171431981,
+     113.81252228595864
+    ]
+   }
+  },
+  "constants": {
+   "Z_D": -17.6,
+   "Z_F": -63.6,
+   "ZP": 88.0,
+   "O_C": [
+    51.5,
+    -5.0,
+    40.0
+   ],
+   "FZ0": [
+    0.4990029900348745,
+    -0.11976071760836988,
+    0.8582851428599841
+   ],
+   "CAX": [
+    0.8389498755164844,
+    -0.18142579952629212,
+    -0.5130767833737178
+   ],
+   "FXT": [
+    -0.060194186659820896,
+    -0.9928027853093123,
+    -0.10353400105489194
+   ],
+   "SERVO_ROWS": [
+    -139.6,
+    -173.6,
+    -207.6
+   ],
+   "SERVO_X": [
+    -14.0,
+    14.0
+   ]
+  }
+ }
+}

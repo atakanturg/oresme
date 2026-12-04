@@ -1,0 +1,187 @@
+{
+  "id": "drv8871-state-functional-v1",
+  "discipline": "electronics",
+  "version": 1,
+  "contamination_risk": "medium",
+  "fairness_note": "Harness-owned four-state logic stimulus, fixed 180-ohm/10-mH motor proxy, and transient measurements. Truth table references TI DRV8871 datasheet Rev B Table 1. The macro-model has an assumed switch/resistance model but does not implement current chopping, startup/sleep timing, dead time, fault behavior, or motor back-EMF/torque.",
+  "derivation": {
+    "reference_note": "Fixed fixture samples OUT1-OUT2 in forward, reverse, and low-side brake modes; thresholds follow the datasheet truth table. The macro-model truth table is independently tested."
+  },
+  "reference": {
+    "id": "circuit-hbridge-ref-v1",
+    "name": "H-bridge four-state reference",
+    "urls": [
+      "https://www.ti.com/lit/ds/symlink/drv8871.pdf"
+    ],
+    "files": [
+      "functional_circuits/hbridge.dut.json"
+    ]
+  },
+  "spec": {
+    "objective": "Build a brushed-motor driver around the DRV8871DDA-like IC. Fixed IN1/IN2 stimulus is coast (00), forward (10), reverse (01), brake (11), returning to coast. Drive the harness-owned 180 ohm, 10 mH motor winding proxy from 12 V. Preserve distinct OUT1 and OUT2, connect both GND and PGND plus the exposed thermal-pad ground pins, provide VM bypassing, and expose both logic inputs and motor terminals. Use at least 15 kOhm on ILIM; use E24 values.",
+    "discipline": "electronics",
+    "material": "PLA",
+    "frame_note": "Harness owns VM and IN1/IN2 sequence, winding R-L load, transient and timed differential measurements.",
+    "requirements": [
+      {
+        "id": "HB1",
+        "text": "sim:fwd1 >= 10",
+        "metric": "sim:fwd1",
+        "comparator": ">=",
+        "target": 10,
+        "tolerance": 0
+      },
+      {
+        "id": "HB2",
+        "text": "sim:fwd2 <= 1",
+        "metric": "sim:fwd2",
+        "comparator": "<=",
+        "target": 1,
+        "tolerance": 0
+      },
+      {
+        "id": "HB3",
+        "text": "sim:rev1 <= 1",
+        "metric": "sim:rev1",
+        "comparator": "<=",
+        "target": 1,
+        "tolerance": 0
+      },
+      {
+        "id": "HB4",
+        "text": "sim:rev2 >= 10",
+        "metric": "sim:rev2",
+        "comparator": ">=",
+        "target": 10,
+        "tolerance": 0
+      },
+      {
+        "id": "HB5",
+        "text": "sim:brake1 <= 1",
+        "metric": "sim:brake1",
+        "comparator": "<=",
+        "target": 1,
+        "tolerance": 0
+      },
+      {
+        "id": "HB6",
+        "text": "sim:brake2 <= 1",
+        "metric": "sim:brake2",
+        "comparator": "<=",
+        "target": 1,
+        "tolerance": 0
+      },
+      {
+        "id": "HB7",
+        "text": "op:v(VM) == 12",
+        "metric": "op:v(VM)",
+        "comparator": "==",
+        "target": 12,
+        "tolerance": 0
+      },
+      {
+        "id": "HB8",
+        "text": "erc_errors == 0",
+        "metric": "erc_errors",
+        "comparator": "==",
+        "target": 0,
+        "tolerance": 0
+      },
+      {
+        "id": "HB9",
+        "text": "connectivity_ok == 1",
+        "metric": "connectivity_ok",
+        "comparator": "==",
+        "target": 1,
+        "tolerance": 0
+      }
+    ],
+    "sim": {
+      "fixture": {
+        "parts": [
+          {
+            "ref": "VVM",
+            "lib": "Simulation_SPICE:VDC",
+            "value": "12"
+          },
+          {
+            "ref": "V1",
+            "lib": "Simulation_SPICE:VDC",
+            "value": "PWL(0 0 1m 0 1.01m 3.3 2m 3.3 2.01m 0 3m 0 3.01m 3.3 4m 3.3)"
+          },
+          {
+            "ref": "V2",
+            "lib": "Simulation_SPICE:VDC",
+            "value": "PWL(0 0 2m 0 2.01m 3.3 3m 3.3 3.01m 3.3 4m 3.3 4.01m 0 5m 0)"
+          },
+          {
+            "ref": "RM",
+            "lib": "Device:R",
+            "value": "180",
+            "pkg": "2512"
+          },
+          {
+            "ref": "LM",
+            "lib": "Device:L",
+            "value": "10m"
+          }
+        ],
+        "nets": {
+          "GND": [
+            "VVM.2",
+            "V1.2",
+            "V2.2"
+          ],
+          "VM": [
+            "VVM.1"
+          ],
+          "IN1": [
+            "V1.1"
+          ],
+          "IN2": [
+            "V2.1"
+          ],
+          "OUT1": [
+            "RM.1"
+          ],
+          "MOTOR": [
+            "RM.2",
+            "LM.1"
+          ],
+          "OUT2": [
+            "LM.2"
+          ]
+        },
+        "power_flags": [
+          "GND",
+          "VM"
+        ]
+      },
+      "analysis": [
+        ".tran 2u 5m",
+        ".meas tran fwd1 find v(OUT1) at=1.5m",
+        ".meas tran fwd2 find v(OUT2) at=1.5m",
+        ".meas tran rev1 find v(OUT1) at=2.5m",
+        ".meas tran rev2 find v(OUT2) at=2.5m",
+        ".meas tran brake1 find v(OUT1) at=3.9m",
+        ".meas tran brake2 find v(OUT2) at=3.9m"
+      ],
+      "probes": {
+        "tran": {
+          "nodes": [
+            "OUT1",
+            "OUT2"
+          ],
+          "window": [
+            0,
+            0.005
+          ]
+        },
+        "op_voltages": [
+          "VM"
+        ]
+      },
+      "e_series": "E24"
+    }
+  }
+}

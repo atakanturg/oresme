@@ -1,0 +1,1 @@
+{"joints": [{"name": "hinge", "type": "revolute", "parent": "base", "child": "lid", "axis": [-1.0, 0.0, 0.0], "origin": [30.0, 44.0, 21.0], "range": [0.0, 120.0]}], "drive": {"joint": "hinge"}, "loops": [], "rigid": {"hinge_screw": "base", "hinge_nut": "base"}}

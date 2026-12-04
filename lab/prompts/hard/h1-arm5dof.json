@@ -1,0 +1,70 @@
+{
+ "id": "h1-arm5dof",
+ "difficulty": "hard",
+ "discipline": "mechanical",
+ "prompt": "Design a 5-DOF desktop robot arm (base yaw, shoulder, elbow, wrist pitch, wrist roll) that holds a 0.5 kg payload at 350 mm reach with gravity compensation (spring or counterweight) so the shoulder motor needs at most 40% of its peak torque. Printed PETG links, bought servos/bearings. Each joint must assemble with real fasteners.",
+ "playbook": {
+  "classes": [
+   "arm"
+  ],
+  "concept": true,
+  "refine": true
+ },
+ "acceptance": [
+  {
+   "id": "A1",
+   "text": "reach >= 350 mm",
+   "metric": "reach_mm@P1",
+   "comparator": ">=",
+   "target": 350
+  },
+  {
+   "id": "A2",
+   "text": "payload held",
+   "metric": "payload_ok@P1",
+   "comparator": ">=",
+   "target": 1
+  },
+  {
+   "id": "A3",
+   "text": "shoulder torque <= 40% of motor peak",
+   "metric": "motor_torque_margin@A1",
+   "comparator": ">=",
+   "target": 2.5
+  },
+  {
+   "id": "A4",
+   "text": "tip deflection <= 3 mm",
+   "metric": "tip_deflection_mm@P1",
+   "comparator": "<=",
+   "target": 3
+  },
+  {
+   "id": "A5",
+   "text": "at least 5 powered joints",
+   "metric": "joint_count",
+   "comparator": ">=",
+   "target": 5
+  },
+  {
+   "id": "A6",
+   "text": "no interference through sweep",
+   "metric": "motion_max_interference_mm3@M1",
+   "comparator": "<=",
+   "target": 1
+  }
+ ],
+ "required_artifacts": [
+  "concept(>=3 alternatives, hand-calc backed, rejection reasons)",
+  "backers for arm",
+  "weakest-link iteration"
+ ],
+ "failure_modes_targeted": [
+  "fused blob",
+  "unverified claim",
+  "stub detail",
+  "joint does not assemble",
+  "echoed measurement",
+  "passes gates but looks wrong"
+ ]
+}

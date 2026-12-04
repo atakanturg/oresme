@@ -1,0 +1,100 @@
+{
+ "criteria": [
+  {
+   "name": "proportion_fidelity",
+   "weight": 5
+  },
+  {
+   "name": "torque_margin",
+   "weight": 4
+  },
+  {
+   "name": "mass_vs_8kg",
+   "weight": 3
+  },
+  {
+   "name": "buildability",
+   "weight": 3
+  },
+  {
+   "name": "fit_in_canon_envelope",
+   "weight": 4
+  }
+ ],
+ "alternatives": [
+  {
+   "name": "compact-cluster-shoulder",
+   "summary": "Roll XM430 + pitch XM540 clustered in an outboard shoulder cap (deltoid) on a slim 230 mm chest; 5-DOF legs with AK70-10 hip/knee, AK60-6 hip roll stacked in the pelvis; neck yaw in the chest, pitch XM430 inside a 52 mm neck column.",
+   "scores": {
+    "proportion_fidelity": 8,
+    "torque_margin": 7,
+    "mass_vs_8kg": 5,
+    "buildability": 8,
+    "fit_in_canon_envelope": 7
+   },
+   "calc": {
+    "expr": "rated/(req)",
+    "inputs": {
+     "rated": 8.3,
+     "req": 4.711789470403879
+    }
+   }
+  },
+  {
+   "name": "remote-motor-linkage-shoulder",
+   "summary": "Shoulder motors inside the chest driving the upper arm through a pushrod/four-bar pair (r=25 mm lever); knee AK70-10 relocated into the thigh and driven by a belt so the knee stays slim.",
+   "scores": {
+    "proportion_fidelity": 9,
+    "torque_margin": 5,
+    "mass_vs_8kg": 4,
+    "buildability": 3,
+    "fit_in_canon_envelope": 6
+   },
+   "calc": {
+    "expr": "tau_arm/r",
+    "inputs": {
+     "tau_arm": 0.9172350000000002,
+     "r": 0.025
+    }
+   },
+   "rejected_reason": "Loses on buildability: pushrod/belt backlash and 6 extra bearings per side; belt knee adds 0.25 kg per leg."
+  },
+  {
+   "name": "tendon-shoulder-3axis-hip",
+   "summary": "Tendon (Dyneema) driven shoulders with motors in a deepened chest and a 3-axis hip (yaw, roll, pitch). Slimmest limbs; chest depth rises 40 percent.",
+   "scores": {
+    "proportion_fidelity": 6,
+    "torque_margin": 6,
+    "mass_vs_8kg": 3,
+    "buildability": 4,
+    "fit_in_canon_envelope": 3
+   },
+   "calc": {
+    "expr": "tau_arm/r",
+    "inputs": {
+     "tau_arm": 0.9172350000000002,
+     "r": 0.015
+    }
+   },
+   "rejected_reason": "Loses on fit_in_canon_envelope: 3-axis hip stack raises the pelvis to 0.70 H and chest depth breaks canon 0.13 H; 6 motors in torso exceed the 8 kg budget."
+  }
+ ],
+ "chosen": "compact-cluster-shoulder",
+ "innovation": {
+  "contradiction": "Human proportions need slim joints but real actuators (AK70-10, 90 mm dia) are fatter than a canon thigh; improving torque margin worsens limb thickness.",
+  "principle": "Segmentation / nesting: put the large actuators exactly where the human anatomy is thickest (hip, thigh-top, knee cap) and keep forearm and neck to 34 mm-class servos.",
+  "simpler": "Drop the hip-yaw joint (use the waist yaw for turning) and the wrist joint: 10x simpler pelvis stack; adopted.",
+  "prior_art": [
+   "ext:Berkeley Humanoid Lite / Dynamixel OP3 leg layouts",
+   "finger_gripper"
+  ]
+ },
+ "hand_calcs": {
+  "tau_knee_single_support_nm": 4.71,
+  "tau_arm_horizontal_nm": 0.92,
+  "knee_AK70_rated_margin": 1.76,
+  "knee_AK70_peak_margin": 5.26,
+  "arm_XM540_rated_margin": 3.82,
+  "note": "rated for Dynamixel is an ASSUMED 1/3 stall; AK values from retailer table"
+ }
+}

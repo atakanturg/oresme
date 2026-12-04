@@ -1,0 +1,236 @@
+{
+ "id": "buck-5v-3v3-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "medium",
+ "fairness_note": "Datasheet-formula buck design (D=Vout/Vin, L from ripple current, Cout from ESR/ripple). IC models are behavioral macro-models from datasheet-typical numbers (assumed), not vendor models; ratings are datasheet-typical (assumed).",
+ "derivation": {
+  "reference_note": "windows from the reference's own simulation with margin"
+ },
+ "reference": {
+  "id": "circuit-buck-5v-3v3-v1",
+  "name": "buck-5v-3v3-v1 reference",
+  "urls": [
+   "https://example.invalid/oresme-internal"
+  ],
+  "files": [
+   "circuits/buck-5v-3v3.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design a 5 V -> 3.3 V buck converter around the LM2596S-ADJ-like regulator IC (Regulator_Switching:LM2596S-ADJ: 1=VIN, 2=SW, 3=GND, 4=FB, 5=ON/OFF; internal 150 kHz switch, FB reference 1.23 V; the IC is a behavioral macro-model) with external inductor (Device:L_Iron), catch diode (Device:D_Schottky) and polarized capacitors (Device:C_Polarized). The fixture supplies 5 V on VIN and a load current on VOUT that steps 0.3 A -> 0.5 A. Requirements: efficiency >= 85 % at 0.3 A, ripple < 50 mV pp, mean output 3.3 V +/-2 %, load-step undershoot <= 150 mV and settling <= 300 us, start-up overshoot <= 10 %, ripple/efficiency still met over seeded component-tolerance sampling, and no part may exceed its rating (inductor saturation, diode, switch current, capacitor voltage). Standard E24 values only.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets are fixed by the fixture. Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "efficiency >= 85 % at the 0.3 A operating point (time-averaged Pout/Pin)",
+    "metric": "pwr:efficiency_pct",
+    "comparator": ">=",
+    "target": 85,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "output ripple < 50 mV peak-to-peak at 0.3 A",
+    "metric": "pwr:ripple_mv",
+    "comparator": "<=",
+    "target": 50,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "mean output >= 3.234 V (3.3 V -2 %)",
+    "metric": "pwr:vout_mean_v",
+    "comparator": ">=",
+    "target": 3.234,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "mean output <= 3.366 V (3.3 V +2 %)",
+    "metric": "pwr:vout_mean_v",
+    "comparator": "<=",
+    "target": 3.366,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "load step 0.3 -> 0.5 A: undershoot <= 150 mV",
+    "metric": "pwr:step_undershoot_mv",
+    "comparator": "<=",
+    "target": 150,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "load step: output back within 0.5 % after <= 300 us",
+    "metric": "pwr:step_settle_us",
+    "comparator": "<=",
+    "target": 300,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "start-up overshoot <= 10 %",
+    "metric": "pwr:startup_overshoot_pct",
+    "comparator": "<=",
+    "target": 10,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "Monte-Carlo (12 seeded samples, R 1 %, C 20 %, L 20 %): ripple <= 60 mV",
+    "metric": "mc:pwr:ripple_mv:max",
+    "comparator": "<=",
+    "target": 60,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "Monte-Carlo: efficiency >= 82 %",
+    "metric": "mc:pwr:efficiency_pct:min",
+    "comparator": ">=",
+    "target": 82,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "VIN",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "5",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "VISNS",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "0",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "ILOAD",
+      "lib": "Simulation_SPICE:IDC",
+      "value": "PULSE(0.3 0.5 3m 2u 2u 10m)",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "VIN": [
+      "VIN.1"
+     ],
+     "GND": [
+      "VIN.2",
+      "ILOAD.2"
+     ],
+     "VOUT": [
+      "VISNS.1"
+     ],
+     "LOADN": [
+      "VISNS.2",
+      "ILOAD.1"
+     ]
+    },
+    "power_flags": [
+     "VIN",
+     "GND",
+     "VOUT",
+     "LOADN"
+    ]
+   },
+   "analysis": [
+    ".tran 0.1u 4.2m"
+   ],
+   "probes": {
+    "pwr": {
+     "vin_src": "VIN",
+     "out": "VOUT",
+     "load_src": "VISNS",
+     "window": [
+      0.002,
+      0.0029
+     ],
+     "step": {
+      "t": 0.003,
+      "end": 0.0042,
+      "band_pct": 0.5
+     },
+     "startup": [
+      0.002,
+      0.0029
+     ]
+    }
+   },
+   "net_currents": {
+    "VIN": 1.0,
+    "SW": 1.0,
+    "VOUT": 0.5
+   },
+   "e_series": "E24",
+   "mc": {
+    "n": 12,
+    "seed": 3,
+    "tolerances": {
+     "R": 0.01,
+     "C": 0.2,
+     "L": 0.2
+    },
+    "dist": "gauss"
+   }
+  }
+ }
+}

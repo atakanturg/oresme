@@ -1,0 +1,70 @@
+{
+ "id": "h3-buck-12-5",
+ "difficulty": "hard",
+ "discipline": "electronics",
+ "prompt": "12 V to 5 V / 3 A buck converter with a layout and thermal budget: output ripple <= 50 mV pp, efficiency >= 90% at 3 A, regulator junction <= 100 C at 40 C ambient, inductor saturation margin >= 30%. Give a routed 2-layer board and a hand-calculated loss budget.",
+ "playbook": {
+  "classes": [
+   "psu"
+  ],
+  "concept": true,
+  "refine": true
+ },
+ "acceptance": [
+  {
+   "id": "P1",
+   "text": "Vout 5 V +-3%",
+   "metric": "sim:vout_avg",
+   "comparator": "==",
+   "target": 5
+  },
+  {
+   "id": "P2",
+   "text": "ripple <= 50 mV",
+   "metric": "sim:ripple_pp",
+   "comparator": "<=",
+   "target": 0.05
+  },
+  {
+   "id": "P3",
+   "text": "efficiency >= 0.90",
+   "metric": "sim:efficiency",
+   "comparator": ">=",
+   "target": 0.9
+  },
+  {
+   "id": "P4",
+   "text": "DRC clean",
+   "metric": "drc_violations",
+   "comparator": "==",
+   "target": 0
+  },
+  {
+   "id": "P5",
+   "text": "regulator stress incl. junction temperature within rating (rate:reg <= 1)",
+   "metric": "rate:reg",
+   "comparator": "<=",
+   "target": 1
+  },
+  {
+   "id": "P6",
+   "text": "unconnected 0",
+   "metric": "unconnected_items",
+   "comparator": "==",
+   "target": 0
+  }
+ ],
+ "required_artifacts": [
+  "concept(>=3 alternatives, hand-calc backed, rejection reasons)",
+  "backers for psu",
+  "weakest-link iteration"
+ ],
+ "failure_modes_targeted": [
+  "fused blob",
+  "unverified claim",
+  "stub detail",
+  "joint does not assemble",
+  "echoed measurement",
+  "passes gates but looks wrong"
+ ]
+}

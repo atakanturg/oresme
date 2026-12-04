@@ -1,0 +1,8 @@
+{
+ "module_mm": 1.5,
+ "z_sun": 18,
+ "z_planet": 18,
+ "z_ring": 54,
+ "n_planets": 3,
+ "gear_width_mm": 12
+}

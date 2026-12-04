@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "oresme": {
+      "command": "oresme",
+      "args": ["mcp"]
+    }
+  }
+}

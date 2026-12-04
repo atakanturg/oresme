@@ -1,0 +1,521 @@
+{
+ "left_hip_yaw": {
+  "actuator": "STS3215",
+  "id": "STS3215",
+  "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)",
+  "voltage_v": 12,
+  "stall_torque_nm": 2.94,
+  "rated_torque_nm": 0.98,
+  "no_load_rpm": 45,
+  "mass_kg": 0.055,
+  "stall_current_a": 2.7,
+  "dims_mm": [
+   24.7,
+   35.0,
+   45.2
+  ],
+  "gear_ratio": 345,
+  "assumed_fields": [
+   "gear_ratio",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://eckstein-shop.de/Motors?mf=1602",
+   "https://servodatabase.com/servo/feetech/st3215",
+   "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+   "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"
+  ],
+  "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."
+ },
+ "left_hip_roll": {
+  "actuator": "XM540-W270",
+  "id": "XM540-W270",
+  "name": "ROBOTIS Dynamixel XM540-W270-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 10.6,
+  "rated_torque_nm": 3.5,
+  "no_load_rpm": 30,
+  "mass_kg": 0.165,
+  "stall_current_a": 4.4,
+  "dims_mm": [
+   33.5,
+   44.0,
+   58.5
+  ],
+  "gear_ratio": 272.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator",
+   "https://servodatabase.com/servo/dynamixel/xm540-w270-r"
+  ],
+  "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."
+ },
+ "left_hip_pitch": {
+  "actuator": "XM430-W350",
+  "id": "XM430-W350",
+  "name": "ROBOTIS Dynamixel XM430-W350-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 4.1,
+  "rated_torque_nm": 1.4,
+  "no_load_rpm": 46,
+  "mass_kg": 0.082,
+  "stall_current_a": 2.3,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 353.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator",
+   "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"
+  ],
+  "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."
+ },
+ "left_knee_pitch": {
+  "actuator": "XM430-W350",
+  "id": "XM430-W350",
+  "name": "ROBOTIS Dynamixel XM430-W350-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 4.1,
+  "rated_torque_nm": 1.4,
+  "no_load_rpm": 46,
+  "mass_kg": 0.082,
+  "stall_current_a": 2.3,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 353.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator",
+   "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"
+  ],
+  "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."
+ },
+ "left_ankle_pitch": {
+  "actuator": "STS3215",
+  "id": "STS3215",
+  "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)",
+  "voltage_v": 12,
+  "stall_torque_nm": 2.94,
+  "rated_torque_nm": 0.98,
+  "no_load_rpm": 45,
+  "mass_kg": 0.055,
+  "stall_current_a": 2.7,
+  "dims_mm": [
+   24.7,
+   35.0,
+   45.2
+  ],
+  "gear_ratio": 345,
+  "assumed_fields": [
+   "gear_ratio",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://eckstein-shop.de/Motors?mf=1602",
+   "https://servodatabase.com/servo/feetech/st3215",
+   "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+   "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"
+  ],
+  "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."
+ },
+ "left_ankle_roll": {
+  "actuator": "XM540-W270",
+  "id": "XM540-W270",
+  "name": "ROBOTIS Dynamixel XM540-W270-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 10.6,
+  "rated_torque_nm": 3.5,
+  "no_load_rpm": 30,
+  "mass_kg": 0.165,
+  "stall_current_a": 4.4,
+  "dims_mm": [
+   33.5,
+   44.0,
+   58.5
+  ],
+  "gear_ratio": 272.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator",
+   "https://servodatabase.com/servo/dynamixel/xm540-w270-r"
+  ],
+  "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."
+ },
+ "left_shoulder_pitch": {
+  "actuator": "XM540-W270",
+  "id": "XM540-W270",
+  "name": "ROBOTIS Dynamixel XM540-W270-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 10.6,
+  "rated_torque_nm": 3.5,
+  "no_load_rpm": 30,
+  "mass_kg": 0.165,
+  "stall_current_a": 4.4,
+  "dims_mm": [
+   33.5,
+   44.0,
+   58.5
+  ],
+  "gear_ratio": 272.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator",
+   "https://servodatabase.com/servo/dynamixel/xm540-w270-r"
+  ],
+  "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."
+ },
+ "left_shoulder_roll": {
+  "actuator": "XM430-W350",
+  "id": "XM430-W350",
+  "name": "ROBOTIS Dynamixel XM430-W350-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 4.1,
+  "rated_torque_nm": 1.4,
+  "no_load_rpm": 46,
+  "mass_kg": 0.082,
+  "stall_current_a": 2.3,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 353.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator",
+   "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"
+  ],
+  "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."
+ },
+ "left_elbow_pitch": {
+  "actuator": "STS3215",
+  "id": "STS3215",
+  "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)",
+  "voltage_v": 12,
+  "stall_torque_nm": 2.94,
+  "rated_torque_nm": 0.98,
+  "no_load_rpm": 45,
+  "mass_kg": 0.055,
+  "stall_current_a": 2.7,
+  "dims_mm": [
+   24.7,
+   35.0,
+   45.2
+  ],
+  "gear_ratio": 345,
+  "assumed_fields": [
+   "gear_ratio",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://eckstein-shop.de/Motors?mf=1602",
+   "https://servodatabase.com/servo/feetech/st3215",
+   "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+   "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"
+  ],
+  "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."
+ },
+ "right_hip_yaw": {
+  "actuator": "STS3215",
+  "id": "STS3215",
+  "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)",
+  "voltage_v": 12,
+  "stall_torque_nm": 2.94,
+  "rated_torque_nm": 0.98,
+  "no_load_rpm": 45,
+  "mass_kg": 0.055,
+  "stall_current_a": 2.7,
+  "dims_mm": [
+   24.7,
+   35.0,
+   45.2
+  ],
+  "gear_ratio": 345,
+  "assumed_fields": [
+   "gear_ratio",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://eckstein-shop.de/Motors?mf=1602",
+   "https://servodatabase.com/servo/feetech/st3215",
+   "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+   "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"
+  ],
+  "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."
+ },
+ "right_hip_roll": {
+  "actuator": "XM540-W270",
+  "id": "XM540-W270",
+  "name": "ROBOTIS Dynamixel XM540-W270-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 10.6,
+  "rated_torque_nm": 3.5,
+  "no_load_rpm": 30,
+  "mass_kg": 0.165,
+  "stall_current_a": 4.4,
+  "dims_mm": [
+   33.5,
+   44.0,
+   58.5
+  ],
+  "gear_ratio": 272.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator",
+   "https://servodatabase.com/servo/dynamixel/xm540-w270-r"
+  ],
+  "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."
+ },
+ "right_hip_pitch": {
+  "actuator": "XM430-W350",
+  "id": "XM430-W350",
+  "name": "ROBOTIS Dynamixel XM430-W350-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 4.1,
+  "rated_torque_nm": 1.4,
+  "no_load_rpm": 46,
+  "mass_kg": 0.082,
+  "stall_current_a": 2.3,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 353.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator",
+   "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"
+  ],
+  "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."
+ },
+ "right_knee_pitch": {
+  "actuator": "XM430-W350",
+  "id": "XM430-W350",
+  "name": "ROBOTIS Dynamixel XM430-W350-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 4.1,
+  "rated_torque_nm": 1.4,
+  "no_load_rpm": 46,
+  "mass_kg": 0.082,
+  "stall_current_a": 2.3,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 353.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator",
+   "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"
+  ],
+  "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."
+ },
+ "right_ankle_pitch": {
+  "actuator": "STS3215",
+  "id": "STS3215",
+  "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)",
+  "voltage_v": 12,
+  "stall_torque_nm": 2.94,
+  "rated_torque_nm": 0.98,
+  "no_load_rpm": 45,
+  "mass_kg": 0.055,
+  "stall_current_a": 2.7,
+  "dims_mm": [
+   24.7,
+   35.0,
+   45.2
+  ],
+  "gear_ratio": 345,
+  "assumed_fields": [
+   "gear_ratio",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://eckstein-shop.de/Motors?mf=1602",
+   "https://servodatabase.com/servo/feetech/st3215",
+   "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+   "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"
+  ],
+  "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."
+ },
+ "right_ankle_roll": {
+  "actuator": "XM540-W270",
+  "id": "XM540-W270",
+  "name": "ROBOTIS Dynamixel XM540-W270-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 10.6,
+  "rated_torque_nm": 3.5,
+  "no_load_rpm": 30,
+  "mass_kg": 0.165,
+  "stall_current_a": 4.4,
+  "dims_mm": [
+   33.5,
+   44.0,
+   58.5
+  ],
+  "gear_ratio": 272.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator",
+   "https://servodatabase.com/servo/dynamixel/xm540-w270-r"
+  ],
+  "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."
+ },
+ "right_shoulder_pitch": {
+  "actuator": "XM540-W270",
+  "id": "XM540-W270",
+  "name": "ROBOTIS Dynamixel XM540-W270-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 10.6,
+  "rated_torque_nm": 3.5,
+  "no_load_rpm": 30,
+  "mass_kg": 0.165,
+  "stall_current_a": 4.4,
+  "dims_mm": [
+   33.5,
+   44.0,
+   58.5
+  ],
+  "gear_ratio": 272.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator",
+   "https://servodatabase.com/servo/dynamixel/xm540-w270-r"
+  ],
+  "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."
+ },
+ "right_shoulder_roll": {
+  "actuator": "XM430-W350",
+  "id": "XM430-W350",
+  "name": "ROBOTIS Dynamixel XM430-W350-T/R",
+  "voltage_v": 12,
+  "stall_torque_nm": 4.1,
+  "rated_torque_nm": 1.4,
+  "no_load_rpm": 46,
+  "mass_kg": 0.082,
+  "stall_current_a": 2.3,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 353.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350",
+   "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator",
+   "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"
+  ],
+  "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."
+ },
+ "right_elbow_pitch": {
+  "actuator": "STS3215",
+  "id": "STS3215",
+  "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)",
+  "voltage_v": 12,
+  "stall_torque_nm": 2.94,
+  "rated_torque_nm": 0.98,
+  "no_load_rpm": 45,
+  "mass_kg": 0.055,
+  "stall_current_a": 2.7,
+  "dims_mm": [
+   24.7,
+   35.0,
+   45.2
+  ],
+  "gear_ratio": 345,
+  "assumed_fields": [
+   "gear_ratio",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://eckstein-shop.de/Motors?mf=1602",
+   "https://servodatabase.com/servo/feetech/st3215",
+   "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+   "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"
+  ],
+  "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."
+ },
+ "neck_yaw": {
+  "actuator": "XL430-W250",
+  "id": "XL430-W250",
+  "name": "ROBOTIS Dynamixel XL430-W250-T",
+  "voltage_v": 12,
+  "stall_torque_nm": 1.5,
+  "rated_torque_nm": 0.5,
+  "no_load_rpm": 61,
+  "mass_kg": 0.0572,
+  "stall_current_a": null,
+  "dims_mm": [
+   28.5,
+   34.0,
+   46.5
+  ],
+  "gear_ratio": 258.5,
+  "assumed_fields": [
+   "rated_torque_nm",
+   "dims_mm"
+  ],
+  "sources": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+   "https://servodatabase.com/servo/dynamixel/xl430-w250-t",
+   "https://robotis.us/robotis-blog/xl430-price-change-xseries-accessories"
+  ],
+  "notes": "stall 1.5 N.m and 61 rpm at 12.0 V; 1.4 N.m / 57 rpm at 11.1 V; 1.0 N.m / 47 rpm at 9 V (e-manual via search). A ROBOTIS blog chart gives 59 rpm at 12 V."
+ }
+}

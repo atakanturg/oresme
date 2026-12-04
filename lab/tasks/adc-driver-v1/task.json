@@ -1,0 +1,258 @@
+{
+ "id": "adc-driver-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "medium",
+ "fairness_note": "Op-amp follower with RC charge reservoir (C >> Csample), per ADC datasheet driver guidance. IC models are behavioral macro-models from datasheet-typical numbers (assumed), not vendor models; ratings are datasheet-typical (assumed).",
+ "derivation": {
+  "reference_note": "windows from the reference's own simulation with margin"
+ },
+ "reference": {
+  "id": "circuit-adc-driver-v1",
+  "name": "adc-driver-v1 reference",
+  "urls": [
+   "https://example.invalid/oresme-internal"
+  ],
+  "files": [
+   "circuits/adc-driver.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design the driver for a 12-bit SAR ADC input (fixture: MCP3201-like ADC input stage, 12 pF sample capacitor through 1 kohm, 1 us acquisition at 100 ksps, 3.3 V VDD/VREF; behavioral macro-model; DOUT is the quantized sampled code as an analog voltage). The source SIG is 1.65 V +/-1.4 V at 1 kHz; drive ADCIN from SIG with a single-supply rail-to-rail op-amp (Simulation_SPICE:OPAMP value MCP6002, 3.3 V from VDD) and a charge-reservoir RC. The sampled code must follow SIG within 5.0 LSB. No part may exceed its rating (ADC input must stay within VDD+0.3 V / VSS-0.3 V). Standard E24 values only.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets are fixed by the fixture. Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "sampled code error <= 5.0 LSB (12-bit, 3.3 V) over 1 kHz, 2.8 V pp input",
+    "metric": "adc:max_err_lsb",
+    "comparator": "<=",
+    "target": 5.0,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "VDDS",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "3.3",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "VS",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "SIN(1.65 1.4 1k)",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "UADC",
+      "lib": "Analog_ADC:MCP3201",
+      "value": "",
+      "_pins": {
+       "1": [
+        "1",
+        "Vref",
+        "power_in",
+        -2.54,
+        7.62,
+        270.0
+       ],
+       "2": [
+        "2",
+        "IN+",
+        "input",
+        -12.7,
+        2.54,
+        0.0
+       ],
+       "3": [
+        "3",
+        "IN-",
+        "input",
+        -12.7,
+        -2.54,
+        0.0
+       ],
+       "4": [
+        "4",
+        "Vss",
+        "power_in",
+        -2.54,
+        -7.62,
+        90.0
+       ],
+       "5": [
+        "5",
+        "~{CS}/SHDN",
+        "input",
+        12.7,
+        -2.54,
+        180.0
+       ],
+       "6": [
+        "6",
+        "Dout",
+        "output",
+        12.7,
+        0.0,
+        180.0
+       ],
+       "7": [
+        "7",
+        "CLK",
+        "input",
+        12.7,
+        2.54,
+        180.0
+       ],
+       "8": [
+        "8",
+        "Vdd",
+        "power_in",
+        2.54,
+        7.62,
+        270.0
+       ]
+      }
+     },
+     {
+      "ref": "CDA",
+      "lib": "Device:C",
+      "value": "100n",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        3.81,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -3.81,
+        90.0
+       ]
+      }
+     },
+     {
+      "ref": "RDO",
+      "lib": "Device:R",
+      "value": "1Meg",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        3.81,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -3.81,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "VDD": [
+      "VDDS.1",
+      "UADC.8",
+      "UADC.1",
+      "CDA.1"
+     ],
+     "GND": [
+      "VDDS.2",
+      "VS.2",
+      "UADC.3",
+      "UADC.4",
+      "CDA.2",
+      "RDO.2"
+     ],
+     "SIG": [
+      "VS.1"
+     ],
+     "ADCIN": [
+      "UADC.2"
+     ],
+     "DOUT": [
+      "UADC.6",
+      "RDO.1"
+     ]
+    },
+    "power_flags": [
+     "VDD",
+     "GND",
+     "SIG"
+    ],
+    "no_connect": [
+     "UADC.5",
+     "UADC.7"
+    ]
+   },
+   "analysis": [
+    ".tran 20n 0.5m 0 20n"
+   ],
+   "probes": {
+    "adc": {
+     "out": "DOUT",
+     "src": "SIG",
+     "fs": 100000.0,
+     "tacq": 1e-06,
+     "vref": 3.3,
+     "bits": 12,
+     "window": [
+      0.0001,
+      0.0005
+     ]
+    }
+   },
+   "e_series": "E24"
+  }
+ }
+}

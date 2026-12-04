@@ -1,0 +1,220 @@
+{
+ "joints": [
+  {
+   "name": "yaw",
+   "type": "revolute",
+   "parent": "world",
+   "child": "turntable",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -150.0,
+    150.0
+   ]
+  },
+  {
+   "name": "shoulder",
+   "type": "revolute",
+   "parent": "turntable",
+   "child": "upper_arm_a",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    108.0
+   ],
+   "range": [
+    -45.0,
+    75.0
+   ]
+  },
+  {
+   "name": "elbow",
+   "type": "revolute",
+   "parent": "upper_arm_a",
+   "child": "forearm_a",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    218.0
+   ],
+   "range": [
+    -60.0,
+    60.0
+   ]
+  },
+  {
+   "name": "wrist_pitch",
+   "type": "revolute",
+   "parent": "forearm_a",
+   "child": "wrist_a",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    118.0,
+    0.0,
+    218.0
+   ],
+   "range": [
+    -70.0,
+    70.0
+   ]
+  },
+  {
+   "name": "wrist_roll",
+   "type": "revolute",
+   "parent": "wrist_a",
+   "child": "gripper_body_a",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    -24.0,
+    218.0
+   ],
+   "range": [
+    -170.0,
+    170.0
+   ]
+  },
+  {
+   "name": "grip",
+   "type": "revolute",
+   "parent": "gripper_body_a",
+   "child": "gripper_horn",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    160.0,
+    -24.0,
+    230.5
+   ],
+   "range": [
+    -10.0,
+    8.0
+   ]
+  },
+  {
+   "name": "finger_L",
+   "type": "gear",
+   "parent": "gripper_body_a",
+   "child": "finger_L",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    180.0,
+    -16.5,
+    230.5
+   ],
+   "ratio": 1.227709186822603,
+   "of": "grip"
+  },
+  {
+   "name": "finger_R",
+   "type": "gear",
+   "parent": "gripper_body_a",
+   "child": "finger_R",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    180.0,
+    -31.5,
+    230.5
+   ],
+   "ratio": 1.0,
+   "teeth": [
+    10.0,
+    10.0
+   ],
+   "of": "finger_L"
+  }
+ ],
+ "drive": {
+  "joint": "shoulder"
+ },
+ "loops": [],
+ "rigid": {
+  "servo_S1_horn": "turntable",
+  "horn_screw_1": "turntable",
+  "horn_screw_2": "turntable",
+  "horn_screw_3": "turntable",
+  "horn_screw_4": "turntable",
+  "block_screw_1": "turntable",
+  "block_screw_2": "turntable",
+  "block_screw_3": "turntable",
+  "block_screw_4": "turntable",
+  "servo_S2_shoulder": "turntable",
+  "shoulder_bearing_6001": "turntable",
+  "shoulder_block_b": "turntable",
+  "shoulder_block_screw_1": "turntable",
+  "shoulder_block_screw_2": "turntable",
+  "shoulder_block_screw_3": "turntable",
+  "shoulder_hub": "upper_arm_a",
+  "servo_S3_elbow": "upper_arm_a",
+  "elbow_bearing_6001": "upper_arm_a",
+  "upper_arm_b": "upper_arm_a",
+  "upper_arm_screw_1": "upper_arm_a",
+  "upper_arm_screw_2": "upper_arm_a",
+  "upper_arm_screw_3": "upper_arm_a",
+  "upper_arm_screw_4": "upper_arm_a",
+  "elbow_hub": "forearm_a",
+  "servo_S4_wrist_pitch": "forearm_a",
+  "wrist_pitch_bearing_626": "forearm_a",
+  "forearm_b": "forearm_a",
+  "forearm_screw_1": "forearm_a",
+  "forearm_screw_2": "forearm_a",
+  "forearm_screw_3": "forearm_a",
+  "forearm_screw_4": "forearm_a",
+  "wrist_pitch_hub": "wrist_a",
+  "servo_S5_wrist_roll": "wrist_a",
+  "wrist_roll_bearing_626": "wrist_a",
+  "wrist_b": "wrist_a",
+  "wrist_screw_1": "wrist_a",
+  "wrist_roll_hub": "gripper_body_a",
+  "servo_S7_gripper": "gripper_body_a",
+  "gripper_body_b": "gripper_body_a",
+  "gripper_body_screw_1": "gripper_body_a",
+  "gripper_body_screw_2": "gripper_body_a",
+  "gripper_body_screw_3": "gripper_body_a",
+  "finger_pin_L": "gripper_body_a",
+  "finger_pin_R": "gripper_body_a",
+  "coupler_pin_horn": "gripper_horn",
+  "finger_pad_L": "finger_L",
+  "coupler_pin_lever": "finger_L",
+  "finger_pad_R": "finger_R",
+  "shoulder_block_a": "turntable",
+  "gripper_coupler": "gripper_horn"
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "id": "C5",
+ "title": "Unity-gain Sallen-Key Butterworth low-pass, fc=1 kHz",
+ "source_url": "https://www.ti.com/document-viewer/lit/html/SLOA049",
+ "source_note": "TI SLOA049 (Karki) Sallen-Key LP: unity gain, R1=R2=R, C1(to output)=2*C2 gives Q=0.707; fc=1/(2*pi*R*sqrt(2)*C2). R=10k, C2=11.254n, C1=22.508n",
+ "published_spec": {
+  "f3db_hz": 1000.0,
+  "dc_gain_db": 0.0,
+  "Q": 0.7071,
+  "gain_at_10kHz_db": -40.0
+ },
+ "circuit": {
+  "parts": [
+   {
+    "ref": "V1",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "AC 1",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "10k",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R2",
+    "lib": "Device:R",
+    "value": "10k",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "22.508n",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "C2",
+    "lib": "Device:C",
+    "value": "11.254n",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "U1",
+    "lib": "Simulation_SPICE:OPAMP",
+    "value": "",
+    "_pins": {
+     "1": [
+      "1",
+      "+",
+      "input",
+      -7.62,
+      2.54,
+      0.0
+     ],
+     "2": [
+      "2",
+      "-",
+      "input",
+      -7.62,
+      -2.54,
+      0.0
+     ],
+     "3": [
+      "3",
+      "V+",
+      "power_in",
+      -2.54,
+      7.62,
+      270.0
+     ],
+     "4": [
+      "4",
+      "V-",
+      "power_in",
+      -2.54,
+      -7.62,
+      90.0
+     ],
+     "5": [
+      "5",
+      "",
+      "output",
+      7.62,
+      0.0,
+      180.0
+     ]
+    }
+   },
+   {
+    "ref": "V2",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "5",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "V3",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "5",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   }
+  ],
+  "nets": {
+   "IN": [
+    "V1.1",
+    "R1.1"
+   ],
+   "A": [
+    "R1.2",
+    "R2.1",
+    "C1.1"
+   ],
+   "B": [
+    "R2.2",
+    "C2.1",
+    "U1.1"
+   ],
+   "OUT": [
+    "U1.5",
+    "U1.2",
+    "C1.2"
+   ],
+   "GND": [
+    "V1.2",
+    "C2.2",
+    "V2.2",
+    "V3.1"
+   ],
+   "VP": [
+    "V2.1",
+    "U1.3"
+   ],
+   "VN": [
+    "V3.2",
+    "U1.4"
+   ]
+  },
+  "power_flags": [
+   "GND",
+   "IN",
+   "VP",
+   "VN"
+  ]
+ },
+ "analysis": [
+  ".ac dec 100 10 1meg"
+ ],
+ "probes": {
+  "ac": [
+   "OUT"
+  ],
+  "gains_at_hz": [
+   10000
+  ]
+ },
+ "measured": {
+  "f3db_hz": 999.9834189239518,
+  "dc_gain_db": -8.569373504842642e-05,
+  "peak_gain_db": -7.846513614993215e-05,
+  "gain_at_10kHz_db": -40.01318264158768,
+  "Q_est": 0.7071
+ },
+ "contamination_risk": "high"
+}

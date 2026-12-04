@@ -1,0 +1,62 @@
+{
+  "id": "humanoid-arm-motion-v1",
+  "discipline": "mechanical",
+  "version": 1,
+  "contamination_risk": "low",
+  "fairness_note": "Exploratory, single-run benchmark. Geometry and kinematic cases are fixed here; neither a score nor a rendered motion proves real actuator duty, manufacturability, electrical integration, or human-contact safety. CAD masses are inferred from assigned density unless a more authoritative material and process are specified. Model trials must be reported separately from hand-authored feasibility references.",
+  "spec": {
+    "objective": "Design a torso-mounted humanoid right-arm module as one editable build123d assembly with six separately labelled rigid solids: torso_mount, shoulder_yaw, upper_arm, forearm, wrist, and hand. The torso mount is a fixed vertical plate. Use a serial four-axis chain from torso_mount through shoulder_yaw, upper_arm, forearm, to hand: shoulder_yaw about torso-frame +Z at (78,-16,345); shoulder_pitch about local +Y at a point 45 mm along +X from the yaw axis; elbow_pitch about local +Y after 150 mm upper-arm spacing; wrist_pitch about local +Y after 128 mm forearm spacing. Neutral arm extends along +X. Include clear actuator-envelope space and nominal mounting interfaces, but do not imply the interfaces are load-rated. Declare an Oresme robot tree with CAD solid indices, a correctly mapped named tip, joint limits and identified smart-servo catalogue entries; fixed wrist hardware must also be represented. Declare MECH for the same four joints and animate at least one. The harness owns the 4-waypoint coordinated motion, joint limits, speed/acceleration/jerk envelope, payload, and motion scorer. This is a kinematics and trajectory engineering prototype, not a fabrication release: cable routing, bearing selection, fastener/thread engagement, servo thermal duty, controller electronics, emergency-stop design, and human-contact safety remain engineering reviews.",
+    "material": "PETG",
+    "supports_allowed": true,
+    "frame_note": "Millimetres; Z up; torso plate centered near the origin in X/Y and upright; shoulder yaw pivot at (78, -16, 345) in the neutral CAD frame; shoulder pitch pivot is 45 mm along local +X; elbow and wrist are 150 mm and 128 mm farther along the chain. Arm extends along +X in neutral pose. Positive rotary axes use the right-hand rule.",
+    "requirements": [
+      {"id":"G1", "text":"six valid CAD solids", "metric":"solid_count", "comparator":"==", "target":6, "tolerance":0},
+      {"id":"G2", "text":"valid CAD geometry", "metric":"is_valid", "comparator":"==", "target":1, "tolerance":0},
+      {"id":"G3", "text":"maximum assembly width 540 mm", "metric":"bbox_x_mm", "comparator":"<=", "target":540, "tolerance":0},
+      {"id":"G4", "text":"maximum assembly depth 90 mm", "metric":"bbox_y_mm", "comparator":"<=", "target":90, "tolerance":0},
+      {"id":"G5", "text":"maximum assembly height 500 mm", "metric":"bbox_z_mm", "comparator":"<=", "target":500, "tolerance":0},
+      {"id":"G6", "text":"printed concept mass at most 850 g", "metric":"mass_g", "comparator":"<=", "target":850, "tolerance":0},
+      {"id":"P1", "text":"payload and motor torque screen passes at the fixed pose", "metric":"payload_ok@POSE1", "comparator":"==", "target":1, "tolerance":0},
+      {"id":"P2", "text":"fixed coordinated trajectory stays within motor torque screen", "metric":"joint_peak_torque_nm@POSE1", "comparator":"<=", "target":1.4, "tolerance":0},
+      {"id":"P3", "text":"fixed coordinated path clears the CAD geometry", "metric":"path_collision_free@POSE1", "comparator":"==", "target":1, "tolerance":0},
+      {"id":"P4", "text":"fixed trajectory completes within 10 seconds", "metric":"path_duration_s@POSE1", "comparator":"<=", "target":10, "tolerance":0},
+      {"id":"P5", "text":"fixed trajectory respects 45 degrees per second maximum", "metric":"joint_peak_speed_deg_s@POSE1", "comparator":"<=", "target":45, "tolerance":0},
+      {"id":"P6", "text":"catalogue-based gravity-hold margin is at least 1.0 on the fixed path poses", "metric":"gravity_hold_margin_min@POSE1", "comparator":">=", "target":1.0, "tolerance":0}
+    ],
+    "pose_cases": [
+      {
+        "id":"POSE1",
+        "payload_kg":0.05,
+        "joints":{"shoulder_yaw":0, "shoulder_pitch":25, "elbow_pitch":55, "wrist_pitch":-20},
+        "description":"Fixed 50 g tool payload and posture for static gravity-torque screening.",
+        "extra":{
+          "trajectory":{
+            "waypoints":[
+              {"shoulder_yaw":0,"shoulder_pitch":0,"elbow_pitch":0,"wrist_pitch":0},
+              {"shoulder_yaw":-20,"shoulder_pitch":25,"elbow_pitch":55,"wrist_pitch":-20},
+              {"shoulder_yaw":15,"shoulder_pitch":60,"elbow_pitch":80,"wrist_pitch":20},
+              {"shoulder_yaw":0,"shoulder_pitch":10,"elbow_pitch":30,"wrist_pitch":0}
+            ],
+            "vmax":{"shoulder_yaw":30,"shoulder_pitch":35,"elbow_pitch":45,"wrist_pitch":45},
+            "amax":{"shoulder_yaw":60,"shoulder_pitch":70,"elbow_pitch":90,"wrist_pitch":90},
+            "jmax":{"shoulder_yaw":300,"shoulder_pitch":350,"elbow_pitch":450,"wrist_pitch":450},
+            "profile":"scurve",
+            "mode":"stop",
+            "tol_mm3":0.5,
+            "check_step":3.0
+          },
+          "gravity_hold":{"poses":[
+            {"shoulder_yaw":0,"shoulder_pitch":0,"elbow_pitch":0,"wrist_pitch":0},
+            {"shoulder_yaw":-20,"shoulder_pitch":25,"elbow_pitch":55,"wrist_pitch":-20},
+            {"shoulder_yaw":15,"shoulder_pitch":60,"elbow_pitch":80,"wrist_pitch":20},
+            {"shoulder_yaw":0,"shoulder_pitch":10,"elbow_pitch":30,"wrist_pitch":0}
+          ]},
+          "jacobian":{"kind":"full","poses":[
+            {"shoulder_yaw":-20,"shoulder_pitch":25,"elbow_pitch":55,"wrist_pitch":-20},
+            {"shoulder_yaw":15,"shoulder_pitch":60,"elbow_pitch":80,"wrist_pitch":20}
+          ]}
+        }
+      }
+    ]
+  }
+}

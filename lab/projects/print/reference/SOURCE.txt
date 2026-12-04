@@ -1,0 +1,1 @@
+Hand-authored Oresme feasibility fixture. Not a professional or physically validated design.

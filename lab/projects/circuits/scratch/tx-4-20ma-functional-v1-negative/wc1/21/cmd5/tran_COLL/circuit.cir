@@ -1,0 +1,37 @@
+oresme circuit
+X_U1 CTRL SENSE VLOOP 0 BASE LM358
+Q_Q1 COLL BASER SENSE QM_Q1
+R_RS SENSE 0 474.7 tc1=1e-4
+R_RB BASE BASER 990.0 tc1=1e-4
+C_C1 VLOOP 0 1.1000000000000002e-07
+V_VCC VLOOP 0 DC 12
+V_VCTRL CTRL 0 DC 5
+R_RLOAD VLOOP MON1 244.78008523185215 tc1=1e-4
+V_VMON MON1 COLL DC 0
+* LM358: behavioral macro-model from datasheet-typical numbers (assumed): A0=100000 GBW=1e+06 SR=300000 V/s Vos=0.002 Ib=4.5e-08 swing hi/lo=1.5/0.05 CMRR=17800 en=4e-08
+.subckt LM358 inp inn vcc vee out
+Ibp inp vee DC 4.5e-08
+Ibn inn vee DC 4.5e-08
+Iq vcc vee DC 0.0005
+Rn inp ni 96618.4
+Bvos ip ni V=0.002+7e-06*(temper-27)+0.5*(v(inp)+v(inn))/17800
+Bg 0 n1 I=0.0003*tanh(0.00628319*(v(ip)-v(inn))/0.0003)
+R1 n1 0 1.59155e+07
+C1 n1 0 1e-09
+E2 n2i 0 n1 0 1
+R2 n2i n2 1000
+C2 n2 0 5.30516e-11
+Bt t 0 V=0.5*(v(n2)+v(vee)+0.05+sqrt((v(n2)-v(vee)-0.05)*(v(n2)-v(vee)-0.05)+1e-4))
+Bo oi 0 V=0.5*(v(t)+v(vcc)-1.5-sqrt((v(t)-v(vcc)+1.5)*(v(t)-v(vcc)+1.5)+1e-4))
+Ro oi out 100
+.ends LM358
+.model QM_Q1 NPN(IS=1e-14 BF=150 VAF=100 CJE=8p CJC=4p TF=0.4n) ; 2N2222-like BJT, BF=150 (assumption)
+.tran 2u 3.2m
+.control
+save all
+set wr_singlescale
+set wr_vecnames
+run
+wrdata vectors.txt v(COLL)
+.endc
+.end

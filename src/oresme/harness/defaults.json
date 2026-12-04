@@ -1,0 +1,1775 @@
+{
+  "_doc": "Curated typical values used ONLY with provenance=domain_default. Each param: value, unit, min/max sanity bounds, source (where the typical value comes from), optional metric (a harness METRIC it can gate).",
+  "objects": {
+    "desk_lamp": {
+      "aliases": ["desk lamp", "lamp", "table lamp"],
+      "detail": {"min_parts": 8, "min_score": 50, "must_include": [
+        {"name": "base", "any": ["base", "foot"], "hint": "weighted filleted base with a cable exit"},
+        {"name": "arm segments", "any": ["arm", "stem", "pole", "link"], "hint": "tubular segments, not boxes"},
+        {"name": "joint", "any": ["joint", "hinge", "pivot", "knuckle"], "hint": "friction joint with a pivot pin and washers"},
+        {"name": "lamp head shade", "any": ["head", "shade", "reflector", "housing"], "hint": "hollow shade with a bore"},
+        {"name": "led module", "any": ["led", "bulb", "light", "emitter"], "hint": "LED board or bulb seated in the head"},
+        {"name": "switch", "any": ["switch", "button", "dial"], "hint": "a switch or dial on the base or head"},
+        {"name": "cable route", "any": ["cable", "wire", "strain", "grommet"], "hint": "cable channel and strain relief"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "base_diameter_mm": {"value": 150, "unit": "mm", "min": 80, "max": 250, "source": "typical articulated desk lamps 120-200 mm base"},
+        "height_mm": {"value": 400, "unit": "mm", "min": 250, "max": 700, "source": "typical task lamp 350-550 mm"},
+        "supply_v": {"value": 12, "unit": "V", "min": 5, "max": 24, "source": "LED strips/COB modules are 5/12/24 V", "kw": ["supply", "powered", "volt"]},
+        "led_power_w": {"value": 6, "unit": "W", "min": 2, "max": 15, "source": "task lighting 400-800 lm at ~100 lm/W"},
+        "head_mass_g": {"value": 250, "unit": "g", "min": 80, "max": 800, "source": "LED lamp head + shade 150-400 g"},
+        "led_heat_w": {"value": 4, "unit": "W", "min": 1, "max": 12, "source": "~65% of LED electrical power becomes heat"},
+        "led_max_temp_c": {"value": 60, "unit": "C", "min": 45, "max": 85, "source": "touch-safe housing / LED junction practice"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"},
+        "ambient_c": {"value": 25, "unit": "C", "min": 10, "max": 45, "source": "room ambient"},
+        "h_wm2k": {"value": 10, "unit": "W/m2K", "min": 5, "max": 15, "source": "natural convection in air 5-15 W/m2K"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "lamp_head", "case": {"id": "lamp_head", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-head_mass_g*9.81/1000*1.5"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the lamp arm carries the {head_mass_g:g} g head (x1.5 handling) with safety factor >= {safety_factor:g}"]], "where": ["arm", "body", "stand", "base", "mechanical"], "label": "the lamp arm", "load": "the {head_mass_g:g} g head (x1.5 handling)"},
+        {"kind": "thermal_cases", "id": "lamp_thermal", "case": {"id": "lamp_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "$led_heat_w"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$led_max_temp_c", "lamp head stays below {led_max_temp_c:g} C at {led_heat_w:g} W of LED heat"]], "where": ["head", "led", "body"]}
+      ]
+    },
+    "phone_stand": {
+      "aliases": ["phone stand", "phone holder", "phone dock"],
+      "detail": {"min_parts": 3, "min_score": 40, "must_include": [
+        {"name": "base", "any": ["base", "foot"], "hint": "weighted filleted base", "flat_ok": true},
+        {"name": "back support", "any": ["back", "support", "rest", "arm"], "hint": "angled back with a rib"},
+        {"name": "lip", "any": ["lip", "ledge", "stop", "cradle"], "hint": "front lip to retain the phone"},
+        {"name": "cable slot", "any": ["cable", "slot", "charger"], "hint": "charging cable pass-through"},
+        {"name": "anti slip pads", "any": ["pad", "rubber", "foot pad", "grip"], "hint": "rubber pads (different material)"}
+      ]},
+      "params": {
+        "phone_width_mm": {"value": 80, "unit": "mm", "min": 60, "max": 95, "source": "phones 65-80 mm wide; with case up to ~90"},
+        "phone_mass_g": {"value": 200, "unit": "g", "min": 120, "max": 300, "source": "typical smartphones 150-250 g"},
+        "view_angle_deg": {"value": 65, "unit": "deg", "min": 45, "max": 80, "source": "ergonomic viewing 60-70 deg from horizontal"},
+        "total_mass_g": {"value": 80, "unit": "g", "min": 20, "max": 400, "metric": "mass_g", "source": "printed PLA stand 40-150 g"},
+        "tap_force_n": {"value": 5, "unit": "N", "min": 2, "max": 15, "source": "screen tap/poke 2-8 N"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "phone_load", "case": {"id": "phone_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, "=-tap_force_n", "=-phone_mass_g*9.81/1000"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the stand carries a {phone_mass_g:g} g phone plus a {tap_force_n:g} N tap with safety factor >= {safety_factor:g}"]], "where": ["stand", "body"], "label": "the stand", "load": "a {phone_mass_g:g} g phone plus a {tap_force_n:g} N tap"}
+      ]
+    },
+    "robot_arm": {
+      "aliases": ["robot arm", "robotic arm", "manipulator"],
+      "detail": {"min_parts": 12, "min_score": 55, "must_include": [
+        {"name": "base", "any": ["base", "pedestal", "foot"], "hint": "housing with a bolt pattern, cable pass-through and fillets"},
+        {"name": "turntable bearing", "any": ["bearing", "turntable", "slew"], "hint": "a real bearing ring (standard_parts bearing) between base and shoulder"},
+        {"name": "shoulder joint", "any": ["shoulder"], "hint": "servo/gearbox pocket + horn boss + clamshell housing"},
+        {"name": "elbow joint", "any": ["elbow"], "hint": "servo pocket, bearing seat, cover"},
+        {"name": "wrist joint", "any": ["wrist"], "hint": "smaller servo pocket and flange for the tool"},
+        {"name": "servo", "any": ["servo", "motor", "actuator"], "hint": "actual servo/motor body solids sitting in the pockets"},
+        {"name": "link with ribs", "any": ["link", "arm", "rib", "upper", "forearm"], "hint": "hollow or ribbed link, not a flat bar: pockets, ribs, filleted edges"},
+        {"name": "gripper", "any": ["gripper", "claw", "finger", "jaw", "end effector"], "hint": "two fingers + palm + actuator"},
+        {"name": "cable route", "any": ["cable", "wire", "harness", "conduit", "clip"], "hint": "a channel/clip or hollow link bore that routes the servo cables"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "payload_kg": {"value": 0.25, "unit": "kg", "min": 0.05, "max": 5, "source": "hobby 3-4 DOF servo/stepper arms carry 100-500 g", "kw": ["payload", "carry", "carries", "lift", "lifts", "hold", "holds", "pick"]},
+        "reach_mm": {"value": 300, "unit": "mm", "min": 100, "max": 1000, "source": "desktop arms 200-400 mm", "kw": ["reach", "reaches", "long", "length"]},
+        "dof": {"value": 4, "unit": "", "min": 2, "max": 7, "source": "desktop arms 3-6 DOF", "re": "(\\d+)\\s*[- ]?\\s*(?:dof|degrees? of freedom|axis|axes|joints?)\\b"},
+        "supply_v": {"value": 12, "unit": "V", "min": 5, "max": 24, "source": "stepper/servo supplies 5/12/24 V"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "common drive-torque margin practice"},
+        "shoulder_speed_deg_s": {"value": 45, "unit": "deg/s", "min": 10, "max": 180, "source": "hobby servo/stepper arm joints 30-90 deg/s"},
+        "dyn_factor": {"value": 1.5, "unit": "", "min": 1.2, "max": 3, "source": "dynamic amplification for accelerating a payload (1.2-3)"},
+        "min_hz": {"value": 20, "unit": "Hz", "min": 5, "max": 100, "source": "arm base first mode >= ~3x servo-loop bandwidth (practice)"}
+      },
+      "cases": [
+        {"kind": "pose_cases", "id": "arm_pose", "case": {"id": "arm_pose", "payload_kg": "$payload_kg", "reach_mm": "$reach_mm", "description": "tip payload at full reach (statics)"}, "reqs": [["reach_mm", ">=", "$reach_mm", "arm reaches {reach_mm:g} mm"], ["payload_ok", "==", 1, "arm holds {payload_kg:g} kg at {reach_mm:g} mm without exceeding joint torque limits"]], "where": ["arm", "structure", "link", "joint", "mechanical"]},
+        {"kind": "actuator_cases", "id": "arm_shoulder", "case": {"id": "arm_shoulder", "motor": "nema17", "description": "shoulder joint as a belt-equivalent: pulley radius = reach, so force*radius = payload*g*reach", "load": {"mass_kg": "$payload_kg", "speed_mm_s": "=reach_mm*shoulder_speed_deg_s*3.14159265/180", "vertical": true, "safety": "$safety_factor", "drive": {"type": "belt", "pulley_radius_mm": "$reach_mm"}}}, "reqs": [["motor_torque_margin", ">=", 1, "shoulder actuator torque margin >= 1 holding {payload_kg:g} kg at {reach_mm:g} mm (safety {safety_factor:g})"], ["motor_speed_margin", ">=", 1, "shoulder actuator reaches {shoulder_speed_deg_s:g} deg/s at that load"]], "where": ["actuator", "joint", "motor", "servo", "drive"]},
+        {"kind": "load_cases", "id": "arm_link", "case": {"id": "arm_link", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-payload_kg*9.81*dyn_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "arm structure carries the {payload_kg:g} kg payload at the tip (dynamic factor {dyn_factor:g}) with safety factor >= {safety_factor:g}"]], "where": ["arm", "structure", "link", "base"], "label": "arm structure", "load": "the {payload_kg:g} kg payload at the tip (dynamic factor {dyn_factor:g})"},
+        {"kind": "modal_cases", "id": "arm_modal", "case": {"id": "arm_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the arm >= {min_hz:g} Hz (fixed at its base)"]], "where": ["arm", "structure", "link", "base"]}
+      ]
+    },
+    "weather_station": {
+      "aliases": ["weather station", "weather sensor"],
+      "detail": {"min_parts": 8, "min_score": 50, "must_include": [
+        {"name": "mast", "any": ["mast", "pole", "post"], "hint": "tube mast with base flange"},
+        {"name": "enclosure", "any": ["enclosure", "housing", "box", "case"], "hint": "sealed electronics housing with gasket groove"},
+        {"name": "radiation shield", "any": ["shield", "stevenson", "louver", "plate"], "hint": "stacked louvred plates around the temperature sensor"},
+        {"name": "anemometer", "any": ["anemometer", "cup", "wind"], "hint": "cup rotor on a shaft"},
+        {"name": "wind vane", "any": ["vane", "direction"], "hint": "vane on a bearing"},
+        {"name": "rain gauge", "any": ["rain", "funnel", "tipping"], "hint": "funnel with a tipping bucket"},
+        {"name": "mounting bracket", "any": ["bracket", "clamp", "mount"], "hint": "mast clamp"},
+        {"name": "cable gland", "any": ["gland", "cable", "grommet"], "hint": "cable gland on the housing"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "supply_v": {"value": 3.3, "unit": "V", "min": 1.8, "max": 5.5, "source": "ESP32/BME280 class boards run at 3.3 V"},
+        "sample_period_s": {"value": 60, "unit": "s", "min": 1, "max": 3600, "source": "typical logging cadence 1/min"},
+        "enclosure_wall_mm": {"value": 2.4, "unit": "mm", "min": 1.2, "max": 5, "metric": "min_wall_thickness_mm", "source": "outdoor FDM housings 2-3 mm (>=3 perimeters)"}
+      }
+    },
+    "enclosure": {
+      "aliases": ["enclosure", "case", "housing", "box"],
+      "detail": {"min_parts": 4, "min_score": 45, "must_include": [
+        {"name": "base shell", "any": ["base", "bottom", "shell", "body", "housing"], "hint": "hollow shell with a wall, corner radii and a lip"},
+        {"name": "lid", "any": ["lid", "cover", "top", "cap"], "hint": "lid with a lip or snap features"},
+        {"name": "screw bosses", "any": ["boss", "post", "screw", "standoff"], "hint": "corner screw bosses with pilot holes"},
+        {"name": "port cutouts", "any": ["port", "cutout", "usb", "connector", "opening"], "hint": "cutouts or openings for connectors"},
+        {"name": "vents", "any": ["vent", "slot", "grille"], "hint": "ventilation slots where heat is dissipated"},
+        {"name": "board mounts", "any": ["standoff", "mount", "rail", "pcb"], "hint": "standoffs or card rails for the board"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "wall_mm": {"value": 2.0, "unit": "mm", "min": 1.2, "max": 6, "metric": "min_wall_thickness_mm", "source": "FDM enclosure walls 1.6-3 mm"},
+        "lid_clearance_mm": {"value": 0.3, "unit": "mm", "min": 0.1, "max": 0.6, "source": "FDM press/slip fit clearance 0.2-0.4 mm"},
+        "board_clearance_mm": {"value": 2.0, "unit": "mm", "min": 0.5, "max": 8, "source": "typical PCB-to-wall allowance"},
+        "lid_press_n": {"value": 20, "unit": "N", "min": 5, "max": 100, "source": "finger pressing the lid 10-50 N"},
+        "safety_factor": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "non-structural housing under handling loads 1.5x"}
+      },
+      "generic": true,
+      "cases": [
+        {"kind": "load_cases", "id": "enclosure_press", "case": {"id": "enclosure_press", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-lid_press_n"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the enclosure carries a {lid_press_n:g} N press on the lid with safety factor >= {safety_factor:g}"]], "where": ["enclosure", "housing", "case"], "label": "the enclosure", "load": "a {lid_press_n:g} N press on the lid"}
+      ]
+    },
+    "fasteners": {
+      "aliases": ["screw", "m3", "bolt", "standoff"],
+      "patterns": ["\\bthreaded inserts?\\b"],
+      "params": {
+        "m3_clearance_hole_mm": {"value": 3.4, "unit": "mm", "min": 3.2, "max": 3.6, "metric": "min_hole_diameter_mm", "source": "ISO 273 medium M3 clearance 3.4 mm"},
+        "m3_head_diameter_mm": {"value": 5.5, "unit": "mm", "min": 5.5, "max": 6.0, "source": "ISO 4762 M3 socket head dk=5.5 mm"},
+        "m3_heat_insert_hole_mm": {"value": 4.0, "unit": "mm", "min": 3.8, "max": 4.4, "source": "common M3 brass heat-set insert hole 4.0 mm"}
+      },
+      "generic": true
+    },
+    "bracket": {
+      "aliases": ["bracket", "mount", "holder"],
+      "params": {
+        "thickness_mm": {"value": 4.0, "unit": "mm", "min": 2, "max": 12, "metric": "min_wall_thickness_mm", "source": "FDM load-bearing brackets 3-6 mm"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"},
+        "load_kg": {"value": 2, "unit": "kg", "min": 0.2, "max": 50, "source": "small printed/machined bracket duty 0.5-5 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "load", "take", "bear"]}
+      },
+      "generic": true,
+      "cases": [
+        {"kind": "load_cases", "id": "bracket_load", "case": {"id": "bracket_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the bracket carries {load_kg:g} kg with safety factor >= {safety_factor:g}"]], "where": ["bracket", "mount", "structure"], "label": "the bracket", "load": "{load_kg:g} kg"}
+      ]
+    },
+    "pan_tilt": {
+      "aliases": ["pan tilt", "pan-tilt", "gimbal", "camera gimbal"],
+      "detail": {"min_parts": 8, "min_score": 50, "must_include": [
+        {"name": "base", "any": ["base", "foot"], "hint": "filleted base with mounting holes"},
+        {"name": "pan bearing", "any": ["bearing", "turntable"], "hint": "pan axis bearing"},
+        {"name": "pan servo", "any": ["pan servo", "servo", "motor"], "hint": "servo body"},
+        {"name": "tilt bracket", "any": ["bracket", "yoke", "fork", "cradle"], "hint": "U-shaped tilt yoke with bearing seats"},
+        {"name": "tilt axis shaft", "any": ["shaft", "axle", "pin"], "hint": "axle through the yoke"},
+        {"name": "payload plate", "any": ["plate", "payload", "platform", "camera"], "hint": "top plate with tripod/camera holes", "flat_ok": true},
+        {"name": "cable route", "any": ["cable", "wire", "clip", "slot"], "hint": "slot or clips for the servo cables"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "camera_mass_g": {"value": 150, "unit": "g", "min": 30, "max": 1000, "source": "action/webcam camera payload 50-500 g", "kw": ["camera", "payload", "weighs"]},
+        "lever_arm_mm": {"value": 50, "unit": "mm", "min": 20, "max": 200, "source": "tilt axis to camera COM 30-80 mm"},
+        "tilt_speed_deg_s": {"value": 60, "unit": "deg/s", "min": 10, "max": 360, "source": "hobby pan-tilt 30-120 deg/s"},
+        "min_hz": {"value": 30, "unit": "Hz", "min": 10, "max": 200, "source": "camera shake: first mode >= ~30 Hz"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "actuator_cases", "id": "tilt_axis", "case": {"id": "tilt_axis", "motor": "nema17", "load": {"mass_kg": "=camera_mass_g/1000", "speed_mm_s": "=lever_arm_mm*tilt_speed_deg_s*3.14159265/180", "vertical": true, "safety": "$safety_factor", "drive": {"type": "belt", "pulley_radius_mm": "$lever_arm_mm"}}, "description": "tilt axis equivalent: radius = lever arm"}, "reqs": [["motor_torque_margin", ">=", 1, "tilt actuator torque margin >= 1 for a {camera_mass_g:g} g camera"], ["motor_speed_margin", ">=", 1, "tilt actuator reaches {tilt_speed_deg_s:g} deg/s"]], "where": ["motor", "servo", "actuator"]},
+        {"kind": "modal_cases", "id": "pt_modal", "case": {"id": "pt_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the mount >= {min_hz:g} Hz (fixed at its base)"]], "where": ["mount", "bracket", "frame", "structure"]},
+        {"kind": "load_cases", "id": "pt_load", "case": {"id": "pt_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-camera_mass_g*9.81/1000*2"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the mount carries the {camera_mass_g:g} g camera (x2 shock) with safety factor >= {safety_factor:g}"]], "where": ["mount", "bracket", "frame", "structure"], "label": "the mount", "load": "the {camera_mass_g:g} g camera (x2 shock)"}
+      ]
+    },
+    "cable_organizer": {
+      "aliases": ["cable organizer", "cable organiser", "cable holder", "cable clip", "cable management", "cable tidy"],
+      "params": {
+        "cable_diameter_mm": {"value": 6, "unit": "mm", "min": 2, "max": 15, "source": "USB/charger cables 3-8 mm", "kw": ["cable", "cord"]},
+        "cable_count": {"value": 4, "unit": "", "min": 1, "max": 12, "source": "desk cable bundles 2-6"},
+        "pull_force_n": {"value": 10, "unit": "N", "min": 2, "max": 50, "source": "tug on a cable 5-20 N"},
+        "safety_factor": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "light-duty plastic clip 1.5x"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "cable_pull", "case": {"id": "cable_pull", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": ["=pull_force_n", 0, 0]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the organizer carries a {pull_force_n:g} N cable pull with safety factor >= {safety_factor:g}"]], "where": ["organizer", "clip", "body", "holder"], "label": "the organizer", "load": "a {pull_force_n:g} N cable pull"}
+      ]
+    },
+    "gearbox": {
+      "aliases": ["gearbox", "gear box", "gear train", "reduction gear"],
+      "detail": {"min_parts": 8, "min_score": 50, "must_include": [
+        {"name": "housing", "any": ["housing", "case", "body", "shell"], "hint": "split housing with bearing bores and a parting-line flange"},
+        {"name": "cover", "any": ["cover", "lid", "cap"], "hint": "cover plate with bolt holes"},
+        {"name": "input gear", "any": ["gear", "pinion"], "hint": "real toothed gear (not a cylinder)"},
+        {"name": "output gear", "any": ["output gear", "gear2", "gear 2", "wheel gear"], "hint": "mating gear"},
+        {"name": "shafts", "any": ["shaft", "axle"], "hint": "input and output shafts"},
+        {"name": "bearings", "any": ["bearing", "bushing"], "hint": "bearing or bushing at every shaft"},
+        {"name": "seal", "any": ["seal", "gasket", "o ring"], "hint": "seal at the output shaft"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "module_mm": {"value": 1.0, "unit": "mm", "min": 0.5, "max": 3, "source": "hobby spur gears module 0.5-1.5"},
+        "z1": {"value": 16, "unit": "", "min": 12, "max": 40, "source": "pinion teeth 14-20 (no undercut >= 17)"},
+        "z2": {"value": 48, "unit": "", "min": 20, "max": 120, "source": "3:1 stage typical"},
+        "face_width_mm": {"value": 8, "unit": "mm", "min": 4, "max": 25, "source": "face width ~ 8-10 x module"},
+        "torque_nm": {"value": 0.5, "unit": "N.m", "min": 0.05, "max": 10, "source": "hobby DC gearmotor output 0.1-1 N.m", "kw": ["torque", "n.m"]},
+        "rpm": {"value": 120, "unit": "rpm", "min": 10, "max": 3000, "source": "pinion speed 60-300 rpm after reduction", "kw": ["rpm", "speed"]},
+        "shaft_d_mm": {"value": 8, "unit": "mm", "min": 3, "max": 25, "source": "hobby output shaft 5-10 mm"},
+        "gear_bending_sf": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "AGMA bending SF 1.25-2"},
+        "shaft_sf": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "shaft fatigue SF 1.5-2.5 (Shigley)"}
+      },
+      "cases": [
+        {"kind": "machine_cases", "id": "gb_gear", "case": {"id": "gb_gear", "kind": "gear", "loads": {"module_mm": "$module_mm", "z1": "$z1", "z2": "$z2", "face_width_mm": "$face_width_mm", "torque_nm": "$torque_nm", "rpm": "$rpm"}}, "reqs": [["gear_bending_sf", ">=", "$gear_bending_sf", "gear bending safety factor >= {gear_bending_sf:g} at {torque_nm:g} N.m"], ["gear_contact_sf", ">=", 1, "gear contact stress safety factor >= 1"], ["gear_contact_ratio", ">=", 1.2, "gear contact ratio >= 1.2"], ["gear_undercut_ok", "==", 1, "pinion has no undercut"]], "when_any": ["steel", "metal", "aluminium", "aluminum", "brass", "machined", "cnc"], "needs": "metal gears (AGMA steel strength fits do not apply to printed/polymer gears)"},
+        {"kind": "machine_cases", "id": "gb_shaft", "case": {"id": "gb_shaft", "kind": "shaft", "loads": {"d_mm": "$shaft_d_mm", "Ma_Nm": "=torque_nm*0.5", "Tm_Nm": "$torque_nm"}}, "reqs": [["shaft_sf", ">=", "$shaft_sf", "output shaft fatigue safety factor >= {shaft_sf:g}"]], "when_any": ["steel", "metal", "aluminium", "aluminum", "brass", "machined", "cnc"], "needs": "a metal shaft (fatigue model is steel/aluminium only)"},
+        {"kind": "fits", "id": "gb_fit", "case": {"id": "gb_fit", "nominal": "$shaft_d_mm", "fit": "H7/g6"}, "reqs": [["fit_min_clearance_mm", ">=", 0, "shaft runs in its H7/g6 bore (clearance fit)"]]}
+      ]
+    },
+    "rpi_case": {
+      "aliases": ["raspberry pi", "rpi", "pi case", "single board computer"],
+      "detail": {"min_parts": 5, "min_score": 45, "must_include": [
+        {"name": "base shell", "any": ["base", "bottom", "shell", "body"], "hint": "hollow shell with posts under the Pi mounting holes"},
+        {"name": "lid", "any": ["lid", "cover", "top"], "hint": "lid with vents"},
+        {"name": "board standoffs", "any": ["standoff", "post", "boss"], "hint": "4 posts on the 58x49 mm Pi hole pattern"},
+        {"name": "port cutouts", "any": ["port", "cutout", "usb", "hdmi", "ethernet", "opening"], "hint": "cutouts aligned to the connectors"},
+        {"name": "vents", "any": ["vent", "slot", "grille"], "hint": "vent slots over the SoC"},
+        {"name": "Pi board", "any": ["raspberry", "pi board", "pcb", "board"], "hint": "a stand-in board solid so fit can be checked"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "board_w_mm": {"value": 85, "unit": "mm", "min": 50, "max": 130, "source": "Raspberry Pi 85 x 56 mm"},
+        "board_l_mm": {"value": 56, "unit": "mm", "min": 30, "max": 100, "source": "Raspberry Pi 85 x 56 mm"},
+        "power_w": {"value": 6, "unit": "W", "min": 1, "max": 15, "source": "Pi 4 under load 5-7 W", "kw": ["power", "dissipat"]},
+        "max_temp_c": {"value": 70, "unit": "C", "min": 50, "max": 85, "source": "Pi throttles at 80 C; keep margin"},
+        "h_wm2k": {"value": 40, "unit": "W/m2K", "min": 25, "max": 100, "source": "forced convection with a small fan 25-100 W/m2K"},
+        "ambient_c": {"value": 25, "unit": "C", "min": 10, "max": 45, "source": "room ambient"},
+        "wall_mm": {"value": 2.0, "unit": "mm", "min": 1.2, "max": 6, "source": "FDM enclosure walls 1.6-3 mm", "metric": "min_wall_thickness_mm"}
+      },
+      "cases": [
+        {"kind": "thermal_cases", "id": "rpi_thermal", "case": {"id": "rpi_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "$power_w"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$max_temp_c", "the case surface stays below {max_temp_c:g} C at {power_w:g} W (constant-h convection, no radiation)"]], "where": ["case", "enclosure", "housing"]}
+      ]
+    },
+    "shelf": {
+      "aliases": ["shelf", "bookshelf", "wall shelf", "shelves"],
+      "params": {
+        "load_kg": {"value": 10, "unit": "kg", "min": 1, "max": 50, "source": "wall shelf 5-20 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "load", "bear"]},
+        "span_mm": {"value": 400, "unit": "mm", "min": 150, "max": 1200, "source": "shelf span 300-800 mm", "kw": ["wide", "long", "span", "length"]},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"},
+        "deflection_limit_ratio": {"value": 200, "unit": "", "min": 100, "max": 500, "source": "L/200 for shelves"}
+      },
+      "cases": [
+        {"kind": "machine_cases", "id": "shelf_beam", "case": {"id": "shelf_beam", "kind": "beam", "loads": {"kind": "ss_udl", "W_N": "=load_kg*9.81", "L_mm": "$span_mm"}}, "reqs": [["beam_safety_factor", ">=", "$safety_factor", "shelf bending safety factor >= {safety_factor:g} under {load_kg:g} kg over {span_mm:g} mm"], ["beam_deflection_mm", "<=", "=span_mm/deflection_limit_ratio", "shelf sags less than span/{deflection_limit_ratio:g}"]]}
+      ]
+    },
+    "coffee_table": {
+      "aliases": ["coffee table", "side table", "folding table", "small table"],
+      "params": {
+        "load_kg": {"value": 30, "unit": "kg", "min": 5, "max": 150, "source": "coffee/side table 20-50 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "load"]},
+        "leg_height_mm": {"value": 450, "unit": "mm", "min": 200, "max": 800, "source": "coffee table 400-500 mm"},
+        "legs": {"value": 4, "unit": "", "min": 3, "max": 6, "source": "four legs"},
+        "buckling_sf": {"value": 3, "unit": "", "min": 2, "max": 6, "source": "Euler column design factor 3"}
+      },
+      "cases": [
+        {"kind": "machine_cases", "id": "table_leg", "case": {"id": "table_leg", "kind": "column", "loads": {"P_N": "=load_kg*9.81/legs", "L_mm": "$leg_height_mm"}}, "reqs": [["column_buckling_sf", ">=", "$buckling_sf", "each leg buckling safety factor >= {buckling_sf:g} under {load_kg:g} kg shared by {legs:g} legs"]]}
+      ]
+    },
+    "stool": {
+      "aliases": ["stool", "chair", "seat"],
+      "params": {
+        "load_kg": {"value": 110, "unit": "kg", "min": 60, "max": 180, "source": "seating test mass 100-130 kg (EN 1728 class)", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "weigh", "up to"]},
+        "leg_height_mm": {"value": 450, "unit": "mm", "min": 250, "max": 800, "source": "seat height 430-480 mm"},
+        "legs": {"value": 4, "unit": "", "min": 3, "max": 5, "source": "four legs"},
+        "buckling_sf": {"value": 3, "unit": "", "min": 2, "max": 6, "source": "Euler column design factor 3"}
+      },
+      "cases": [
+        {"kind": "machine_cases", "id": "stool_leg", "case": {"id": "stool_leg", "kind": "column", "loads": {"P_N": "=load_kg*9.81*2/legs", "L_mm": "$leg_height_mm"}}, "reqs": [["column_buckling_sf", ">=", "$buckling_sf", "each leg buckling safety factor >= {buckling_sf:g} for {load_kg:g} kg (x2 sit-down impact)"]]}
+      ]
+    },
+    "monitor_stand": {
+      "aliases": ["monitor stand", "laptop stand", "monitor riser", "screen stand"],
+      "params": {
+        "load_kg": {"value": 8, "unit": "kg", "min": 2, "max": 30, "source": "monitor 4-10 kg, laptop 1-3 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "monitor weighs"]},
+        "max_deflection_mm": {"value": 1.0, "unit": "mm", "min": 0.2, "max": 3, "source": "visible sag ~1 mm"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "stand_top", "case": {"id": "stand_top", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the stand carries {load_kg:g} kg on top with safety factor >= {safety_factor:g}"], ["deflection_mm", "<=", "$max_deflection_mm", "top deflects <= {max_deflection_mm:g} mm"]], "where": ["stand", "body", "base"], "label": "the stand", "load": "{load_kg:g} kg on top"}
+      ]
+    },
+    "wall_hook": {
+      "aliases": ["hook", "coat hook", "hanger", "wall hook"],
+      "params": {
+        "load_kg": {"value": 5, "unit": "kg", "min": 1, "max": 25, "source": "coat/bag hook 3-10 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "hang", "hangs"]},
+        "safety_factor": {"value": 3, "unit": "", "min": 2, "max": 6, "source": "hanging loads with shock 3x"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "hook_load", "case": {"id": "hook_load", "fixed": [{"axis": "y", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "hook carries {load_kg:g} kg (wall at the min-y face) with safety factor >= {safety_factor:g}"]], "where": ["hook"], "label": "", "load": ""}
+      ]
+    },
+    "gripper": {
+      "aliases": ["gripper", "claw", "end effector", "robot gripper"],
+      "detail": {"min_parts": 7, "min_score": 50, "must_include": [
+        {"name": "palm body", "any": ["palm", "body", "housing", "frame"], "hint": "housing holding the actuator"},
+        {"name": "fingers", "any": ["finger", "jaw", "claw"], "hint": "two shaped fingers with pads, not bars"},
+        {"name": "actuator", "any": ["servo", "motor", "actuator"], "hint": "servo or motor body in a pocket"},
+        {"name": "linkage", "any": ["link", "gear", "rack", "pinion", "cam"], "hint": "gear, rack or linkage driving the fingers"},
+        {"name": "finger pads", "any": ["pad", "grip", "rubber", "tip"], "hint": "soft pad (different material)"},
+        {"name": "mounting flange", "any": ["flange", "mount", "adapter"], "hint": "bolt-circle flange to the wrist"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "grip_force_n": {"value": 5, "unit": "N", "min": 1, "max": 50, "source": "hobby servo gripper 3-15 N", "kw": ["grip", "force"]},
+        "jaw_stroke_mm": {"value": 20, "unit": "mm", "min": 5, "max": 100, "source": "hobby gripper opening 20-50 mm"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "grip_jaw", "case": {"id": "grip_jaw", "fixed": [{"axis": "x", "side": "min"}], "loads": [{"axis": "x", "side": "max", "force": ["=-grip_force_n", 0, 0]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "jaw withstands a {grip_force_n:g} N grip with safety factor >= {safety_factor:g}"]], "where": ["jaw", "finger", "gripper", "end effector"], "label": "", "load": ""}
+      ]
+    },
+    "servo_mount": {
+      "aliases": ["servo mount", "servo bracket", "servo holder"],
+      "patterns": ["\\bhobby servos?\\b"],
+      "detail": {"min_parts": 4, "min_score": 45, "must_include": [
+        {"name": "servo", "any": ["servo"], "hint": "servo body solid for fit"},
+        {"name": "mounting bracket", "any": ["bracket", "mount", "cradle", "holder"], "hint": "cradle with pocket sized to the servo body"},
+        {"name": "horn", "any": ["horn", "arm", "hub"], "hint": "output horn"},
+        {"name": "screw tabs", "any": ["tab", "ear", "flange"], "hint": "mounting tabs with holes"},
+        {"name": "cable slot", "any": ["cable", "slot", "wire"], "hint": "slot for the servo lead"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "servo_torque_nm": {"value": 0.2, "unit": "N.m", "min": 0.02, "max": 2, "source": "hobby servos 0.1-1.5 N.m stall"},
+        "arm_mm": {"value": 20, "unit": "mm", "min": 8, "max": 60, "source": "horn to mounting screw distance"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "servo_reaction", "case": {"id": "servo_reaction", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-servo_torque_nm/arm_mm*1000"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the servo mount carries the reaction of a {servo_torque_nm:g} N.m servo stall with safety factor >= {safety_factor:g}"]], "where": ["mount", "bracket"], "label": "the servo mount", "load": "the reaction of a {servo_torque_nm:g} N.m servo stall"}
+      ]
+    },
+    "motor_mount": {
+      "aliases": ["motor mount", "stepper mount", "nema17 mount", "nema 17", "motor bracket", "stepper motor", "stepper"],
+      "patterns": ["\\bmotor plate\\b"],
+      "detail": {"min_parts": 4, "min_score": 45, "must_include": [
+        {"name": "mount plate", "any": ["plate", "bracket", "mount", "body"], "hint": "filleted plate with ribs", "flat_ok": true},
+        {"name": "motor", "any": ["motor", "nema", "stepper"], "hint": "motor body solid for fit"},
+        {"name": "pilot bore", "any": ["bore", "pilot", "boss"], "hint": "22 mm pilot and 4x M3 holes on the 31 mm pattern"},
+        {"name": "gusset ribs", "any": ["rib", "gusset", "brace"], "hint": "ribs between plate and base"},
+        {"name": "base flange", "any": ["flange", "foot", "base"], "hint": "slotted base flange"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "holding_torque_nm": {"value": 0.4, "unit": "N.m", "min": 0.05, "max": 3, "source": "NEMA17 holding torque 0.3-0.6 N.m"},
+        "motor_mass_kg": {"value": 0.28, "unit": "kg", "min": 0.1, "max": 2, "source": "NEMA17 0.25-0.35 kg"},
+        "face_mm": {"value": 31, "unit": "mm", "min": 15, "max": 70, "source": "NEMA17 hole pattern 31 mm"},
+        "min_hz": {"value": 100, "unit": "Hz", "min": 30, "max": 500, "source": "keep first mode above common step frequencies"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "motor_reaction", "case": {"id": "motor_reaction", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-(holding_torque_nm/(face_mm/1000)+motor_mass_kg*9.81)"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the motor mount carries the stall reaction of a {holding_torque_nm:g} N.m motor with safety factor >= {safety_factor:g}"]], "where": ["mount", "bracket"], "label": "the motor mount", "load": "the stall reaction of a {holding_torque_nm:g} N.m motor"},
+        {"kind": "modal_cases", "id": "motor_modal", "case": {"id": "motor_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the motor mount >= {min_hz:g} Hz (fixed at its base)"]], "where": ["mount", "bracket"]}
+      ]
+    },
+    "rover_chassis": {
+      "aliases": ["chassis", "rover", "robot car", "robot chassis", "mobile robot"],
+      "patterns": ["\\brobot that (?:rolls|drives)\\b", "\\bwheeled robot\\b"],
+      "detail": {"min_parts": 10, "min_score": 50, "must_include": [
+        {"name": "chassis plate", "any": ["chassis", "frame", "deck", "plate"], "hint": "ribbed/pocketed deck, not a plain plate", "flat_ok": true},
+        {"name": "wheels", "any": ["wheel", "tire", "tyre"], "hint": "wheels with hub, spokes or tread"},
+        {"name": "motors", "any": ["motor", "gearmotor"], "hint": "motor bodies in mounts"},
+        {"name": "motor mounts", "any": ["mount", "bracket", "clamp"], "hint": "clamps or brackets for the motors"},
+        {"name": "axles", "any": ["axle", "shaft", "hub"], "hint": "axle and hub"},
+        {"name": "battery bay", "any": ["battery", "bay", "pack"], "hint": "battery compartment with a retention strap/lip"},
+        {"name": "electronics mounts", "any": ["standoff", "board", "electronics", "pcb"], "hint": "standoffs for the controller"},
+        {"name": "cable route", "any": ["cable", "wire", "channel"], "hint": "cable channel"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "mass_kg": {"value": 1.0, "unit": "kg", "min": 0.3, "max": 5, "source": "hobby 2WD rover 0.5-2 kg", "kw": ["weigh", "weighs", "mass", "carry"]},
+        "speed_mm_s": {"value": 300, "unit": "mm/s", "min": 50, "max": 1500, "source": "hobby rover 0.2-0.5 m/s"},
+        "accel_mm_s2": {"value": 500, "unit": "mm/s2", "min": 100, "max": 2000, "source": "gentle starts"},
+        "wheel_r_mm": {"value": 32, "unit": "mm", "min": 15, "max": 80, "source": "hobby wheel 50-65 mm dia"},
+        "rolling_mu": {"value": 0.05, "unit": "", "min": 0.01, "max": 0.2, "source": "rubber on hard floor 0.02-0.1"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"},
+        "drop_factor": {"value": 2, "unit": "", "min": 1.5, "max": 4, "source": "drop/bump shock 2x"}
+      },
+      "cases": [
+        {"kind": "actuator_cases", "id": "rover_drive", "case": {"id": "rover_drive", "motor": "nema17", "load": {"mass_kg": "=mass_kg/2", "speed_mm_s": "$speed_mm_s", "accel_mm_s2": "$accel_mm_s2", "vertical": false, "friction_coeff": "$rolling_mu", "safety": "$safety_factor", "drive": {"type": "belt", "pulley_radius_mm": "$wheel_r_mm"}}, "description": "one of two drive wheels carries half the mass"}, "reqs": [["motor_torque_margin", ">=", 1, "each drive motor torque margin >= 1 at {speed_mm_s:g} mm/s"], ["motor_speed_margin", ">=", 1, "each drive motor speed margin >= 1"]], "where": ["motor", "drive"]},
+        {"kind": "load_cases", "id": "rover_plate", "case": {"id": "rover_plate", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-mass_kg*9.81*drop_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the chassis plate carries {mass_kg:g} kg (x{drop_factor:g} bump) with safety factor >= {safety_factor:g}"]], "where": ["chassis", "frame", "structure", "body"], "label": "the chassis plate", "load": "{mass_kg:g} kg (x{drop_factor:g} bump)"}
+      ]
+    },
+    "camera_mount": {
+      "aliases": ["camera mount", "tripod mount", "camera bracket", "camera holder", "webcam mount"],
+      "detail": {"min_parts": 5, "min_score": 45, "must_include": [
+        {"name": "base clamp", "any": ["base", "clamp", "foot", "mount"], "hint": "clamp or tripod-thread base"},
+        {"name": "arm", "any": ["arm", "stem", "neck", "post"], "hint": "stem/arm with fillets"},
+        {"name": "ball joint head", "any": ["ball", "joint", "head", "swivel", "pivot"], "hint": "ball or swivel joint"},
+        {"name": "camera plate", "any": ["plate", "cradle", "camera"], "hint": "plate with a 1/4-20 hole", "flat_ok": true},
+        {"name": "lock knob", "any": ["knob", "screw", "lock", "thumb"], "hint": "thumb screw/knob"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "camera_mass_g": {"value": 500, "unit": "g", "min": 100, "max": 3000, "source": "mirrorless/action cameras 100-1000 g", "kw": ["camera", "weighs", "payload"]},
+        "min_hz": {"value": 40, "unit": "Hz", "min": 10, "max": 200, "source": "vibration: first mode >= ~40 Hz"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "cam_load", "case": {"id": "cam_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-camera_mass_g*9.81/1000*2"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the camera mount carries a {camera_mass_g:g} g camera (x2 shock) with safety factor >= {safety_factor:g}"]], "where": ["mount", "bracket", "holder"], "label": "the camera mount", "load": "a {camera_mass_g:g} g camera (x2 shock)"},
+        {"kind": "modal_cases", "id": "cam_modal", "case": {"id": "cam_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the camera mount >= {min_hz:g} Hz (fixed at its base)"]], "where": ["mount", "bracket", "holder"]}
+      ]
+    },
+    "headphone_stand": {
+      "aliases": ["headphone stand", "headphone holder", "headset stand"],
+      "params": {
+        "headset_mass_g": {"value": 400, "unit": "g", "min": 150, "max": 800, "source": "over-ear headphones 250-500 g"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "hp_load", "case": {"id": "hp_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-headset_mass_g*9.81/1000*1.5"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the stand carries {headset_mass_g:g} g headphones (x1.5) with safety factor >= {safety_factor:g}"]], "where": ["stand", "body"], "label": "the stand", "load": "{headset_mass_g:g} g headphones (x1.5)"}
+      ]
+    },
+    "tablet_stand": {
+      "aliases": ["tablet stand", "ipad stand", "tablet holder"],
+      "params": {
+        "tablet_mass_g": {"value": 600, "unit": "g", "min": 300, "max": 1100, "source": "tablets 450-700 g"},
+        "tap_force_n": {"value": 10, "unit": "N", "min": 3, "max": 25, "source": "tablet touch/typing 5-15 N"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "tab_load", "case": {"id": "tab_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, "=-tap_force_n", "=-tablet_mass_g*9.81/1000"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the stand carries a {tablet_mass_g:g} g tablet plus a {tap_force_n:g} N tap with safety factor >= {safety_factor:g}"]], "where": ["stand", "body"], "label": "the stand", "load": "a {tablet_mass_g:g} g tablet plus a {tap_force_n:g} N tap"}
+      ]
+    },
+    "planter": {
+      "aliases": ["planter", "plant pot", "flower pot", "plant holder"],
+      "params": {
+        "soil_mass_kg": {"value": 2, "unit": "kg", "min": 0.2, "max": 20, "source": "10-15 cm pot with moist soil 1-3 kg", "kw": ["soil", "hold", "holds"]},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 4, "source": "static load practice"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "pot_load", "case": {"id": "pot_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-soil_mass_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the planter carries {soil_mass_kg:g} kg of wet soil with safety factor >= {safety_factor:g}"]], "where": ["planter", "pot", "body"], "label": "the planter", "load": "{soil_mass_kg:g} kg of wet soil"}
+      ]
+    },
+    "plant_monitor": {
+      "aliases": ["plant monitor", "soil moisture", "soil sensor", "plant sensor", "needs water", "plant needs water"],
+      "patterns": ["\\bplant.watering\\b", "\\bmoisture sens"],
+      "params": {
+        "supply_v": {"value": 3.3, "unit": "V", "min": 1.8, "max": 5.5, "source": "ESP32/soil sensor boards run at 3.3 V"},
+        "sample_period_s": {"value": 900, "unit": "s", "min": 60, "max": 86400, "source": "soil moisture changes slowly: 15 min typical"},
+        "probe_length_mm": {"value": 80, "unit": "mm", "min": 40, "max": 150, "source": "capacitive soil probes 80-100 mm"}
+      }
+    },
+    "hinged_box": {
+      "single_assembly": true,
+      "aliases": ["hinged box", "hinged lid", "flip lid", "hinge lid", "lid hinge"],
+      "detail": {"min_parts": 5, "min_score": 45, "must_include": [
+        {"name": "base", "any": ["base", "bottom", "body", "box"], "hint": "hollow body with filleted corners"},
+        {"name": "lid", "any": ["lid", "cover", "top"], "hint": "lid with an overlap lip"},
+        {"name": "hinge", "any": ["hinge", "knuckle", "barrel"], "hint": "knuckle hinge with a pin"},
+        {"name": "hinge pin", "any": ["pin", "rod", "axle"], "hint": "separate pin solid"},
+        {"name": "latch", "any": ["latch", "clasp", "catch", "magnet", "snap"], "hint": "a latch or magnet pocket"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "lid_angle_deg": {"value": 110, "unit": "deg", "min": 90, "max": 180, "source": "box lids open 100-120 deg", "kw": ["open", "opens", "lid"]},
+        "tol_mm3": {"value": 0.5, "unit": "mm3", "min": 0.1, "max": 5, "source": "numerical interference tolerance"}
+      },
+      "cases": [
+        {"kind": "motion_cases", "id": "lid_open", "case": {"id": "lid_open", "joint": "hinge", "range": [0, "$lid_angle_deg"]}, "reqs": [["achieved_range", ">=", "$lid_angle_deg", "lid opens {lid_angle_deg:g} deg"], ["motion_max_interference_mm3", "<=", "$tol_mm3", "lid does not hit the base through its travel"]]}
+      ]
+    },
+    "handle": {
+      "aliases": ["handle", "knob", "grip handle", "drawer pull"],
+      "params": {
+        "pull_force_n": {"value": 50, "unit": "N", "min": 10, "max": 300, "source": "drawer/door pull 20-100 N", "kw": ["pull", "pulls", "force"]},
+        "safety_factor": {"value": 3, "unit": "", "min": 2, "max": 6, "source": "user-abuse loads 3x"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "handle_pull", "case": {"id": "handle_pull", "fixed": [{"axis": "x", "side": "min"}], "loads": [{"axis": "x", "side": "max", "force": ["=pull_force_n", 0, 0]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "handle withstands a {pull_force_n:g} N pull with safety factor >= {safety_factor:g}"]], "where": ["handle", "grip"], "label": "", "load": ""}
+      ]
+    },
+    "bearing_block": {
+      "aliases": ["bearing block", "bearing holder", "bearing housing", "pillow block", "bearing mount"],
+      "patterns": ["\\bbearings?\\b"],
+      "detail": {"min_parts": 4, "min_score": 45, "must_include": [
+        {"name": "block body", "any": ["block", "housing", "body", "pillow"], "hint": "filleted body with a precise bore", "flat_ok": true},
+        {"name": "bearing", "any": ["bearing"], "hint": "real bearing solid in the bore"},
+        {"name": "mounting holes", "any": ["mount", "hole", "flange", "foot"], "hint": "bolt holes or counterbored feet"},
+        {"name": "cap", "any": ["cap", "cover", "retainer", "clip"], "hint": "retaining cap/snap ring groove"},
+        {"name": "shaft", "any": ["shaft", "axle"], "hint": "shaft through the bearing"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "rpm": {"value": 600, "unit": "rpm", "min": 10, "max": 6000, "source": "light-duty shafts 100-1500 rpm", "kw": ["rpm", "speed"]},
+        "radial_load_n": {"value": 100, "unit": "N", "min": 5, "max": 2000, "source": "small shaft supports 20-500 N", "kw": ["load", "radial"]},
+        "life_h": {"value": 5000, "unit": "h", "min": 1000, "max": 20000, "source": "light-duty L10 life 3000-10000 h", "kw": ["life", "lifetime", "hours"]}
+      },
+      "cases": [
+        {"kind": "machine_cases", "id": "bb_bearing", "case": {"id": "bb_bearing", "kind": "bearing", "loads": {"rpm": "$rpm", "Fr_N": "$radial_load_n", "designation": "608"}}, "reqs": [["bearing_l10_h", ">=", "$life_h", "bearing L10 life >= {life_h:g} h at {rpm:g} rpm, {radial_load_n:g} N radial (608 assumed)"]]}
+      ]
+    },
+    "drone_frame": {
+      "aliases": ["drone", "quadcopter", "multirotor", "drone frame"],
+      "detail": {"min_parts": 10, "min_score": 50, "must_include": [
+        {"name": "center plate", "any": ["center", "plate", "body", "deck"], "hint": "top and bottom plate with a stack pattern", "flat_ok": true},
+        {"name": "arms", "any": ["arm", "boom"], "hint": "tapered/pocketed arms"},
+        {"name": "motor mounts", "any": ["motor", "mount"], "hint": "4-hole motor pattern with centre bore"},
+        {"name": "props", "any": ["prop", "propeller", "rotor"], "hint": "propeller bodies"},
+        {"name": "landing legs", "any": ["leg", "foot", "landing", "skid"], "hint": "legs or skids"},
+        {"name": "battery strap", "any": ["battery", "strap", "slot"], "hint": "battery slot or strap"},
+        {"name": "standoffs", "any": ["standoff", "spacer"], "hint": "standoffs between the plates"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "thrust_n": {"value": 8, "unit": "N", "min": 2, "max": 40, "source": "5-inch quad 8-12 N per motor at full throttle", "kw": ["thrust"]},
+        "min_hz": {"value": 100, "unit": "Hz", "min": 50, "max": 400, "source": "keep frame modes above prop-passing vibration (prop 150-300 Hz)"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 4, "source": "crash-free flight loads 2x"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "drone_arm", "case": {"id": "drone_arm", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=thrust_n"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the frame arm carries {thrust_n:g} N motor thrust with safety factor >= {safety_factor:g}"]], "where": ["frame", "arm", "structure"], "label": "the frame arm", "load": "{thrust_n:g} N motor thrust"},
+        {"kind": "modal_cases", "id": "drone_modal", "case": {"id": "drone_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the frame >= {min_hz:g} Hz (fixed at its base)"]], "where": ["frame", "structure"]}
+      ]
+    },
+    "bike_mount": {
+      "aliases": ["bike mount", "bicycle mount", "handlebar mount", "bike phone"],
+      "params": {
+        "phone_mass_g": {"value": 200, "unit": "g", "min": 120, "max": 300, "source": "smartphone 150-250 g"},
+        "road_g": {"value": 5, "unit": "", "min": 2, "max": 10, "source": "rough-road vibration peaks 3-8 g"},
+        "min_hz": {"value": 60, "unit": "Hz", "min": 20, "max": 200, "source": "road vibration below ~30 Hz: first mode >= 2x"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "bike_load", "case": {"id": "bike_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-phone_mass_g*9.81/1000*road_g"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the mount carries a {phone_mass_g:g} g phone at {road_g:g} g with safety factor >= {safety_factor:g}"]], "where": ["mount", "holder"], "label": "the mount", "load": "a {phone_mass_g:g} g phone at {road_g:g} g"},
+        {"kind": "modal_cases", "id": "bike_modal", "case": {"id": "bike_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the mount >= {min_hz:g} Hz (fixed at its base)"]], "where": ["mount", "holder"]}
+      ]
+    },
+    "car_mount": {
+      "aliases": ["car mount", "dash mount", "car phone holder", "vent mount"],
+      "params": {
+        "phone_mass_g": {"value": 200, "unit": "g", "min": 120, "max": 300, "source": "smartphone 150-250 g"},
+        "service_temp_c": {"value": 80, "unit": "C", "min": 60, "max": 110, "source": "parked car dashboard 70-85 C"},
+        "road_g": {"value": 3, "unit": "", "min": 2, "max": 8, "source": "road shock 2-4 g"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "car_load", "case": {"id": "car_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-phone_mass_g*9.81/1000*road_g"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the mount carries a {phone_mass_g:g} g phone at {road_g:g} g with safety factor >= {safety_factor:g}"]], "where": ["mount", "holder"], "label": "the mount", "load": "a {phone_mass_g:g} g phone at {road_g:g} g"},
+        {"kind": "spec_fields", "id": "car_temp", "case": {"service_temp_c": "$service_temp_c"}, "reqs": [["material_service_margin_c", ">=", 0, "material survives {service_temp_c:g} C in a parked car"]]}
+      ]
+    },
+    "desk_organizer": {
+      "single_assembly": true,
+      "aliases": ["desk organizer", "desk organiser", "pen holder", "pencil holder", "pen cup"],
+      "params": {
+        "load_kg": {"value": 1, "unit": "kg", "min": 0.2, "max": 5, "source": "pens/tools 0.3-1.5 kg"},
+        "safety_factor": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "light-duty plastic 1.5x"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "org_load", "case": {"id": "org_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the organizer carries {load_kg:g} kg of contents with safety factor >= {safety_factor:g}"]], "where": ["organizer", "body", "holder"], "label": "the organizer", "load": "{load_kg:g} kg of contents"}
+      ]
+    },
+    "door_stop": {
+      "aliases": ["door stop", "door stopper", "door wedge"],
+      "params": {
+        "force_n": {"value": 100, "unit": "N", "min": 20, "max": 500, "source": "door pushed against stop 50-200 N"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "stop_force", "case": {"id": "stop_force", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": ["=force_n", 0, 0]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the door stop carries a {force_n:g} N door push with safety factor >= {safety_factor:g}"]], "where": ["stop", "body"], "label": "the door stop", "load": "a {force_n:g} N door push"}
+      ]
+    },
+    "tool_rack": {
+      "single_assembly": true,
+      "aliases": ["tool holder", "tool rack", "wrench holder", "tool wall", "pegboard"],
+      "params": {
+        "load_kg": {"value": 3, "unit": "kg", "min": 0.5, "max": 20, "source": "hand tools on a wall rack 1-5 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports"]},
+        "safety_factor": {"value": 2.5, "unit": "", "min": 2, "max": 5, "source": "wall-hung loads 2.5x"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "rack_load", "case": {"id": "rack_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the rack carries {load_kg:g} kg of tools with safety factor >= {safety_factor:g}"]], "where": ["rack", "holder", "body"], "label": "the rack", "load": "{load_kg:g} kg of tools"}
+      ]
+    },
+    "clamp": {
+      "aliases": ["clamp", "c-clamp", "vise", "clamping jig"],
+      "detail": {"min_parts": 5, "min_score": 45, "must_include": [
+        {"name": "fixed jaw frame", "any": ["frame", "body", "c frame", "fixed"], "hint": "C-frame with fillets and relief", "flat_ok": true},
+        {"name": "screw", "any": ["screw", "spindle", "lead"], "hint": "threaded spindle"},
+        {"name": "moving jaw", "any": ["jaw", "pad", "swivel", "anvil"], "hint": "swivel pad"},
+        {"name": "handle", "any": ["handle", "knob", "lever", "tommy"], "hint": "handle with cross bar"},
+        {"name": "nut", "any": ["nut", "boss"], "hint": "nut or threaded boss"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5"], "hint": "model real screws/nuts/standoffs (standard_parts screw/nut) at every joint and cover"}
+      ]},
+      "params": {
+        "clamp_force_n": {"value": 200, "unit": "N", "min": 20, "max": 2000, "source": "hobby bench clamps 100-1000 N", "kw": ["clamp", "force"]},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "clamp_jaw", "case": {"id": "clamp_jaw", "fixed": [{"axis": "x", "side": "min"}], "loads": [{"axis": "x", "side": "max", "force": ["=-clamp_force_n", 0, 0]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "clamp body withstands {clamp_force_n:g} N with safety factor >= {safety_factor:g}"]], "where": ["clamp", "jaw", "body"], "label": "", "load": ""}
+      ]
+    },
+    "spool_holder": {
+      "aliases": ["spool holder", "filament holder", "spool stand", "filament spool"],
+      "params": {
+        "spool_mass_kg": {"value": 1.0, "unit": "kg", "min": 0.25, "max": 3, "source": "1 kg filament spool + core"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "spool_load", "case": {"id": "spool_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-spool_mass_kg*9.81*1.5"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the holder carries a {spool_mass_kg:g} kg spool (x1.5) with safety factor >= {safety_factor:g}"]], "where": ["holder", "stand", "arm"], "label": "the holder", "load": "a {spool_mass_kg:g} kg spool (x1.5)"}
+      ]
+    },
+    "led_driver": {
+      "aliases": ["led driver", "drive some leds", "drive leds", "led circuit", "led flasher", "drive an led"],
+      "patterns": ["\\bblink\\w*\\b.{0,20}\\bleds?\\b", "\\bleds?\\b.{0,20}\\bblink"],
+      "params": {
+        "led_current_ma": {"value": 20, "unit": "mA", "min": 1, "max": 350, "source": "indicator LEDs 10-20 mA, power LEDs up to 350 mA", "kw": ["current"]},
+        "led_vf_v": {"value": 2.0, "unit": "V", "min": 1.8, "max": 3.4, "source": "red/green 1.8-2.2 V, white/blue 3.0-3.4 V"},
+        "supply_v": {"value": 3.7, "unit": "V", "min": 1.8, "max": 12, "source": "single Li-ion cell 3.0-4.2 V", "kw": ["supply", "battery"]}
+      }
+    },
+    "power_supply": {
+      "aliases": ["power supply", "psu", "bench supply", "charger", "voltage regulator", "buck converter"],
+      "patterns": ["\\b\\d(?:\\.\\d)?\\s*v to \\d(?:\\.\\d)?\\s*v\\b", "\\bsolar charg"],
+      "params": {
+        "vout_v": {"value": 5, "unit": "V", "min": 1.8, "max": 24, "source": "USB/logic rails 3.3/5/12 V", "kw": ["output"]},
+        "iout_a": {"value": 1, "unit": "A", "min": 0.05, "max": 10, "source": "small supplies 0.5-3 A"},
+        "ripple_mv": {"value": 50, "unit": "mV", "min": 1, "max": 500, "source": "logic rail ripple <= 50 mV pk-pk"}
+      }
+    },
+    "thermostat": {
+      "aliases": ["thermostat", "temperature controller", "heater controller"],
+      "params": {
+        "setpoint_c": {"value": 22, "unit": "C", "min": 0, "max": 100, "source": "room temperature setpoint 18-24 C"},
+        "hysteresis_c": {"value": 0.5, "unit": "C", "min": 0.1, "max": 5, "source": "on/off hysteresis 0.3-1 C"}
+      }
+    },
+    "motor_driver": {
+      "aliases": ["motor driver", "h-bridge", "motor controller", "stepper driver"],
+      "patterns": ["\\b(?:servo|stepper|motor)[ -]driven\\b", "\\bdriven by (?:a |an |the )?(?:\\w+ )?motors?\\b"],
+      "params": {
+        "supply_v": {"value": 12, "unit": "V", "min": 5, "max": 36, "source": "hobby motors 6-24 V", "kw": ["supply", "volt"]},
+        "stall_current_a": {"value": 2, "unit": "A", "min": 0.2, "max": 10, "source": "hobby motors 0.5-3 A stall"}
+      }
+    },
+    "battery_pack": {
+      "aliases": ["battery pack", "battery holder", "battery box", "battery case"],
+      "patterns": ["\\blipo\\b", "\\bsolar charg"],
+      "params": {
+        "cells": {"value": 2, "unit": "", "min": 1, "max": 8, "source": "2S Li-ion 7.4 V is common"},
+        "cell_v": {"value": 3.7, "unit": "V", "min": 1.2, "max": 4.2, "source": "Li-ion nominal 3.7 V"},
+        "capacity_mah": {"value": 2000, "unit": "mAh", "min": 100, "max": 10000, "source": "18650 cells 2000-3500 mAh"},
+        "cell_diameter_mm": {"value": 18.6, "unit": "mm", "min": 10, "max": 27, "source": "18650 cell 18.6 mm"}
+      }
+    },
+    "sensor_node": {
+      "aliases": ["sensor node", "iot sensor", "data logger", "datalogger"],
+      "patterns": ["\\blogs? (?:the )?temperature", "\\btemperature logger\\b"],
+      "params": {
+        "supply_v": {"value": 3.3, "unit": "V", "min": 1.8, "max": 5.5, "source": "MCU radio boards 3.3 V"},
+        "sample_period_s": {"value": 60, "unit": "s", "min": 1, "max": 86400, "source": "logging cadence 1/min"}
+      }
+    },
+    "audio_amp": {
+      "aliases": ["amplifier", "audio amp", "headphone amp"],
+      "params": {
+        "power_w": {"value": 2, "unit": "W", "min": 0.1, "max": 50, "source": "desktop speaker amps 1-5 W"},
+        "supply_v": {"value": 12, "unit": "V", "min": 3.3, "max": 24, "source": "class-D boards 5-24 V"}
+      }
+    },
+    "sheet_metal_bracket": {
+      "aliases": ["sheet metal bracket", "sheet-metal bracket", "metal bracket", "laser cut bracket", "laser-cut bracket", "bent bracket", "folded bracket", "angle bracket"],
+      "patterns": ["\\b(?:laser.cut|bent|folded|sheet.metal)\\b.{0,30}\\bbracket", "\\bbracket\\b.{0,40}\\b(?:laser.cut|press.brake|bent)\\b"],
+      "process": "sheet_metal",
+      "disciplines": ["mechanical"],
+      "detail": {"min_parts": 3, "min_score": 35, "must_include": [
+        {"name": "mounting flange", "any": ["flange", "plate", "base", "leg"], "hint": "flat flange with the wall-mount holes"},
+        {"name": "bent leg", "any": ["leg", "arm", "bend", "wing", "shelf"], "hint": "second flange folded 90 deg at >= 1 x t inside radius"},
+        {"name": "mounting holes", "any": ["hole", "slot", "mounting"], "hint": "holes >= 1.5 t from edges and >= 2 t + R from the bend line, slotted for adjustment"},
+        {"name": "stiffener", "any": ["gusset", "rib", "bead", "stiffener", "web"], "hint": "gusset or stiffening bead on the bend (sheet bends flex without one)"},
+        {"name": "bend relief", "any": ["relief", "notch", "cutout"], "hint": "relief notch at the end of a bend so the corner does not tear"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "thickness_mm": {"value": 2.0, "unit": "mm", "min": 0.8, "max": 6, "source": "stock sheet 0.8/1/1.5/2/3/4 mm; sheet-metal brackets 1.5-3 mm", "re": "(\\d+(?:\\.\\d+)?)\\s*(mm)\\s*(?:thick\\s*)?(?:sheet|steel|aluminium|aluminum|stainless|thick)"},
+        "load_kg": {"value": 5, "unit": "kg", "min": 0.2, "max": 100, "source": "small sheet-metal bracket duty 1-10 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "load", "take", "bear"]},
+        "dyn_factor": {"value": 2, "unit": "", "min": 1, "max": 4, "source": "handling/shock factor 2x (practice)"},
+        "lever_ratio": {"value": 2.5, "unit": "", "min": 1, "max": 6, "source": "prying ratio = load arm / bolt spacing; 2-3 for shelf-type brackets (ASSUMPTION)"},
+        "n_bolts": {"value": 2, "unit": "", "min": 1, "max": 8, "source": "two wall fasteners is the minimum that resists rotation"},
+        "bend_r_ratio": {"value": 1.0, "unit": "", "min": 0.5, "max": 3, "source": "inside bend radius >= 1.0 x t for Al5052-H32 and mild steel (press-brake handbook; see tools/mfg.py table, ASSUMED)"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "smb_load", "case": {"id": "smb_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81*dyn_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the sheet bracket carries {load_kg:g} kg (x{dyn_factor:g} handling) with safety factor >= {safety_factor:g}"]], "where": ["bracket", "flange", "plate", "structure", "mechanical"], "label": "the bracket", "load": "{load_kg:g} kg (x{dyn_factor:g})"},
+        {"kind": "machine_cases", "id": "smb_bolt", "case": {"id": "smb_bolt", "kind": "bolt", "loads": {"size": "M5", "grade": "8.8", "P_max_N": "=load_kg*9.81*dyn_factor*lever_ratio/n_bolts"}}, "reqs": [["bolt_sf_separation", ">=", 1.5, "wall bolts (M5 8.8) do not separate under the prying load (safety >= 1.5)"], ["bolt_sf_yield", ">=", 1.5, "wall bolts do not yield (safety >= 1.5)"]], "where": ["flange", "mounting", "fastener"]},
+        {"kind": "spec_fields", "id": "smb_dfm", "case": {"sheet_thickness_mm": "$thickness_mm"}, "reqs": [["sm_hole_edge_ratio_min", ">=", 1.5, "holes >= 1.5 x t from any sheet edge"], ["sm_hole_bend_ratio_min", ">=", 2.0, "holes >= 2 x t from the bend line"], ["sm_flange_min_ratio", ">=", 3.0, "every flange >= 3 x t long (press-brake die width)"], ["bend_radius_ratio_min", ">=", "$bend_r_ratio", "inside bend radius >= {bend_r_ratio:g} x t"], ["sheet_nonstandard", "==", 0, "sheet thickness is a stock size"]]}
+      ],
+      "questions": [
+        {"question": "What load does it carry and where is it applied (arm length)?", "default": "5 kg static through the bent leg, 100 mm from the wall, x2 handling", "why": "sets thickness, gusset and the bolt prying load"},
+        {"question": "Which material and thickness?", "default": "2 mm Al5052-H32 (or mild steel if it must be welded/painted), 90 deg bends, inside radius 1 x t", "why": "sets bend radius, springback and stock availability"},
+        {"question": "What is it mounted to?", "default": "two M5 screws into a wall/frame, one slotted hole for adjustment", "why": "sets hole size, edge distances and the bolt check"}
+      ],
+      "manual": [
+        {"text": "Flat pattern exports as DXF with bend lines on a separate layer; bend allowance uses K-factor 0.33-0.5 (ASSUMED until the shop's tooling is known)", "src": "bend_r_ratio"}
+      ],
+      "risks": ["springback of the bend (1-3 deg for Al5052 at R/t=1) - confirm on a first article", "K-factor and minimum flange are shop-dependent"]
+    },
+    "sheet_metal_enclosure": {
+      "aliases": ["sheet metal enclosure", "sheet-metal enclosure", "sheet metal box", "folded enclosure", "sheet aluminium enclosure", "sheet aluminum enclosure"],
+      "patterns": ["\\b(?:folded|sheet.metal|sheet alumin\\w+|sheet steel)\\b.{0,40}\\b(?:enclosure|box|housing|case)\\b", "\\b(?:enclosure|box|housing|case)\\b.{0,60}\\b(?:folded|sheet.metal|sheet alumin\\w+|sheet steel)\\b"],
+      "process": "sheet_metal",
+      "disciplines": ["mechanical", "electronics"],
+      "detail": {"min_parts": 5, "min_score": 45, "must_include": [
+        {"name": "folded body", "any": ["body", "shell", "tray", "base", "case"], "hint": "folded U/box body with welded or riveted seam and corner reliefs"},
+        {"name": "lid with flange", "any": ["lid", "cover", "top"], "hint": "lid with a return flange that compresses the gasket"},
+        {"name": "gasket", "any": ["gasket", "seal", "o ring", "oring"], "hint": "cellular EPDM/silicone gasket in a channel, 25 % compression"},
+        {"name": "cable gland", "any": ["gland", "grommet", "cable"], "hint": "M16 cable gland in a 16.2 mm hole with its locknut"},
+        {"name": "board standoffs", "any": ["standoff", "stud", "pem", "boss", "mount"], "hint": "self-clinching studs/standoffs for the sensor board"},
+        {"name": "mounting ears", "any": ["ear", "tab", "bracket", "foot"], "hint": "wall/pole mounting ears with slotted holes"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "thickness_mm": {"value": 1.5, "unit": "mm", "min": 0.8, "max": 4, "source": "stock sheet 1/1.5/2 mm for folded enclosures", "re": "(\\d+(?:\\.\\d+)?)\\s*(mm)\\s*(?:thick\\s*)?(?:sheet|steel|aluminium|aluminum|stainless|thick)"},
+        "length_mm": {"value": 160, "unit": "mm", "min": 60, "max": 500, "source": "outdoor sensor box 120-250 mm (ASSUMED envelope)"},
+        "width_mm": {"value": 100, "unit": "mm", "min": 40, "max": 400, "source": "outdoor sensor box 80-160 mm (ASSUMED envelope)"},
+        "gasket_t_mm": {"value": 3, "unit": "mm", "min": 1.5, "max": 6, "source": "closed/open-cell EPDM or silicone strip 3 mm (catalogue stock)"},
+        "compression_pct": {"value": 25, "unit": "", "min": 15, "max": 40, "source": "cellular gasket working compression 20-35 % (vendor guides)"},
+        "line_force_n_mm": {"value": 0.5, "unit": "N/mm", "min": 0.1, "max": 2, "source": "soft cellular gasket closure force 0.3-1 N/mm of seal length at 25 % (vendor-dependent; ASSUMPTION)"},
+        "n_screws": {"value": 6, "unit": "", "min": 4, "max": 16, "source": "screw pitch ~80 mm along the perimeter keeps gasket squeeze even"},
+        "screw_pitch_mm": {"value": 80, "unit": "mm", "min": 40, "max": 150, "source": "pitch 60-100 mm for 1.5 mm aluminium lids (rule of thumb)"},
+        "lid_load_factor": {"value": 1.5, "unit": "", "min": 1, "max": 3, "source": "preload scatter + wind/spray pressure on the lid (ASSUMPTION)"},
+        "lid_press_n": {"value": 50, "unit": "N", "min": 10, "max": 200, "source": "hand pressing the lid 20-100 N"},
+        "solar_w_m2": {"value": 1000, "unit": "W", "min": 600, "max": 1200, "source": "peak clear-sky irradiance ~1000 W/m2 (IEC 60904-3 STC)"},
+        "absorptivity": {"value": 0.5, "unit": "", "min": 0.1, "max": 0.95, "source": "light-grey paint ~0.4-0.5, bare Al 0.1-0.2, dark 0.9 (engineering tables)"},
+        "ambient_c": {"value": 40, "unit": "C", "min": 25, "max": 55, "source": "hot-day outdoor air 40 C"},
+        "h_wm2k": {"value": 10, "unit": "", "min": 3, "max": 30, "source": "natural convection / light wind 5-25 W/m2K"},
+        "max_temp_c": {"value": 60, "unit": "C", "min": 40, "max": 85, "source": "sensor electronics rated 60-85 C (ASSUMPTION; check the actual sensor)"},
+        "safety_factor": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "non-structural housing under handling loads 1.5x"},
+        "bend_r_ratio": {"value": 1.0, "unit": "", "min": 0.5, "max": 3, "source": "inside bend radius >= 1.0 x t for Al5052-H32 (press-brake handbook; ASSUMED table in tools/mfg.py)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "sme_press", "case": {"id": "sme_press", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-lid_press_n"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the enclosure carries a {lid_press_n:g} N press on the lid with safety factor >= {safety_factor:g}"]], "where": ["enclosure", "housing", "lid", "body", "mechanical"], "label": "the enclosure", "load": "a {lid_press_n:g} N press on the lid"},
+        {"kind": "machine_cases", "id": "sme_lid_beam", "case": {"id": "sme_lid_beam", "kind": "beam", "loads": {"kind": "fixed_udl", "W_N": "=line_force_n_mm*screw_pitch_mm*lid_load_factor", "L_mm": "$screw_pitch_mm"}}, "reqs": [["beam_deflection_mm", "<=", "=gasket_t_mm*compression_pct/100*0.25", "lid flange sags < 25 % of the gasket squeeze between screws ({screw_pitch_mm:g} mm pitch) so the seal stays closed"]], "where": ["lid", "gasket", "enclosure"]},
+        {"kind": "machine_cases", "id": "sme_screw", "case": {"id": "sme_screw", "kind": "bolt", "loads": {"size": "M4", "grade": "8.8", "P_max_N": "=line_force_n_mm*(2*(length_mm+width_mm))*lid_load_factor/n_screws"}}, "reqs": [["bolt_sf_separation", ">=", 1.5, "lid screws (M4) keep the gasket compressed (separation safety >= 1.5)"], ["bolt_sf_yield", ">=", 1.5, "lid screws do not yield (safety >= 1.5)"]], "where": ["lid", "screw", "fastener"]},
+        {"kind": "thermal_cases", "id": "sme_solar", "case": {"id": "sme_solar", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "max", "power_w": "=solar_w_m2*absorptivity*length_mm*width_mm/1000000"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$max_temp_c", "the enclosure stays below {max_temp_c:g} C in full sun at {ambient_c:g} C air (absorptivity {absorptivity:g}, h={h_wm2k:g} W/m2K)"]], "where": ["enclosure", "body", "lid"]},
+        {"kind": "spec_fields", "id": "sme_dfm", "case": {"sheet_thickness_mm": "$thickness_mm"}, "reqs": [["sm_hole_edge_ratio_min", ">=", 1.5, "holes >= 1.5 x t from any sheet edge"], ["sm_hole_bend_ratio_min", ">=", 2.0, "holes >= 2 x t from a bend line"], ["sm_flange_min_ratio", ">=", 3.0, "every flange (incl. the lid return) >= 3 x t"], ["bend_radius_ratio_min", ">=", "$bend_r_ratio", "inside bend radius >= {bend_r_ratio:g} x t"], ["sheet_nonstandard", "==", 0, "sheet thickness is a stock size"]]}
+      ],
+      "subsystems": [
+        {"name": "Folded enclosure body", "discipline": "mechanical", "role": "folded sheet-metal tray with corner reliefs, seam and mounting ears", "depends_on": []},
+        {"name": "Gasketed lid", "discipline": "mechanical", "role": "lid with return flange, gasket channel and perimeter screws", "depends_on": ["Folded enclosure body"]},
+        {"name": "Cable entry", "discipline": "mechanical", "role": "M16 cable gland in a 16.2 mm hole (IP68 gland body) for the sensor cable", "depends_on": ["Folded enclosure body"]},
+        {"name": "Sensor electronics mount", "discipline": "electronics", "role": "sensor board on self-clinching standoffs with a ground stud", "depends_on": ["Folded enclosure body"]}
+      ],
+      "interfaces": [
+        {"a": "Gasketed lid", "b": "Folded enclosure body", "kind": "mount", "detail": "perimeter screws every ~80 mm compress the gasket 25 %"},
+        {"a": "Cable entry", "b": "Folded enclosure body", "kind": "fit", "detail": "16.2 mm hole, gland locknut torque per datasheet"},
+        {"a": "Sensor electronics mount", "b": "Folded enclosure body", "kind": "mount", "detail": "4x M3 self-clinching standoffs on a 3 mm clearance from the lid"}
+      ],
+      "questions": [
+        {"question": "What IP rating and where is it mounted (wall, pole, in sun)?", "default": "IP65, wall/pole mounted, in direct sun at 40 C", "why": "sets gasket, gland and solar heating"},
+        {"question": "What goes inside (board size, heat dissipation, sensor type)?", "default": "one 80x50 mm board, 0.5 W, a temperature/humidity sensor", "why": "sets box size and thermal margin"},
+        {"question": "Seam: welded, riveted or one-piece fold?", "default": "one-piece fold with a riveted corner seam, sealed with silicone", "why": "sets the flat pattern and the IP path"}
+      ],
+      "manual": [
+        {"text": "IP65 needs the gasket squeezed {compression_pct:g} % ({gasket_t_mm:g} mm strip) with the seam, rivets and gland sealed - verify by an IEC 60529 water-jet test, software cannot prove it", "src": "compression_pct"},
+        {"text": "Cable gland hole M16 = 16.2 mm clearance hole; cable OD 5-10 mm; fit the gland with its O-ring against a flat face (not on a bend)", "src": "thickness_mm"}
+      ],
+      "risks": ["gasket compression set over years outdoors", "aluminium + stainless screws in the sun: galvanic corrosion - isolate or anodise"]
+    },
+    "cnc_housing": {
+      "aliases": ["cnc housing", "cnc enclosure", "machined housing", "milled housing", "machined enclosure"],
+      "patterns": ["\\b(?:cnc|milled|machined)\\W+(?:\\w+\\W+){0,4}?(?:housing|enclosure|case)\\b"],
+      "process": "cnc",
+      "disciplines": ["mechanical", "electronics"],
+      "implies": ["enclosure", "fasteners"],
+      "detail": {"min_parts": 5, "min_score": 50, "must_include": [
+        {"name": "milled body", "any": ["body", "housing", "shell", "base"], "hint": "pocketed body, internal corner radii >= cutter radius, floors >= 1.5 mm"},
+        {"name": "lid", "any": ["lid", "cover", "back", "cap"], "hint": "lid located by dowels/rabbet, screws into inserts"},
+        {"name": "o-ring groove", "any": ["groove", "o ring", "oring", "seal", "gasket"], "hint": "face-seal O-ring groove for IP54 (CS 1.78 mm, ~24 % squeeze)"},
+        {"name": "threaded inserts", "any": ["insert", "helicoil", "thread", "boss"], "hint": "threaded inserts (or tapped bosses) in the housing for the lid screws"},
+        {"name": "pcb standoffs", "any": ["standoff", "pcb", "mount", "post"], "hint": "machined posts for the board"},
+        {"name": "port cutouts", "any": ["port", "cutout", "usb", "window", "connector"], "hint": "sealed connector/window openings"},
+        {"name": "dowels", "any": ["dowel", "pin", "locator"], "hint": "dowel pins for lid location (H7/h6 slip fit)"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "wall_mm": {"value": 1.5, "unit": "mm", "min": 0.8, "max": 6, "source": "CNC aluminium housing wall 1.2-2 mm (0.8 mm absolute minimum, vendor DFM guides)", "metric": "min_wall_thickness_mm"},
+        "cutter_dia_mm": {"value": 3, "unit": "mm", "min": 1, "max": 20, "source": "1/8 in end mill for pocket corners (ASSUMPTION; ask the shop)", "re": "(\\d+(?:\\.\\d+)?)\\s*(mm)\\s*(?:end\\s*mill|cutter|tool)"},
+        "n_inserts": {"value": 4, "unit": "", "min": 2, "max": 12, "source": "four corner lid screws"},
+        "line_force_n_mm": {"value": 1.2, "unit": "N/mm", "min": 0.3, "max": 4, "source": "70 Shore A O-ring face seal closure ~1-1.5 N/mm at 25 % squeeze (vendor charts, ASSUMPTION)"},
+        "perimeter_mm": {"value": 340, "unit": "mm", "min": 100, "max": 1000, "source": "handheld housing ~110 x 60 mm seal path (ASSUMED envelope)"},
+        "drop_factor": {"value": 3, "unit": "", "min": 1, "max": 6, "source": "preload scatter + handling (ASSUMPTION)"},
+        "device_mass_kg": {"value": 0.35, "unit": "kg", "min": 0.05, "max": 2, "source": "handheld sensor device 0.2-0.5 kg"},
+        "shock_g": {"value": 100, "unit": "", "min": 20, "max": 1000, "source": "static-equivalent of a 1.0-1.2 m drop onto a bumpered corner (IEC 60068-2-31 style; ASSUMPTION, tune with a bumper model)"},
+        "safety_factor": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "drop shock on a ductile alloy 1.5x"},
+        "dissipation_w": {"value": 2, "unit": "W", "min": 0.2, "max": 10, "source": "handheld electronics 1-3 W", "kw": ["dissipat", "heat", "power"]},
+        "h_wm2k": {"value": 10, "unit": "", "min": 3, "max": 30, "source": "handheld still air 5-25 W/m2K"},
+        "touch_temp_c": {"value": 48, "unit": "C", "min": 40, "max": 70, "source": "continuous-hold metal touch limit ~48 C (IEC 62368-1 table, recalled - verify)"},
+        "ambient_c": {"value": 25, "unit": "C", "min": 10, "max": 45, "source": "room ambient"},
+        "oring_cs_mm": {"value": 1.78, "unit": "mm", "min": 1.0, "max": 3.5, "source": "AS568-0xx 1.78 mm cross-section standard cord"},
+        "groove_depth_mm": {"value": 1.35, "unit": "mm", "min": 0.8, "max": 3.0, "source": "static face seal groove depth ~76 % of CS (Parker ORD 5700 style, recalled - verify)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "cnch_drop", "case": {"id": "cnch_drop", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-device_mass_kg*9.81*shock_g"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the housing survives a static-equivalent {shock_g:g} g drop shock ({device_mass_kg:g} kg) with safety factor >= {safety_factor:g}"]], "where": ["housing", "body", "enclosure", "mechanical"], "label": "the housing", "load": "{device_mass_kg:g} kg at {shock_g:g} g"},
+        {"kind": "machine_cases", "id": "cnch_lid_screw", "case": {"id": "cnch_lid_screw", "kind": "bolt", "loads": {"size": "M3", "grade": "8.8", "P_max_N": "=line_force_n_mm*perimeter_mm*drop_factor/n_inserts"}}, "reqs": [["bolt_sf_separation", ">=", 1.5, "lid screws (M3) keep the O-ring squeezed (separation safety >= 1.5)"], ["bolt_sf_strip", ">=", 1.5, "lid screws do not strip the inserts (safety >= 1.5)"]], "where": ["lid", "screw", "insert", "thread"]},
+        {"kind": "thermal_cases", "id": "cnch_thermal", "case": {"id": "cnch_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "$dissipation_w"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$touch_temp_c", "sealed housing surface stays below {touch_temp_c:g} C at {dissipation_w:g} W (no vents; IP54)"]], "where": ["housing", "body", "enclosure"]},
+        {"kind": "fits", "id": "cnch_dowel_fit", "case": {"id": "cnch_dowel_fit", "nominal": 4.0, "fit": "H7/h6"}, "reqs": [["fit_min_clearance_mm", ">=", 0, "lid dowel (4 mm) slides in its H7/h6 bore (no interference)"]]},
+        {"kind": "spec_fields", "id": "cnch_dfm", "case": {"cutter_dia_mm": "$cutter_dia_mm"}, "reqs": [["min_internal_radius_mm", ">=", "=cutter_dia_mm/2", "internal corner radius >= the {cutter_dia_mm:g} mm cutter radius"], ["cnc_setups", "<=", 3, "<= 3 setups"], ["cnc_unreachable_all_fraction", "<=", 0.005, "no undercut (all faces reachable from some axis)"], ["drill_depth_ratio_max", "<=", 5, "drilled holes <= 5 x diameter"], ["pocket_depth_ratio_max", "<=", 4, "pockets <= 4 x their narrow width"], ["thread_hole_count", ">=", "$n_inserts", "at least {n_inserts:g} tap-drill holes for the lid inserts"]]}
+      ],
+      "subsystems": [
+        {"name": "Machined housing body", "discipline": "mechanical", "role": "milled aluminium body: pockets, O-ring groove, insert bosses, PCB posts", "depends_on": []},
+        {"name": "Lid and seal", "discipline": "mechanical", "role": "lid, O-ring (1.78 mm CS) and M3 screws into threaded inserts", "depends_on": ["Machined housing body"]},
+        {"name": "Electronics bay", "discipline": "electronics", "role": "sensor PCB on machined posts, sealed connector and window cutouts", "depends_on": ["Machined housing body"]},
+        {"name": "Drawing package", "discipline": "mechanical", "role": "STEP + 2D drawings with tolerances, finish and thread callouts", "depends_on": ["Machined housing body", "Lid and seal"]}
+      ],
+      "interfaces": [
+        {"a": "Lid and seal", "b": "Machined housing body", "kind": "fit", "detail": "dowels H7/h6, O-ring squeeze ~24 %, 4x M3 inserts"},
+        {"a": "Electronics bay", "b": "Machined housing body", "kind": "mount", "detail": "PCB on posts with M2.5 screws; connectors through sealed cutouts"}
+      ],
+      "questions": [
+        {"question": "Quantity, finish and tolerance class?", "default": "10-off prototypes, bead-blast + clear anodise Type II, ISO 2768-m general tolerance", "why": "sets process, fixture and tolerances on the drawing"},
+        {"question": "What is inside (PCB size, heat, ports, display window)?", "default": "100 x 55 mm PCB, 2 W, one USB-C with a sealed cap, no window", "why": "sets cavity, cutouts and thermal margin"},
+        {"question": "Does IP54 need a rated connector or is a cap acceptable?", "default": "a silicone cap on the USB-C, rated connectors elsewhere", "why": "sets port geometry"}
+      ],
+      "manual": [
+        {"text": "IP54 (IEC 60529): O-ring squeeze {squeeze_pct:.0f} % from CS {oring_cs_mm:g} mm and groove depth {groove_depth_mm:g} mm (target 15-30 % for a static face seal) - confirm by test", "src": "groove_depth_mm", "derive": {"squeeze_pct": "(oring_cs_mm-groove_depth_mm)/oring_cs_mm*100"}},
+        {"text": "Drawing package: dimensioned PDF + STEP, thread callouts (M3 insert tap-drill), surface finish, anodise note, GD&T on the lid/seal face - export tool produces the files, review by a machinist is a manual step", "src": "wall_mm"}
+      ],
+      "risks": ["thin walls chatter - confirm with the shop", "anodise build-up (~10 um) changes bore/thread fits"]
+    },
+    "extrusion_frame": {
+      "aliases": ["extrusion frame", "aluminium extrusion", "aluminum extrusion", "t-slot", "t slot", "v-slot", "2020 extrusion", "2040 extrusion", "4040 extrusion", "aluminium profile frame"],
+      "patterns": ["\\b(?:standing|sit.stand)\\s+desk\\b"],
+      "disciplines": ["mechanical"],
+      "detail": {"min_parts": 8, "min_score": 45, "must_include": [
+        {"name": "legs", "any": ["leg", "post", "upright", "column"], "hint": "vertical extrusions (3030/4040) with end caps"},
+        {"name": "top rails", "any": ["rail", "beam", "top", "cross"], "hint": "top rails carrying the desktop"},
+        {"name": "corner brackets", "any": ["bracket", "gusset", "corner", "angle"], "hint": "corner brackets or gussets at every joint"},
+        {"name": "t-nuts and screws", "any": ["t nut", "tnut", "t-nut", "screw", "bolt", "nut"], "hint": "T-nuts with M5/M6 screws (standard_parts)"},
+        {"name": "leveling feet", "any": ["foot", "feet", "leveling", "levelling", "pad"], "hint": "adjustable levelling feet"},
+        {"name": "cross brace", "any": ["brace", "stretcher", "diagonal", "lower rail"], "hint": "lower stretcher or diagonal brace (this is what stops racking)"},
+        {"name": "end caps", "any": ["cap", "end cap", "cover"], "hint": "end caps on every open profile end"},
+        {"name": "desktop mounts", "any": ["mount", "plate", "desktop", "tabletop", "top mount"], "hint": "plates/T-nuts to fix the desktop"}
+      ]},
+      "params": {
+        "width_mm": {"value": 1400, "unit": "mm", "min": 600, "max": 3000, "source": "desk width 1200-1800 mm", "kw": ["wide", "width", "long", "span"]},
+        "depth_mm": {"value": 700, "unit": "mm", "min": 400, "max": 1000, "source": "desk depth 600-800 mm"},
+        "height_mm": {"value": 1050, "unit": "mm", "min": 700, "max": 1300, "source": "fixed standing-desk height 1000-1150 mm (ergonomic elbow height)"},
+        "load_kg": {"value": 80, "unit": "kg", "min": 5, "max": 300, "source": "monitors + PC + desktop duty 30-100 kg", "kw": ["hold", "holds", "carry", "carries", "support", "supports", "load", "take", "bear"]},
+        "legs": {"value": 4, "unit": "", "min": 2, "max": 6, "source": "four legs"},
+        "dyn_factor": {"value": 1.5, "unit": "", "min": 1, "max": 3, "source": "leaning/dropping loads 1.5x (practice, ASSUMPTION)"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "furniture static practice 2x"},
+        "deflection_limit_ratio": {"value": 300, "unit": "", "min": 150, "max": 600, "source": "visible sag of a long rail ~L/300 (ASSUMPTION)"},
+        "buckling_sf": {"value": 3, "unit": "", "min": 2, "max": 6, "source": "Euler column design factor 2-3+ (Shigley)"},
+        "min_hz": {"value": 15, "unit": "Hz", "min": 5, "max": 100, "source": "first mode well above human/typing excitation (~1-5 Hz); 15 Hz keeps the desk from feeling springy (ASSUMPTION, not a standard)", "re": "(\\d+(?:\\.\\d+)?)\\s*(khz|hz)\\b"},
+        "lateral_n": {"value": 100, "unit": "N", "min": 20, "max": 400, "source": "leaning / pushing on the desk edge 50-150 N (ASSUMPTION)"},
+        "lateral_defl_mm": {"value": 2, "unit": "mm", "min": 0.5, "max": 8, "source": "perceptible wobble starts ~1-3 mm at the tabletop (ASSUMPTION)"}
+      },
+      "cases": [
+        {"kind": "frame_cases", "id": "xf_vertical", "case": {"id": "xf_vertical", "supports": [{"axis": "z", "side": "min", "fix": "pinned"}], "loads": [{"axis": "z", "side": "max", "mass_kg": "$load_kg", "mode": "line"}], "self_weight": true, "description": "load spread on the top rails"}, "reqs": [["frame_max_deflection_mm", "<=", "=width_mm/deflection_limit_ratio", "top rails sag less than width/{deflection_limit_ratio:g} under {load_kg:g} kg"], ["frame_sf", ">=", "$safety_factor", "frame carries {load_kg:g} kg with safety factor >= {safety_factor:g}"], ["frame_buckling_factor", ">=", "$buckling_sf", "legs buckle at >= {buckling_sf:g} x the load"]], "where": ["frame", "rail", "leg", "structure"]},
+        {"kind": "frame_cases", "id": "xf_racking", "case": {"id": "xf_racking", "supports": [{"axis": "z", "side": "min", "fix": "pinned"}], "loads": [{"axis": "z", "side": "max", "force": ["$lateral_n", 0, 0], "mode": "nodes"}], "self_weight": true, "description": "sideways push at desk height"}, "reqs": [["frame_max_deflection_mm", "<=", "$lateral_defl_mm", "a {lateral_n:g} N sideways push moves the desk < {lateral_defl_mm:g} mm (no wobble)"], ["frame_first_mode_hz", ">=", "$min_hz", "first frame resonance >= {min_hz:g} Hz"]], "where": ["frame", "brace", "structure"]},
+        {"kind": "machine_cases", "id": "xf_rail", "case": {"id": "xf_rail", "kind": "beam", "loads": {"kind": "ss_udl", "W_N": "=load_kg*9.81*dyn_factor", "L_mm": "$width_mm"}}, "reqs": [["beam_safety_factor", ">=", "$safety_factor", "a rail of the frame (simply supported, {width_mm:g} mm) carries the {load_kg:g} kg with safety factor >= {safety_factor:g} (extrusion section by the design)"], ["beam_deflection_mm", "<=", "=width_mm/deflection_limit_ratio", "rail deflection < width/{deflection_limit_ratio:g}"]], "where": ["rail", "frame", "beam"]},
+        {"kind": "machine_cases", "id": "xf_leg", "case": {"id": "xf_leg", "kind": "column", "loads": {"P_N": "=load_kg*9.81*dyn_factor/legs", "L_mm": "$height_mm"}}, "reqs": [["column_buckling_sf", ">=", "$buckling_sf", "each leg buckles at >= {buckling_sf:g} x its share of the load"]], "where": ["leg", "frame", "column"]}
+      ],
+      "questions": [
+        {"question": "Fixed height or motorised sit-stand?", "default": "fixed 1050 mm standing height, no motors", "why": "motors add lift loads, column telescoping and a different stiffness target"},
+        {"question": "Does the tabletop mass count in the 80 kg?", "default": "tabletop (18 mm ply, ~12 kg) is part of the 80 kg", "why": "sets the design load"},
+        {"question": "Which profile?", "default": "3030 legs, 2020/2040 rails with M5 T-nuts and corner gussets (agent may choose)", "why": "sets stiffness and the bolt/T-nut checks"}
+      ],
+      "manual": [
+        {"text": "T-nut and corner-bracket joints slip before the extrusion yields: use >= 2 fasteners per joint and a lower stretcher; joint stiffness is NOT in the beam model", "src": "lateral_defl_mm"},
+        {"text": "Frame beam model uses ASSUMED catalogue sections (frame_check); confirm the 2020/3030 section properties against the supplier datasheet", "src": "min_hz"}
+      ],
+      "risks": ["racking at joints dominates wobble, not member bending", "frame solver treats joints as rigid -> optimistic stiffness"]
+    },
+    "snap_fit": {
+      "single_assembly": true,
+      "aliases": ["snap fit", "snap-fit", "snap together", "snaps together", "snap-together", "cantilever snap"],
+      "disciplines": ["print"],
+      "detail": {"min_parts": 3, "min_score": 40, "must_include": [
+        {"name": "snap hook", "any": ["hook", "latch", "snap", "beam"], "hint": "cantilever beam with a hook; length 10-15 mm, root fillet >= 0.5 t"},
+        {"name": "lead-in ramp", "any": ["ramp", "lead", "chamfer", "slope"], "hint": "lead-in ramp ~30 deg so it assembles with a finger push"},
+        {"name": "retention face", "any": ["retention", "catch", "undercut", "ledge", "return"], "hint": "return angle ~90 deg (permanent) or ~45 deg (removable)"},
+        {"name": "receiving window", "any": ["window", "slot", "receiver", "pocket", "recess"], "hint": "mating slot with 0.2-0.3 mm clearance"},
+        {"name": "alignment", "any": ["pin", "rib", "guide", "key", "tongue"], "hint": "guide ribs/pins so the snaps do not carry alignment"},
+        {"name": "root fillet", "any": ["fillet", "root", "radius"], "hint": "fillet at the beam root to cut stress concentration"}
+      ]},
+      "params": {
+        "assembly_force_n": {"value": 8, "unit": "N", "min": 2, "max": 40, "source": "finger push per snap 5-20 N (ASSUMPTION)"},
+        "beam_len_mm": {"value": 12, "unit": "mm", "min": 6, "max": 30, "source": "cantilever snap hooks L = 8-15 mm on small boxes (Bayer snap-fit manual)"},
+        "undercut_mm": {"value": 0.8, "unit": "mm", "min": 0.3, "max": 2, "source": "hook depth 0.5-1.5 mm for FDM"},
+        "strain_limit": {"value": 0.015, "unit": "", "min": 0.005, "max": 0.04, "source": "short-term allowable strain ~1.5 % for printed PLA/PETG with the beam in the layer plane (Bayer manual 2-4 % for moulded plastics; reduced for FDM, ASSUMPTION)"},
+        "e_gpa": {"value": 2.5, "unit": "GPa", "min": 1.0, "max": 4.0, "source": "printed PLA ~3.5, PETG ~2.1, ABS ~2.2 GPa (datasheets; mid value, ASSUMPTION)"},
+        "clearance_mm": {"value": 0.25, "unit": "mm", "min": 0.1, "max": 0.5, "source": "FDM mating clearance 0.2-0.4 mm"}
+      },
+      "cases": [
+        {"kind": "machine_cases", "id": "snap_beam", "case": {"id": "snap_beam", "kind": "beam", "loads": {"kind": "cant_point_end", "W_N": "$assembly_force_n", "L_mm": "$beam_len_mm"}}, "reqs": [["beam_stress_mpa", "<=", "=e_gpa*1000*strain_limit", "snap beam stress <= E x allowable strain = {strain_limit:g} x {e_gpa:g} GPa under a {assembly_force_n:g} N push"], ["beam_deflection_mm", ">=", "$undercut_mm", "the beam deflects >= the {undercut_mm:g} mm hook undercut under the push force (it can be assembled by hand)"]], "where": ["snap", "hook", "beam", "mechanical"]}
+      ],
+      "questions": [
+        {"question": "Permanent or repeatedly removable?", "default": "removable, >= 20 cycles (45 deg return angle)", "why": "sets return angle and allowable strain"},
+        {"question": "Which filament and orientation?", "default": "PETG, beams printed flat so layers run along the beam", "why": "layer lines across the beam make it snap off"}
+      ],
+      "manual": [
+        {"text": "Print each snap beam with layers running ALONG its length (never across); mating clearance {clearance_mm:g} mm per side (FDM 0.2-0.4 mm)", "src": "clearance_mm"},
+        {"text": "Snap beam sized with Bayer cantilever theory: y = 0.67 eps L^2 / h for a rectangular beam; allowable strain {strain_limit:g} is an ASSUMPTION - print a test coupon", "src": "strain_limit"}
+      ],
+      "risks": ["fatigue and creep of snaps stored under load", "tolerance stack between multiple snaps on a long edge"]
+    },
+  "humanoid_hand": {
+      "aliases": [
+        "robot hand",
+        "robotic hand",
+        "humanoid hand",
+        "prosthetic hand",
+        "bionic hand",
+        "animatronic hand",
+        "robot forearm",
+        "humanoid forearm",
+        "tendon driven hand",
+        "tendon-driven hand"
+      ],
+      "disciplines": [
+        "print",
+        "mechanical"
+      ],
+      "single_assembly": true,
+      "joints_check": true,
+      "detail": {
+        "min_parts": 16,
+        "min_score": 62,
+        "must_include": [
+          {
+            "name": "palm",
+            "any": [
+              "palm",
+              "metacarpal"
+            ],
+            "hint": "one printed palm with 5 finger-base pockets/clevises and tendon exit holes, not a box"
+          },
+          {
+            "name": "finger phalanges",
+            "any": [
+              "phalanx",
+              "phalange",
+              "proximal",
+              "middle",
+              "distal",
+              "finger"
+            ],
+            "hint": "3 phalanges per finger (2 for thumb + rotation), each a separate solid with a pin boss and pulley radius"
+          },
+          {
+            "name": "thumb",
+            "any": [
+              "thumb"
+            ],
+            "hint": "thumb base rotated 40-60 deg for opposition"
+          },
+          {
+            "name": "joint pins",
+            "any": [
+              "pin",
+              "axle",
+              "hinge pin",
+              "dowel"
+            ],
+            "hint": "separate pin per joint (filament or 2 mm steel), hole = pin + 0.2..0.3 mm, retention by cap/heat-stake"
+          },
+          {
+            "name": "tendon routing",
+            "any": [
+              "tendon",
+              "cable",
+              "guide",
+              "pulley",
+              "channel",
+              "sheath"
+            ],
+            "hint": "flexion tendon on the palm side, extension return (elastic cord or spring); smooth 1.5 mm channels with fillets, no sharp turns"
+          },
+          {
+            "name": "return element",
+            "any": [
+              "spring",
+              "elastic",
+              "return",
+              "extension"
+            ],
+            "hint": "elastic cord / TPU strip so fingers re-open"
+          },
+          {
+            "name": "servo bay",
+            "any": [
+              "servo",
+              "bay",
+              "actuator",
+              "motor",
+              "spool"
+            ],
+            "hint": "forearm bay with real servo bodies (standard_parts) and a tendon spool on each horn; 5 channels or 3 with coupled fingers"
+          },
+          {
+            "name": "wrist",
+            "any": [
+              "wrist"
+            ],
+            "hint": "wrist joint/flange with M3 bolt circle matching the forearm; reuse the arm's robot.json wrist convention"
+          },
+          {
+            "name": "forearm shell",
+            "any": [
+              "forearm",
+              "shell",
+              "housing",
+              "cover"
+            ],
+            "hint": "two-halves shell with screw bosses and a service cover"
+          },
+          {
+            "name": "fasteners",
+            "any": [
+              "screw",
+              "bolt",
+              "nut",
+              "insert",
+              "m2",
+              "m3"
+            ],
+            "hint": "real M2/M3 screws + nuts/heat-set inserts at the shell, servo ears and wrist flange"
+          }
+        ]
+      },
+      "params": {
+        "clearance_mm": {
+          "value": 0.3,
+          "unit": "mm",
+          "min": 0.2,
+          "max": 0.6,
+          "source": "FDM moving-joint radial clearance 0.3-0.4 mm for 0.4 mm nozzle (knowledge/printing.md)"
+        },
+        "tendon_force_n": {
+          "value": 20,
+          "unit": "N",
+          "min": 5,
+          "max": 80,
+          "source": "hobby-servo tendon pull per finger 10-30 N (ASSUMPTION)"
+        }
+      },
+      "cases": [],
+      "questions": [
+        {
+          "question": "Which servo size and tendon material?",
+          "default": "MG996R-class/ XL430 class servos in the forearm, 0.5 mm braided line or 1 mm fishing line",
+          "why": "sets bay size, pulley radius and tendon channel diameter"
+        }
+      ],
+      "manual": [
+        {
+          "text": "Pull a tendon by hand through every channel and flex each finger through its full range before motors are fitted; friction in printed channels varies",
+          "src": "clearance_mm"
+        }
+      ],
+      "risks": [
+        "tendon friction on printed bends",
+        "fused or too-loose joint pins",
+        "fingertip force far below the servo rating"
+      ]
+    },
+    "humanoid_arm": {
+      "aliases": [
+        "humanoid arm",
+        "humanoid robot arm",
+        "robot arm 3 dof",
+        "3-dof arm",
+        "3 dof arm",
+        "shoulder elbow wrist",
+        "exoskeleton arm"
+      ],
+      "disciplines": [
+        "print",
+        "mechanical"
+      ],
+      "single_assembly": true,
+      "joints_check": true,
+      "detail": {
+        "min_parts": 14,
+        "min_score": 62,
+        "must_include": [
+          {
+            "name": "shoulder",
+            "any": [
+              "shoulder"
+            ],
+            "hint": "yaw/pitch bracket with servo pocket, horn boss, and thrust bearing seat"
+          },
+          {
+            "name": "upper arm",
+            "any": [
+              "upper arm",
+              "upper_arm",
+              "humerus"
+            ],
+            "hint": "hollow ribbed link with cable channel, parted into two printable halves"
+          },
+          {
+            "name": "elbow",
+            "any": [
+              "elbow"
+            ],
+            "hint": "servo pocket + opposite-side bearing (608/MR105) seat; axis shared with the servo output"
+          },
+          {
+            "name": "forearm",
+            "any": [
+              "forearm"
+            ],
+            "hint": "hollow link carrying the wrist servo"
+          },
+          {
+            "name": "wrist",
+            "any": [
+              "wrist"
+            ],
+            "hint": "smaller servo pocket and flange for the hand"
+          },
+          {
+            "name": "servo bodies",
+            "any": [
+              "servo",
+              "motor",
+              "actuator"
+            ],
+            "hint": "actual servo solids in each pocket so interference and mass are real"
+          },
+          {
+            "name": "bearing",
+            "any": [
+              "bearing",
+              "bushing"
+            ],
+            "hint": "standard_parts bearing at each pivot opposite the servo"
+          },
+          {
+            "name": "cable routing",
+            "any": [
+              "cable",
+              "wire",
+              "channel",
+              "clip",
+              "conduit"
+            ],
+            "hint": "channel or bore routing servo cables through each joint with a 20 mm bend radius slack loop"
+          },
+          {
+            "name": "fasteners",
+            "any": [
+              "screw",
+              "bolt",
+              "nut",
+              "insert",
+              "m2",
+              "m3"
+            ],
+            "hint": "real M3 screws at every servo ear and cover"
+          }
+        ]
+      },
+      "params": {
+        "clearance_mm": {
+          "value": 0.3,
+          "unit": "mm",
+          "min": 0.2,
+          "max": 0.6,
+          "source": "FDM moving-joint clearance 0.3-0.4 mm"
+        },
+        "payload_kg": {
+          "value": 0.3,
+          "unit": "kg",
+          "min": 0.05,
+          "max": 2,
+          "source": "hobby-servo arm payload at the hand 0.1-0.5 kg (ASSUMPTION)",
+          "kw": [
+            "payload",
+            "carry",
+            "lift"
+          ]
+        }
+      },
+      "cases": [],
+      "manual": [
+        {
+          "text": "Check each joint's holding torque against payload x reach with the chosen servo datasheet; add mass/COM and robot.json so the arm drops into the humanoid model",
+          "src": "payload_kg"
+        }
+      ],
+      "risks": [
+        "servo horn bearing on bare plastic wears out",
+        "reach x payload exceeds stall torque"
+      ]
+    },
+    "print_in_place_gadget": {
+      "aliases": [
+        "print in place gearbox",
+        "print-in-place gearbox",
+        "print in place mechanism",
+        "print-in-place mechanism",
+        "print in place gadget",
+        "print-in-place gadget",
+        "articulated gadget",
+        "fidget gear",
+        "print in place chain",
+        "print-in-place cam",
+        "captive hinge",
+        "articulated hinge"
+      ],
+      "patterns": [
+        "\\bprint.in.place\\b.*\\b(gear|cam|mechanism|gadget|linkage|chain|ratchet|box)"
+      ],
+      "disciplines": [
+        "print",
+        "mechanical"
+      ],
+      "single_assembly": true,
+      "joints_check": true,
+      "detail": {
+        "min_parts": 3,
+        "min_score": 45,
+        "must_include": [
+          {
+            "name": "moving member",
+            "any": [
+              "gear",
+              "cam",
+              "link",
+              "knuckle",
+              "hinge",
+              "slider",
+              "arm",
+              "wheel",
+              "rotor"
+            ],
+            "hint": "each moving part is a separate solid in the same Compound"
+          },
+          {
+            "name": "housing or frame",
+            "any": [
+              "housing",
+              "frame",
+              "body",
+              "base",
+              "case",
+              "carrier"
+            ],
+            "hint": "frame holding axles; split-line gaps are real"
+          },
+          {
+            "name": "axle with retention",
+            "any": [
+              "axle",
+              "pin",
+              "shaft",
+              "boss"
+            ],
+            "hint": "axle with 45 deg chamfered mushroom head or cone so it prints without supports and cannot withdraw"
+          },
+          {
+            "name": "clearance gaps",
+            "any": [
+              "gap",
+              "clearance"
+            ],
+            "hint": "every moving pair has 0.3-0.5 mm radial AND >= 0.3 mm axial gap; name/describe them"
+          },
+          {
+            "name": "support-free geometry",
+            "any": [
+              "chamfer",
+              "teardrop",
+              "cone",
+              "bevel",
+              "45"
+            ],
+            "hint": "all overhangs <= 45 deg, bridges <= 10 mm; helical or straight gears instead of printed bevels"
+          }
+        ]
+      },
+      "params": {
+        "clearance_mm": {
+          "value": 0.35,
+          "unit": "mm",
+          "min": 0.25,
+          "max": 0.6,
+          "source": "FDM print-in-place radial and axial clearance 0.3-0.5 mm for a 0.4 mm nozzle (knowledge/printing.md)"
+        }
+      },
+      "cases": [],
+      "manual": [
+        {
+          "text": "Print a clearance coupon first: print-in-place gaps of {clearance_mm:g} mm fuse when flow/elephant foot is high; free the joints by twisting after printing",
+          "src": "clearance_mm"
+        }
+      ],
+      "risks": [
+        "fused joints",
+        "elephant foot closes the first-layer gap",
+        "gear teeth bridge across the gap"
+      ]
+    },
+    "printed_latch": {
+      "single_assembly": true,
+      "aliases": ["rotary latch", "twist latch", "turn latch", "box latch", "printed latch", "cam latch", "lid latch"],
+      "disciplines": ["print", "mechanical"],
+      "detail": {"min_parts": 3, "min_score": 45, "must_include": [
+        {"name": "rotor", "any": ["rotor", "knob", "cam", "turn", "latch"], "hint": "rotating cam with a grip and a lock lobe; sits in a bore with 0.3 mm radial clearance"},
+        {"name": "bushing seat", "any": ["bore", "bushing", "seat", "housing", "boss", "bearing"], "hint": "bearing-less seat: printed bushing bore, axial retention by a shoulder or a snap ring groove"},
+        {"name": "spring arm", "any": ["spring", "arm", "flexure", "beam", "detent"], "hint": "printed cantilever spring, layers along its length, strain <= 1.5 % PLA / 3 % PETG"},
+        {"name": "strike", "any": ["strike", "catch", "keeper", "hook", "lip"], "hint": "catch on the lid with a ramp so closing needs no latch motion"},
+        {"name": "mount", "any": ["mount", "flange", "screw", "base", "plate"], "hint": "M3 holes or adhesive pad on a flat base"},
+        {"name": "stops", "any": ["stop", "limit", "end"], "hint": "90 deg end stops so the rotor cannot over-rotate"}]},
+      "params": {"clearance_mm": {"value": 0.3, "unit": "mm", "min": 0.2, "max": 0.6, "source": "FDM moving-joint clearance 0.3-0.4 mm (knowledge/printing.md)"}},
+      "cases": [],
+      "manual": [{"text": "Check the latch holds with a real lid and the rotor turns freely after printing; PETG/nylon for the spring arm, not PLA", "src": "clearance_mm"}],
+      "risks": ["spring arm creep/fatigue in PLA", "rotor binds from elephant foot"]
+    },
+    "print_in_place_hinge": {
+      "single_assembly": true,
+      "aliases": ["print in place", "print-in-place", "printed hinge", "print in place hinge"],
+      "patterns": ["\\bprint.in.place\\b"],
+      "disciplines": ["print", "mechanical"],
+      "detail": {"min_parts": 3, "min_score": 40, "must_include": [
+        {"name": "hinge pin", "any": ["pin", "axle", "shaft"], "hint": "pin >= 4-5 mm with 45 deg chamfered ends so it prints without supports"},
+        {"name": "knuckles", "any": ["knuckle", "barrel", "leaf", "eye", "lug"], "hint": "alternating knuckles on both leaves"},
+        {"name": "clearance gap", "any": ["gap", "clearance"], "hint": "0.3-0.4 mm radial gap around the pin, 0.3 mm axial"},
+        {"name": "friction element", "any": ["friction", "detent", "ratchet", "ring", "tooth", "teeth", "cone"], "hint": "friction ring / detent teeth so it holds any angle"},
+        {"name": "stop", "any": ["stop", "limit", "end stop"], "hint": "end stops so the lamp cannot over-rotate and pull the wiring"},
+        {"name": "cable pass-through", "any": ["cable", "channel", "wire", "bore"], "hint": "wire channel through the hinge for the LED cable"}
+      ]},
+      "params": {
+        "head_mass_kg": {"value": 0.15, "unit": "kg", "min": 0.02, "max": 1.5, "source": "LED head + wiring 0.1-0.3 kg", "kw": ["head", "lamp", "load"]},
+        "arm_len_mm": {"value": 200, "unit": "mm", "min": 50, "max": 600, "source": "moment arm of the head from the joint 150-300 mm"},
+        "dyn_factor": {"value": 1.5, "unit": "", "min": 1, "max": 3, "source": "handling bump 1.5x"},
+        "hold_sf": {"value": 1.5, "unit": "", "min": 1.2, "max": 3, "source": "friction hold torque margin 1.5 (ASSUMPTION)"},
+        "clearance_mm": {"value": 0.3, "unit": "mm", "min": 0.2, "max": 0.6, "source": "FDM print-in-place radial clearance 0.3-0.5 mm for a 0.4 mm nozzle (vendor guides)"},
+        "swing_deg": {"value": 120, "unit": "deg", "min": 30, "max": 180, "source": "lamp joint travel 90-180 deg", "kw": ["swing", "rotate", "angle", "travel"]},
+        "tol_mm3": {"value": 0.5, "unit": "mm3", "min": 0.1, "max": 5, "source": "numerical interference tolerance"},
+        "pin_span_mm": {"value": 20, "unit": "mm", "min": 10, "max": 60, "source": "span between the outer knuckles holding the pin"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"},
+        "printed_sf": {"value": 1.5, "unit": "", "min": 1.2, "max": 3, "source": "layer-direction safety factor after anisotropy (print3d.printed_sf)"},
+        "bed_mm": {"value": 256, "unit": "mm", "min": 100, "max": 500, "source": "256 x 256 mm bed (Bambu Lab X1/P1 class)", "re": "(\\d+(?:\\.\\d+)?)\\s*(mm)\\s*(?:print\\s*)?bed"}
+      },
+      "cases": [
+        {"kind": "motion_cases", "id": "pip_swing", "case": {"id": "pip_swing", "joint": "hinge", "range": [0, "$swing_deg"], "tol_mm3": "$tol_mm3", "payload_kg": "$head_mass_kg", "description": "design must declare a revolute MECH joint named 'hinge'"}, "reqs": [["achieved_range", ">=", "$swing_deg", "the hinge swings {swing_deg:g} deg"], ["motion_max_interference_mm3", "<=", "$tol_mm3", "no part-to-part interference through the swing"], ["motion_min_gap_mm", ">=", "$clearance_mm", "the smallest gap during the swing stays >= {clearance_mm:g} mm so the moving parts do not fuse in the print"]], "where": ["hinge", "joint", "mechanical"]},
+        {"kind": "load_cases", "id": "pip_load", "case": {"id": "pip_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-head_mass_kg*9.81*dyn_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the hinge leaf carries the {head_mass_kg:g} kg head (x{dyn_factor:g}) with safety factor >= {safety_factor:g}"]], "where": ["hinge", "leaf", "arm", "joint", "mechanical"], "label": "the hinge", "load": "{head_mass_kg:g} kg (x{dyn_factor:g})"},
+        {"kind": "machine_cases", "id": "pip_pin", "case": {"id": "pip_pin", "kind": "beam", "loads": {"kind": "ss_point_center", "W_N": "=head_mass_kg*9.81*dyn_factor", "L_mm": "$pin_span_mm"}}, "reqs": [["beam_safety_factor", ">=", "$safety_factor", "the hinge pin (round, {pin_span_mm:g} mm between knuckles) carries the head with safety factor >= {safety_factor:g}"]], "where": ["pin", "hinge"]},
+        {"kind": "spec_fields", "id": "pip_bed", "case": {}, "reqs": [["bbox_x_mm", "<=", "$bed_mm", "fits the {bed_mm:g} mm bed in X"], ["bbox_y_mm", "<=", "$bed_mm", "fits the {bed_mm:g} mm bed in Y"]], "when_any": ["bed"], "needs": "no bed size stated"}
+      ],
+      "questions": [
+        {"question": "Which axis orientation and what supports are allowed?", "default": "no supports; pin axis horizontal in the print, 45 deg chamfers", "why": "sets the hinge geometry and layer strength"},
+        {"question": "How is 'holds at any angle' achieved without metal?", "default": "a conical friction ring plus detent teeth, tuned on a test print", "why": "free-spinning printed pins do not hold a head - friction must be designed in"}
+      ],
+      "manual": [
+        {"text": "Hold torque at every angle >= head weight x arm x margin = {hold:.2f} N.m (head {head_mass_kg:g} kg, arm {arm_len_mm:g} mm, margin {hold_sf:g}); needs a physical test, friction of printed surfaces varies 0.2-0.5", "src": "hold_sf", "derive": {"hold": "head_mass_kg*9.81*arm_len_mm/1000*hold_sf"}},
+        {"text": "Print-in-place needs {clearance_mm:g} mm radial clearance (0.3-0.5 mm for 0.4 mm nozzle) and z-gap >= 1.5 layers; first-layer elephant foot closes small gaps - calibrate on a test hinge", "src": "clearance_mm"}
+      ],
+      "risks": ["fused joints: the most common failure of print-in-place", "wear of the friction element changes hold torque"]
+    },
+    "bench_psu": {
+      "aliases": ["bench power supply", "bench psu", "lab power supply", "bench supply", "adjustable power supply", "variable power supply"],
+      "disciplines": ["electronics", "mechanical", "print"],
+      "implies": ["power_supply", "enclosure"],
+      "detail": {"min_parts": 6, "min_score": 45, "must_include": [
+        {"name": "front panel", "any": ["panel", "front", "faceplate"], "hint": "front panel with display window, knobs and binding posts"},
+        {"name": "display window", "any": ["display", "window", "lcd", "oled", "readout"], "hint": "cutout/bezel for the V/A readout"},
+        {"name": "binding posts", "any": ["binding", "post", "banana", "terminal", "jack"], "hint": "two 4 mm banana/binding posts at 19.05 mm pitch"},
+        {"name": "knobs", "any": ["knob", "dial", "potentiometer", "pot", "encoder"], "hint": "voltage and current-limit knobs"},
+        {"name": "vents", "any": ["vent", "slot", "grille", "fan"], "hint": "ventilation slots over the regulator and heatsink"},
+        {"name": "board standoffs", "any": ["standoff", "pcb", "mount", "boss", "rail"], "hint": "standoffs for the PCB and a heatsink tab"},
+        {"name": "dc inlet", "any": ["inlet", "dc jack", "barrel", "power jack", "cable"], "hint": "DC inlet jack with strain relief"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "vout_max_v": {"value": 12, "unit": "V", "min": 3, "max": 30, "source": "bench supplies 0-12 / 0-30 V", "kw": ["adjustable", "output", "max", "0-"]},
+        "iout_max_a": {"value": 1, "unit": "A", "min": 0.1, "max": 5, "source": "small bench supply 1-3 A", "kw": ["current", "limit", "output", "adjustable", "a,"]},
+        "vin_v": {"value": 15, "unit": "V", "min": 9, "max": 24, "source": "wall-adapter input 15-19 V DC (ASSUMPTION: keeps mains out of the printed case)"},
+        "buck_eff": {"value": 0.85, "unit": "", "min": 0.6, "max": 0.95, "source": "LM2596-class buck 80-90 % at 12 V/1 A (datasheet)"},
+        "ripple_mv": {"value": 10, "unit": "mV", "min": 1, "max": 100, "source": "bench supply ripple 1-10 mV pk-pk after an LDO post-regulator (ASSUMPTION)", "kw": ["ripple"]},
+        "temp_rise_k": {"value": 30, "unit": "", "min": 10, "max": 50, "source": "enclosure internal rise at 2 W with no vents (ASSUMPTION)"},
+        "ambient_c": {"value": 25, "unit": "C", "min": 10, "max": 40, "source": "room ambient"},
+        "h_wm2k": {"value": 6, "unit": "", "min": 3, "max": 15, "source": "small closed printed box, natural convection + radiation 5-10 W/m2K"},
+        "max_temp_c": {"value": 60, "unit": "C", "min": 40, "max": 85, "source": "PLA creeps near 55-60 C; PETG/ABS higher (material library)"},
+        "post_pitch_mm": {"value": 19.05, "unit": "mm", "min": 15, "max": 30, "source": "3/4 in banana-jack spacing (standard dual banana plugs)"},
+        "service_temp_c": {"value": 55, "unit": "C", "min": 30, "max": 90, "source": "case + 30 K rise at 25 C ambient"}
+      },
+      "cases": [
+        {"kind": "thermal_cases", "id": "psu_thermal", "case": {"id": "psu_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "=vout_max_v*iout_max_a*(1/buck_eff-1)"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$max_temp_c", "the case stays below {max_temp_c:g} C at the buck-converter loss of full output ({vout_max_v:g} V x {iout_max_a:g} A, efficiency {buck_eff:g}); h={h_wm2k:g} W/m2K"]], "where": ["enclosure", "case", "housing", "regulator", "heat"]},
+        {"kind": "spec_fields", "id": "psu_service", "case": {"service_temp_c": "$service_temp_c"}, "reqs": [["material_service_margin_c", ">=", 0, "the printed material survives {service_temp_c:g} C inside the case"]]}
+      ],
+      "subsystems": [
+        {"name": "Power stage", "discipline": "electronics", "role": "DC input -> buck pre-regulator -> linear/LDO post-regulator, 0..12 V, 1 A, adjustable current limit (needs a small negative rail to reach 0 V)", "depends_on": []},
+        {"name": "Control and readout", "discipline": "electronics", "role": "pot/encoder setpoints, ADC/INA219-class V/I measurement, 4-digit display or OLED", "depends_on": ["Power stage"]},
+        {"name": "Front panel and case", "discipline": "print", "role": "printed enclosure with display window, knobs, 19.05 mm binding posts, vents", "depends_on": ["Power stage", "Control and readout"]}
+      ],
+      "interfaces": [
+        {"a": "Control and readout", "b": "Power stage", "kind": "electrical", "detail": "setpoint DAC/PWM -> error amp reference; shunt sense for current limit and readout"},
+        {"a": "Front panel and case", "b": "Power stage", "kind": "mount", "detail": "PCB on standoffs, binding posts through the panel at 19.05 mm pitch, heatsink tab to the vents"}
+      ],
+      "questions": [
+        {"question": "Input: wall adapter or mains inside the case?", "default": "15 V DC wall adapter, no mains inside the printed case", "why": "mains in a printed case needs creepage, fusing, earthing and a flame-rated material"},
+        {"question": "Constant-current mode and how accurate must the readout be?", "default": "adjustable current limit 0-1 A, readout +-1 % + 1 digit", "why": "sets the sense resistor and ADC resolution"},
+        {"question": "Fan or passive cooling?", "default": "passive: 2 W loss at full output, vents over the regulator", "why": "sets vents and the thermal limit"}
+      ],
+      "manual": [
+        {"text": "Output 0-{vout_max_v:g} V at {iout_max_a:g} A, ripple <= {ripple_mv:g} mV pk-pk, load regulation < 0.1 %, constant-current limit: verify with SPICE transient + .step load (circuit/spice/power tools)", "src": "ripple_mv"},
+        {"text": "Buck loss at full output {ploss:.2f} W; a linear stage from {vin_v:g} V at low Vout would dissipate {plin:.1f} W - this is why a pre-regulator is required", "src": "buck_eff", "derive": {"ploss": "vout_max_v*iout_max_a*(1/buck_eff-1)", "plin": "(vin_v-1.25)*iout_max_a"}},
+        {"text": "To reach 0 V the regulator reference needs an auxiliary -1.25 V rail (LM317-class minimum Vout is 1.25 V); derating <= 80 % on every part (rate_worst)", "src": "vin_v"}
+      ],
+      "risks": ["mains inside a printed case is a safety hazard - keep the DC adapter external", "PLA softens near 55-60 C"]
+    },
+    "balancing_robot": {
+      "aliases": ["self balancing", "self-balancing", "balancing robot", "inverted pendulum", "segway"],
+      "disciplines": ["mechanical", "electronics", "mechatronic", "print"],
+      "implies": ["motor_driver", "battery_pack"],
+      "detail": {"min_parts": 7, "min_score": 45, "must_include": [
+        {"name": "chassis plates", "any": ["chassis", "plate", "frame", "deck"], "hint": "two or three stacked plates on standoffs"},
+        {"name": "motor mounts", "any": ["motor mount", "mount", "bracket", "clamp"], "hint": "rigid motor brackets"},
+        {"name": "wheels", "any": ["wheel", "tyre", "tire"], "hint": "wheels with rubber tyres (grip)"},
+        {"name": "battery bay", "any": ["battery", "lipo", "holder", "strap"], "hint": "2S LiPo bay with a strap"},
+        {"name": "imu mount", "any": ["imu", "sensor", "mpu", "gyro"], "hint": "IMU on a stiff post near the axle line"},
+        {"name": "pcb standoffs", "any": ["standoff", "pcb", "board", "post"], "hint": "standoffs for the controller and driver"},
+        {"name": "fall bumpers", "any": ["bumper", "stop", "tail", "kickstand"], "hint": "bumpers so a fall does not break the electronics"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "mass_kg": {"value": 1.2, "unit": "kg", "min": 0.3, "max": 5, "source": "stepper-driven balancing robot 0.8-1.5 kg", "kw": ["weigh", "weighs", "mass"]},
+        "com_height_mm": {"value": 120, "unit": "mm", "min": 50, "max": 300, "source": "COM height above the axle 80-150 mm (ASSUMPTION)"},
+        "wheel_r_mm": {"value": 33, "unit": "mm", "min": 20, "max": 80, "source": "65 mm wheels"},
+        "tilt_deg": {"value": 10, "unit": "deg", "min": 3, "max": 25, "source": "recover from a 10 deg lean (ASSUMPTION)"},
+        "speed_mm_s": {"value": 500, "unit": "mm/s", "min": 100, "max": 1500, "source": "drive speed 0.3-0.8 m/s"},
+        "rolling_mu": {"value": 0.03, "unit": "", "min": 0.01, "max": 0.2, "source": "rubber on hard floor 0.02-0.05"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "torque margin practice 2x"},
+        "drop_factor": {"value": 3, "unit": "", "min": 1.5, "max": 6, "source": "fall-over impact 3x static (ASSUMPTION)"},
+        "min_hz": {"value": 80, "unit": "Hz", "min": 30, "max": 500, "source": "IMU/chassis resonance well above the 10-20 Hz control bandwidth (practice, ASSUMPTION)"},
+        "loop_hz": {"value": 200, "unit": "Hz", "min": 50, "max": 1000, "source": "control loop >= 10 x the unstable pole (~10 rad/s) -> 100-500 Hz (MPU6050-class)"},
+        "supply_v": {"value": 7.4, "unit": "V", "min": 6, "max": 8.4, "source": "2S LiPo 6.0-8.4 V, nominal 7.4 V"},
+        "capacity_mah": {"value": 1000, "unit": "mAh", "min": 300, "max": 5000, "source": "2S LiPo 1000 mAh", "kw": ["lipo", "battery"]}
+      },
+      "cases": [
+        {"kind": "actuator_cases", "id": "bal_drive", "case": {"id": "bal_drive", "motor": "nema17", "description": "one of two wheel motors recovering from a lean: wheel base acceleration g*tan(tilt)", "load": {"mass_kg": "=mass_kg/2", "speed_mm_s": "$speed_mm_s", "accel_mm_s2": "=9810*3.14159265*tilt_deg/180", "vertical": false, "friction_coeff": "$rolling_mu", "safety": "$safety_factor", "drive": {"type": "belt", "pulley_radius_mm": "$wheel_r_mm"}}}, "reqs": [["motor_torque_margin", ">=", 1, "each wheel motor torque margin >= 1 recovering from a {tilt_deg:g} deg lean at {speed_mm_s:g} mm/s"], ["motor_speed_margin", ">=", 1, "each wheel motor speed margin >= 1"]], "where": ["motor", "drive", "wheel"]},
+        {"kind": "load_cases", "id": "bal_fall", "case": {"id": "bal_fall", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-mass_kg*9.81*drop_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the chassis survives a fall ({mass_kg:g} kg x{drop_factor:g}) with safety factor >= {safety_factor:g}"]], "where": ["chassis", "frame", "structure", "body", "plate"], "label": "the chassis", "load": "{mass_kg:g} kg (x{drop_factor:g} fall)"},
+        {"kind": "modal_cases", "id": "bal_modal", "case": {"id": "bal_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "chassis first mode >= {min_hz:g} Hz so the IMU does not see structure resonance inside the control bandwidth"]], "where": ["chassis", "frame", "structure", "imu"]}
+      ],
+      "subsystems": [
+        {"name": "Chassis and wheels", "discipline": "print", "role": "printed stacked-plate chassis, motor brackets, 65 mm wheels, battery bay, IMU post", "depends_on": []},
+        {"name": "Wheel drive", "discipline": "mechatronic", "role": "two geared steppers/DC motors with encoders + driver, torque for g*tan(tilt) acceleration", "depends_on": ["Chassis and wheels"]},
+        {"name": "Power", "discipline": "electronics", "role": "2S LiPo 7.4 V, low-voltage cutoff 6.0 V, 5 V/3.3 V buck for logic, driver supply direct from battery", "depends_on": ["Chassis and wheels"]},
+        {"name": "Sensing and control", "discipline": "electronics", "role": "IMU (MPU6050-class) + MCU running a >= 200 Hz complementary filter + PID/LQR", "depends_on": ["Power", "Wheel drive"]}
+      ],
+      "interfaces": [
+        {"a": "Wheel drive", "b": "Chassis and wheels", "kind": "mount", "detail": "motor flange on a rigid bracket, coupling to the 65 mm wheel hub"},
+        {"a": "Sensing and control", "b": "Wheel drive", "kind": "electrical", "detail": "step/dir or PWM + encoder feedback, common ground with the driver"},
+        {"a": "Power", "b": "Sensing and control", "kind": "electrical", "detail": "buck 7.4 V -> 5/3.3 V, decoupling against motor current spikes"}
+      ],
+      "questions": [
+        {"question": "Which motors and wheel size?", "default": "two NEMA17 steppers (or N20/37D DC gearmotors with encoders) and 65 mm wheels", "why": "sets torque margin and COM height"},
+        {"question": "Stand-still only or drive/steer by remote?", "default": "stand still plus Bluetooth/RC drive and turn commands", "why": "adds speed/accel requirements and control complexity"},
+        {"question": "Target runtime?", "default": "30 minutes on a 1000 mAh 2S pack", "why": "sets battery capacity and current budget"}
+      ],
+      "manual": [
+        {"text": "Unstable pole sqrt(g/L) = {pole:.1f} rad/s for a COM {com_height_mm:g} mm above the axle; the control loop must run >= {loop_hz:g} Hz (>= 10x the pole) and the IMU filter lag must be << {tau:.0f} ms", "src": "loop_hz", "derive": {"pole": "(9.81/(com_height_mm/1000))**0.5", "tau": "1000/(9.81/(com_height_mm/1000))**0.5"}},
+        {"text": "2S LiPo {supply_v:g} V {capacity_mah:g} mAh: add a low-voltage cutoff at 6.0 V (3.0 V/cell); battery-sag under motor acceleration can brown out the MCU - verify with the power/circuit analysis", "src": "supply_v"}
+      ],
+      "risks": ["a balancing robot is only stable if motor torque, IMU latency and loop rate fit together - needs a physical test", "stepper pull-out torque falls with speed at 7.4 V (motor DB uses its listed drive voltage)"]
+    },
+    "pet_feeder": {
+      "aliases": ["pet feeder", "cat feeder", "dog feeder", "automatic feeder", "auto feeder", "food dispenser", "treat dispenser", "pet food"],
+      "disciplines": ["mechanical", "electronics", "mechatronic", "print"],
+      "implies": ["motor_driver"],
+      "detail": {"min_parts": 9, "min_score": 50, "must_include": [
+        {"name": "hopper", "any": ["hopper", "tank", "bin", "reservoir"], "hint": "sloped-wall hopper (>= 60 deg) to avoid bridging"},
+        {"name": "hopper lid", "any": ["lid", "cover", "cap"], "hint": "lid with a seal and a latch"},
+        {"name": "auger", "any": ["auger", "screw", "feed screw", "helix"], "hint": "helical auger in a tube, clearance 1-2 mm to the wall"},
+        {"name": "auger tube", "any": ["tube", "barrel", "chute", "outlet"], "hint": "tube with an outlet chute over the bowl"},
+        {"name": "motor mount", "any": ["motor mount", "mount", "bracket", "plate"], "hint": "metal motor mount with the auger coupling"},
+        {"name": "bowl and load cell", "any": ["bowl", "tray", "platform", "load cell", "scale"], "hint": "bowl on a load-cell platform, isolated from the body"},
+        {"name": "base shell", "any": ["base", "body", "shell", "housing"], "hint": "stable base (tip-proof) with a PCB bay"},
+        {"name": "pcb bay", "any": ["pcb", "bay", "board", "standoff"], "hint": "electronics compartment away from food/moisture"},
+        {"name": "power inlet", "any": ["inlet", "jack", "dc", "cable", "grommet"], "hint": "DC jack with strain relief"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "hopper_l": {"value": 3, "unit": "L", "min": 0.5, "max": 10, "source": "home pet feeder hopper 2-5 L", "re": "(\\d+(?:\\.\\d+)?)\\s*(l|litres?|liters?)\\b"},
+        "kibble_density_kg_l": {"value": 0.4, "unit": "", "min": 0.25, "max": 0.65, "source": "dry kibble bulk density 0.32-0.45 kg/L"},
+        "portion_g": {"value": 60, "unit": "g", "min": 5, "max": 300, "source": "cat meal 40-60 g, small dog 100 g", "kw": ["portion", "serving", "dispense", "meal"]},
+        "auger_d_mm": {"value": 40, "unit": "mm", "min": 20, "max": 80, "source": "auger outer diameter 35-50 mm for 10 mm kibble"},
+        "auger_shaft_mm": {"value": 10, "unit": "mm", "min": 6, "max": 20, "source": "auger core diameter"},
+        "auger_pitch_mm": {"value": 30, "unit": "mm", "min": 15, "max": 80, "source": "pitch ~0.75 x D"},
+        "auger_rpm": {"value": 60, "unit": "rpm", "min": 10, "max": 200, "source": "slow auger 30-90 rpm to avoid kibble damage"},
+        "fill_factor": {"value": 0.3, "unit": "", "min": 0.15, "max": 0.5, "source": "screw conveyor loading 0.25-0.45 (CEMA, inclined/sticky)"},
+        "jam_factor": {"value": 5, "unit": "", "min": 2, "max": 15, "source": "jammed-kibble torque multiplier (ASSUMPTION)"},
+        "kibble_in_auger_kg": {"value": 0.06, "unit": "kg", "min": 0.02, "max": 0.3, "source": "kibble held in the auger tube (tube volume x density)"},
+        "kibble_mu": {"value": 0.5, "unit": "", "min": 0.3, "max": 0.8, "source": "kibble on plastic/steel 0.3-0.6"},
+        "dyn_factor": {"value": 1.5, "unit": "", "min": 1, "max": 3, "source": "fill impact 1.5x"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical practice 2x"},
+        "motor_kg": {"value": 0.28, "unit": "kg", "min": 0.1, "max": 1, "source": "NEMA17 17HS4401 ~0.28 kg"},
+        "mount_arm_mm": {"value": 30, "unit": "mm", "min": 10, "max": 80, "source": "motor CoG distance from the mount root"},
+        "mount_shock": {"value": 3, "unit": "", "min": 1.5, "max": 6, "source": "handling shock on the mount 3x (ASSUMPTION)"},
+        "mount_defl_mm": {"value": 0.2, "unit": "mm", "min": 0.05, "max": 1, "source": "auger coupling alignment 0.2 mm (ASSUMPTION)"},
+        "load_cell_kg": {"value": 1, "unit": "kg", "min": 0.1, "max": 5, "source": "bowl load cell 1 kg class, 1 mV/V, HX711 24-bit"},
+        "supply_v": {"value": 12, "unit": "V", "min": 5, "max": 24, "source": "12 V wall adapter for the stepper"}
+      },
+      "cases": [
+        {"kind": "actuator_cases", "id": "pf_auger", "case": {"id": "pf_auger", "motor": "nema17", "description": "jam-torque estimate: kibble in the tube x jam factor sliding on the auger radius", "load": {"mass_kg": "=kibble_in_auger_kg*jam_factor", "speed_mm_s": "=auger_rpm*2*pi/60*auger_d_mm/2", "accel_mm_s2": 0, "vertical": false, "friction_coeff": "$kibble_mu", "safety": "$safety_factor", "drive": {"type": "belt", "pulley_radius_mm": "=auger_d_mm/2"}}}, "reqs": [["motor_torque_margin", ">=", 1, "auger motor torque margin >= 1 with kibble jam factor {jam_factor:g}"], ["motor_speed_margin", ">=", 1, "auger motor reaches {auger_rpm:g} rpm"]], "where": ["motor", "auger", "drive"]},
+        {"kind": "load_cases", "id": "pf_hopper", "case": {"id": "pf_hopper", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-hopper_l*kibble_density_kg_l*9.81*dyn_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the hopper/base carries {hopper_l:g} L of kibble (x{dyn_factor:g} fill impact) with safety factor >= {safety_factor:g}"]], "where": ["hopper", "body", "base", "structure"], "label": "the hopper", "load": "{hopper_l:g} L of kibble"},
+        {"kind": "machine_cases", "id": "pf_mount", "case": {"id": "pf_mount", "kind": "beam", "loads": {"kind": "cant_point_end", "W_N": "=motor_kg*9.81*mount_shock", "L_mm": "$mount_arm_mm"}}, "reqs": [["beam_safety_factor", ">=", "$safety_factor", "metal motor mount carries the {motor_kg:g} kg motor (x{mount_shock:g} shock) with safety factor >= {safety_factor:g}"], ["beam_deflection_mm", "<=", "$mount_defl_mm", "motor mount deflects < {mount_defl_mm:g} mm (coupling alignment)"]], "where": ["mount", "motor", "bracket"]}
+      ],
+      "subsystems": [
+        {"name": "Hopper and lid", "discipline": "print", "role": "sloped hopper holding kibble, sealed lid, outlet to the auger", "depends_on": []},
+        {"name": "Auger and tube", "discipline": "print", "role": "helical auger (40 mm OD, 30 mm pitch) in a tube with the outlet chute", "depends_on": ["Hopper and lid"]},
+        {"name": "Auger drive", "discipline": "mechatronic", "role": "NEMA17 + step driver on a metal motor mount, direct coupling, jam detection by stall/current", "depends_on": ["Auger and tube"]},
+        {"name": "Weighing bowl", "discipline": "mechatronic", "role": "bowl on a 1 kg load cell + HX711, closes the loop on portion weight", "depends_on": ["Auger and tube"]},
+        {"name": "Controller and WiFi", "discipline": "electronics", "role": "ESP32: schedule, portions, WiFi app, HX711 read, driver step/dir", "depends_on": ["Auger drive", "Weighing bowl"]},
+        {"name": "Power and body", "discipline": "print", "role": "12 V DC inlet, 5/3.3 V buck, printed base shell with PCB bay", "depends_on": ["Controller and WiFi"]}
+      ],
+      "interfaces": [
+        {"a": "Auger drive", "b": "Auger and tube", "kind": "mount", "detail": "shaft coupler 5 mm to the auger core, motor on a rigid metal bracket"},
+        {"a": "Weighing bowl", "b": "Power and body", "kind": "mount", "detail": "load cell cantilever bolted to the base, bowl on the free end, no contact with the body"},
+        {"a": "Controller and WiFi", "b": "Weighing bowl", "kind": "electrical", "detail": "HX711 clock/data, 5 V excitation, shielded short leads"}
+      ],
+      "questions": [
+        {"question": "Which pet and what portion size?", "default": "cat, 40-60 g per meal, 2-3 meals a day", "why": "sets auger size, hopper volume, weigh range"},
+        {"question": "Dry kibble only?", "default": "dry kibble 8-12 mm, no wet food", "why": "wet food needs a different dispensing method"},
+        {"question": "Power: mains adapter or battery backup?", "default": "12 V mains adapter; no battery", "why": "a battery adds charging, sleep current and a power-fail dispense plan"}
+      ],
+      "manual": [
+        {"text": "Auger delivers ~{g_rev:.1f} g/rev ({fill_factor:g} fill) -> a {portion_g:g} g portion takes {t_s:.0f} s at {auger_rpm:g} rpm; confirm with a real kibble (bulk density and flow vary by brand)", "src": "auger_rpm", "derive": {"g_rev": "fill_factor*3.14159265/4*(auger_d_mm**2-auger_shaft_mm**2)*auger_pitch_mm/1000*kibble_density_kg_l", "t_s": "portion_g/(fill_factor*3.14159265/4*(auger_d_mm**2-auger_shaft_mm**2)*auger_pitch_mm/1000*kibble_density_kg_l)/auger_rpm*60"}},
+        {"text": "Load cell {load_cell_kg:g} kg + HX711 (24-bit, 10/80 SPS): portion accuracy target +-2 g, tare before each dispense; verify noise on the real mount", "src": "load_cell_kg"},
+        {"text": "Pet-safe: food-contact plastic (PETG/PP, no unknown filament dyes), no pinch point on the auger outlet, hopper lid latch the pet cannot open", "src": "portion_g"}
+      ],
+      "risks": ["kibble bridging in the hopper", "auger jam: needs stall detection and a retry/abort rule", "load-cell drift with temperature and bowl bumps"]
+    },
+    "pump_system": {
+      "aliases": ["pump", "water pump", "irrigation", "plant watering", "plant-watering", "drip irrigation", "peristaltic pump"],
+      "disciplines": ["mechanical", "electronics", "mechatronic", "print"],
+      "implies": ["motor_driver", "battery_pack", "power_supply", "plant_monitor", "enclosure"],
+      "detail": {"min_parts": 7, "min_score": 45, "must_include": [
+        {"name": "water tank", "any": ["tank", "reservoir", "bottle"], "hint": "tank with a fill neck, vent and a drain"},
+        {"name": "tank lid", "any": ["lid", "cap", "cover"], "hint": "lid that keeps algae light and insects out"},
+        {"name": "pump mount", "any": ["pump", "mount", "bracket", "clamp"], "hint": "pump on rubber isolators near the tank bottom (flooded suction)"},
+        {"name": "fittings", "any": ["barb", "fitting", "hose", "tube", "nozzle", "valve"], "hint": "hose barbs, check valve, drip emitters"},
+        {"name": "filter", "any": ["filter", "strainer", "mesh"], "hint": "inlet strainer to protect the pump and emitters"},
+        {"name": "electronics enclosure", "any": ["enclosure", "case", "box", "housing"], "hint": "IP65 box with cable glands"},
+        {"name": "solar bracket", "any": ["solar", "panel", "bracket", "support"], "hint": "angled solar panel bracket"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "standoff", "rivet", "m3", "m4", "m5", "insert"], "hint": "model real screws/nuts/inserts (standard_parts) at every joint and cover"}
+      ]},
+      "params": {
+        "daily_water_l": {"value": 2, "unit": "L", "min": 0.1, "max": 50, "source": "10 greenhouse plants x 200 mL/day (ASSUMPTION)", "re": "(\\d+(?:\\.\\d+)?)\\s*(l|litres?|liters?)\\s*(?:per|a|/)\\s*day"},
+        "autonomy_days": {"value": 14, "unit": "", "min": 3, "max": 90, "source": "'weeks' unattended -> 14 days (ASSUMPTION)", "re": "(\\d+(?:\\.\\d+)?)\\s*()(?:days?)\\b"},
+        "pump_flow_l_min": {"value": 1.5, "unit": "L", "min": 0.1, "max": 10, "source": "12 V mini diaphragm/centrifugal pump 1-2 L/min"},
+        "head_m": {"value": 2.0, "unit": "", "min": 0.3, "max": 10, "source": "tank-to-emitter head plus hose friction ~2 m"},
+        "pump_eff": {"value": 0.15, "unit": "", "min": 0.05, "max": 0.6, "source": "small DC diaphragm/centrifugal pumps 10-30 % wire-to-water (ASSUMPTION)"},
+        "pump_power_w": {"value": 10, "unit": "W", "min": 1, "max": 60, "source": "12 V small pump 6-25 W"},
+        "supply_v": {"value": 12, "unit": "V", "min": 5, "max": 24, "source": "12 V pump on a 3S Li-ion / 12 V lead-acid-class bus (ASSUMPTION)"},
+        "panel_w": {"value": 5, "unit": "W", "min": 1, "max": 50, "source": "small greenhouse solar panel 2-10 W"},
+        "sun_hours": {"value": 2, "unit": "h", "min": 0.5, "max": 6, "source": "worst-month equivalent full-sun hours behind glass 1-3 h"},
+        "battery_wh": {"value": 30, "unit": "", "min": 5, "max": 200, "source": "3S 18650 pack 3.4 Ah x 11.1 V = 38 Wh, derated"},
+        "sleep_ma": {"value": 0.1, "unit": "mA", "min": 0.01, "max": 10, "source": "ESP32 module deep sleep 10-150 uA incl. regulator (ASSUMPTION; dev boards draw 5+ mA)"},
+        "wake_mah_day": {"value": 5, "unit": "mAh", "min": 0.5, "max": 100, "source": "48 wakes x ~0.1 mAh WiFi burst (ASSUMPTION)"},
+        "water_density": {"value": 1.0, "unit": "", "min": 0.9, "max": 1.1, "source": "water 1 kg/L"},
+        "dyn_factor": {"value": 1.5, "unit": "", "min": 1, "max": 3, "source": "slosh / handling 1.5x"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical practice 2x"},
+        "ambient_c": {"value": 45, "unit": "C", "min": 25, "max": 55, "source": "greenhouse peak air 40-50 C"},
+        "enclosure_heat_w": {"value": 3, "unit": "W", "min": 0.5, "max": 10, "source": "solar gain + electronics in the enclosure (ASSUMPTION)"},
+        "h_wm2k": {"value": 8, "unit": "", "min": 3, "max": 25, "source": "small sealed box in still greenhouse air"},
+        "max_temp_c": {"value": 60, "unit": "C", "min": 45, "max": 85, "source": "electronics 60-70 C; NOTE Li-ion must not charge above 45 C"},
+        "service_temp_c": {"value": 60, "unit": "C", "min": 40, "max": 90, "source": "greenhouse 45 C + 15 K solar gain on a dark enclosure (ASSUMPTION)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "pump_tank", "case": {"id": "pump_tank", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-daily_water_l*autonomy_days*1.2*water_density*9.81*dyn_factor"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the tank stand carries a full {autonomy_days:g}-day tank ({daily_water_l:g} L/day x1.2) with safety factor >= {safety_factor:g}"]], "where": ["tank", "stand", "frame", "base", "structure", "mechanical"], "label": "the tank stand", "load": "a full tank"},
+        {"kind": "thermal_cases", "id": "pump_thermal", "case": {"id": "pump_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "$enclosure_heat_w"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$max_temp_c", "the electronics enclosure stays below {max_temp_c:g} C at {ambient_c:g} C greenhouse air with {enclosure_heat_w:g} W"]], "where": ["enclosure", "electronics", "box"]},
+        {"kind": "spec_fields", "id": "pump_service", "case": {"service_temp_c": "$service_temp_c"}, "reqs": [["material_service_margin_c", ">=", 0, "the printed material survives {service_temp_c:g} C in a hot greenhouse"]]}
+      ],
+      "subsystems": [
+        {"name": "Water tank and plumbing", "discipline": "print", "role": "tank with fill neck/vent, inlet strainer, hose, check valve, drip emitters", "depends_on": []},
+        {"name": "Pump and driver", "discipline": "mechatronic", "role": "12 V pump on isolators, low-side MOSFET + flyback diode, dry-run protection", "depends_on": ["Water tank and plumbing"]},
+        {"name": "Moisture and level sensing", "discipline": "electronics", "role": "capacitive soil-moisture probes (not resistive: they corrode) + tank float switch", "depends_on": ["Water tank and plumbing"]},
+        {"name": "Controller and WiFi", "discipline": "electronics", "role": "ESP32 deep-sleep schedule, pump timing, WiFi reporting", "depends_on": ["Pump and driver", "Moisture and level sensing"]},
+        {"name": "Solar power", "discipline": "electronics", "role": "panel -> Li-ion charge controller with temperature cutoff -> battery -> 12 V boost/buck", "depends_on": ["Controller and WiFi"]},
+        {"name": "Enclosure", "discipline": "print", "role": "IP65 ASA/PETG box with cable glands and a panel bracket", "depends_on": ["Solar power", "Controller and WiFi"]}
+      ],
+      "interfaces": [
+        {"a": "Pump and driver", "b": "Controller and WiFi", "kind": "electrical", "detail": "GPIO -> logic-level MOSFET; flyback diode across the pump; inrush 3-5x rated"},
+        {"a": "Moisture and level sensing", "b": "Controller and WiFi", "kind": "electrical", "detail": "ADC for the capacitive probes; float switch with pull-up"},
+        {"a": "Enclosure", "b": "Water tank and plumbing", "kind": "mount", "detail": "enclosure above the water line so a hose leak cannot reach the electronics"}
+      ],
+      "questions": [
+        {"question": "How many plants/zones and how much water per day?", "default": "10 plants, 200 mL each, one zone, 2 L/day", "why": "sets pump run time, tank size and energy budget"},
+        {"question": "Fixed station or driving rover?", "default": "fixed station (a rover adds drive, navigation and a bigger battery)", "why": "a rover changes the whole mechanical and power design"},
+        {"question": "Is mains available in the greenhouse?", "default": "no: solar panel + battery, runs 14 days with no sun", "why": "sets panel, battery and charge controller"}
+      ],
+      "manual": [
+        {"text": "Hydraulic power {ph:.2f} W (flow {pump_flow_l_min:g} L/min, head {head_m:g} m) -> {pe:.1f} W electrical at {pump_eff:g} efficiency vs a {pump_power_w:g} W pump rating; pump runs {run_s:.0f} s/day for {daily_water_l:g} L", "src": "pump_eff", "derive": {"ph": "1000*9.81*(pump_flow_l_min/60000)*head_m", "pe": "1000*9.81*(pump_flow_l_min/60000)*head_m/pump_eff", "run_s": "daily_water_l/pump_flow_l_min*60"}},
+        {"text": "Energy per day: pump {e_pump:.2f} Wh + sleep/wake {e_ctl:.2f} Wh = {e_tot:.2f} Wh vs panel {e_sol:.1f} Wh (worst month {sun_hours:g} h x {panel_w:g} W x 0.6 derate) and battery {battery_wh:g} Wh = {days:.0f} days with no sun", "src": "battery_wh", "derive": {"e_pump": "pump_power_w*daily_water_l/pump_flow_l_min*60/3600", "e_ctl": "(sleep_ma*24+wake_mah_day)*3.7/1000", "e_tot": "pump_power_w*daily_water_l/pump_flow_l_min*60/3600+(sleep_ma*24+wake_mah_day)*3.7/1000", "e_sol": "panel_w*sun_hours*0.6", "days": "battery_wh*0.8/(pump_power_w*daily_water_l/pump_flow_l_min*60/3600+(sleep_ma*24+wake_mah_day)*3.7/1000)"}},
+        {"text": "Li-ion charging must stop above 45 C and below 0 C: a greenhouse reaches {ambient_c:g} C - the charge controller needs an NTC cutoff and the battery should sit in the shade", "src": "ambient_c"},
+        {"text": "Tank autonomy: {daily_water_l:g} L/day x {autonomy_days:g} days x 1.2 reserve = {tank:.0f} L; pump must never run dry (float switch + timeout)", "src": "autonomy_days", "derive": {"tank": "daily_water_l*autonomy_days*1.2"}}
+      ],
+      "risks": ["resistive moisture probes corrode in weeks - use capacitive", "pump dry-run kills the pump", "hot greenhouse + Li-ion charging", "algae and clogging of emitters"]
+    },
+    "planetary_gearbox": {
+      "aliases": ["planetary gearbox", "planetary gear", "planetary reducer", "planetary gearset", "epicyclic"],
+      "patterns": ["planetary\\b.{0,20}\\b(?:gearbox|gear|reducer)"],
+      "disciplines": ["mechanical", "mechatronic"],
+      "implies": ["gearbox", "bearing_block"],
+      "detail": {"min_parts": 8, "min_score": 50, "must_include": [
+        {"name": "housing", "any": ["housing", "case", "body", "ring gear housing"], "hint": "housing with bearing bores and a motor flange (pilot + 4 bolts)"},
+        {"name": "ring gear", "any": ["ring", "annulus", "internal gear"], "hint": "internal gear, pinned or splined into the housing"},
+        {"name": "sun gear", "any": ["sun"], "hint": "sun gear on the motor shaft or a coupling"},
+        {"name": "planet gears", "any": ["planet"], "hint": "3 planet gears on pins with bearings or bushings"},
+        {"name": "carrier", "any": ["carrier", "cage"], "hint": "carrier plates holding the planet pins, output spline/shaft"},
+        {"name": "bearings", "any": ["bearing", "6204", "608", "bush"], "hint": "output bearing(s) rated for the overhung load"},
+        {"name": "output shaft", "any": ["shaft", "output"], "hint": "output shaft with key/flat and shoulder"},
+        {"name": "seal", "any": ["seal", "oring", "o ring", "gasket"], "hint": "output shaft seal / housing O-ring for grease retention"},
+        {"name": "motor flange", "any": ["flange", "adapter", "motor"], "hint": "motor mount flange (pilot) with clearance for the coupling"},
+        {"name": "fasteners", "any": ["screw", "bolt", "nut", "washer", "dowel", "circlip"], "hint": "real bolts, dowels and circlips"}
+      ]},
+      "params": {
+        "motor_power_w": {"value": 200, "unit": "W", "min": 20, "max": 2000, "source": "BLDC motor power", "kw": ["motor", "brushless"]},
+        "motor_rpm": {"value": 3000, "unit": "rpm", "min": 500, "max": 10000, "source": "24-48 V BLDC rated speed 2500-4000 rpm (typical datasheets)", "kw": ["motor", "rated"]},
+        "ratio_target": {"value": 20, "unit": "", "min": 3, "max": 200, "source": "two-stage planetary 16-25:1 (catalogue ratios)", "re": "(\\d+(?:\\.\\d+)?)\\s*()\\s*:\\s*1\\b"},
+        "stages": {"value": 2, "unit": "", "min": 1, "max": 3, "source": "ratio 20 needs 2 stages (4-5:1 per stage)"},
+        "z_sun": {"value": 20, "unit": "", "min": 12, "max": 40, "source": "sun 18-24 teeth, >=17 avoids undercut at 20 deg PA (Shigley)"},
+        "z_ring": {"value": 70, "unit": "", "min": 40, "max": 130, "source": "ring/sun ratio 3.5 -> 4.5:1 per stage; (Zs+Zr)/N_planets must be an integer: (20+70)/3 = 30"},
+        "z_planet": {"value": 25, "unit": "", "min": 12, "max": 60, "source": "Zp = (Zr - Zs)/2 = 25"},
+        "n_planets": {"value": 3, "unit": "", "min": 3, "max": 5, "source": "three planets self-centre"},
+        "module_mm": {"value": 1.0, "unit": "mm", "min": 0.5, "max": 3, "source": "small planetary stages module 0.8-1.5 (ASSUMED sized from the torque below)"},
+        "face_width_mm": {"value": 10, "unit": "mm", "min": 5, "max": 30, "source": "face width ~10 x module"},
+        "stage_eff": {"value": 0.97, "unit": "", "min": 0.85, "max": 0.995, "source": "planetary stage efficiency 0.95-0.98 (vendor figures, ASSUMPTION)"},
+        "load_share": {"value": 1.15, "unit": "", "min": 1.0, "max": 1.5, "source": "uneven planet load sharing factor 1.1-1.2 (AGMA/ISO 6336 K_gamma)"},
+        "gear_bending_sf": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "AGMA bending SF 1.25-2"},
+        "overhung_n": {"value": 300, "unit": "N", "min": 20, "max": 5000, "source": "radial load on the output (belt/pulley) 100-500 N (ASSUMPTION)"},
+        "overhang_mm": {"value": 30, "unit": "mm", "min": 5, "max": 100, "source": "load point 30 mm from the bearing (ASSUMPTION)"},
+        "out_shaft_d_mm": {"value": 16, "unit": "mm", "min": 8, "max": 40, "source": "output shaft 14-20 mm for ~12 N.m"},
+        "bearing_life_h": {"value": 10000, "unit": "h", "min": 1000, "max": 50000, "source": "industrial reducer L10 10000-20000 h", "re": "(\\d+(?:\\.\\d+)?)\\s*(h|hours|hrs)\\b"},
+        "max_temp_c": {"value": 80, "unit": "C", "min": 50, "max": 110, "source": "grease / seal limit ~80-90 C (ASSUMPTION)"},
+        "h_wm2k": {"value": 10, "unit": "", "min": 3, "max": 30, "source": "still-air natural convection"},
+        "ambient_c": {"value": 25, "unit": "C", "min": 10, "max": 45, "source": "room ambient"}
+      },
+      "cases": [
+        {"kind": "motion_cases", "id": "pg_ratio", "case": {"id": "pg_ratio", "joint": "input", "output": "output", "range": [0, 360], "drive_speed_rpm": "$motor_rpm", "drive_torque_nm": "=motor_power_w/(motor_rpm*2*pi/60)", "efficiency": "=stage_eff**stages", "description": "design must declare MECH joints 'input' (sun) and 'output' (carrier) with the per-stage ratio 1 + Zr/Zs"}, "reqs": [["gear_ratio", "<=", "=1/(ratio_target*0.95)", "overall reduction >= {ratio_target:g}:1 -0.05 (gear_ratio is |out/in|)"], ["gear_ratio", ">=", "=1/(ratio_target*1.05)", "overall reduction <= {ratio_target:g}:1 +0.05"], ["output_torque_nm", ">=", "=motor_power_w/(motor_rpm*2*pi/60)*ratio_target*stage_eff**stages*0.9", "output torque >= 90 % of motor torque x ratio x efficiency"]], "where": ["gear", "planet", "drive", "mechanical"]},
+        {"kind": "machine_cases", "id": "pg_gear", "case": {"id": "pg_gear", "kind": "gear", "loads": {"module_mm": "$module_mm", "z1": "$z_sun", "z2": "$z_planet", "face_width_mm": "$face_width_mm", "torque_nm": "=motor_power_w/(motor_rpm*2*pi/60)*(1+z_ring/z_sun)*stage_eff*load_share/n_planets", "rpm": "=motor_rpm/(1+z_ring/z_sun)"}}, "reqs": [["gear_bending_sf", ">=", "$gear_bending_sf", "second-stage sun/planet bending safety factor >= {gear_bending_sf:g}"], ["gear_contact_sf", ">=", 1, "contact stress safety factor >= 1"], ["gear_contact_ratio", ">=", 1.2, "contact ratio >= 1.2"], ["gear_undercut_ok", "==", 1, "sun gear has no undercut"]], "where": ["gear", "planet", "sun"]},
+        {"kind": "machine_cases", "id": "pg_bearing", "case": {"id": "pg_bearing", "kind": "bearing", "loads": {"rpm": "=motor_rpm/ratio_target", "Fr_N": "$overhung_n"}}, "reqs": [["bearing_l10_h", ">=", "$bearing_life_h", "output bearing L10 >= {bearing_life_h:g} h at {overhung_n:g} N overhung load"]], "where": ["bearing", "housing", "output"]},
+        {"kind": "machine_cases", "id": "pg_shaft", "case": {"id": "pg_shaft", "kind": "shaft", "loads": {"d_mm": "$out_shaft_d_mm", "Ma_Nm": "=overhung_n*overhang_mm/1000", "Tm_Nm": "=motor_power_w/(motor_rpm*2*pi/60)*ratio_target*stage_eff**stages"}}, "reqs": [["shaft_sf", ">=", 1.5, "output shaft fatigue safety factor >= 1.5 (steel shaft assumed)"]], "where": ["shaft", "output"]},
+        {"kind": "fits", "id": "pg_pin_fit", "case": {"id": "pg_pin_fit", "nominal": 6.0, "fit": "H7/g6"}, "reqs": [["fit_min_clearance_mm", ">=", 0, "planet pin (6 mm) turns in its H7/g6 bore"]]},
+        {"kind": "thermal_cases", "id": "pg_thermal", "case": {"id": "pg_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "=motor_power_w*(1-stage_eff**stages)"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$max_temp_c", "housing stays below {max_temp_c:g} C with the gear-mesh losses at full power"]], "where": ["housing", "case", "body"]}
+      ],
+      "subsystems": [
+        {"name": "Gear train", "discipline": "mechanical", "role": "two planetary stages: sun, 3 planets, ring, carrier; ratio (1+Zr/Zs)^2 = 20.25", "depends_on": []},
+        {"name": "Housing and bearings", "discipline": "mechanical", "role": "split housing, output bearing pair, shaft seal, motor flange", "depends_on": ["Gear train"]},
+        {"name": "Motor interface", "discipline": "mechatronic", "role": "200 W BLDC flange, coupling to the sun shaft, torque ~0.64 N.m at 3000 rpm", "depends_on": ["Housing and bearings"]}
+      ],
+      "interfaces": [
+        {"a": "Motor interface", "b": "Housing and bearings", "kind": "fit", "detail": "pilot diameter H7/g6, 4 bolts on the motor flange circle"},
+        {"a": "Gear train", "b": "Housing and bearings", "kind": "fit", "detail": "ring gear pinned/splined in the housing; carrier on the output bearing"}
+      ],
+      "questions": [
+        {"question": "What are the motor torque/speed and the duty (continuous or peak)?", "default": "200 W BLDC at 3000 rpm (0.64 N.m), continuous", "why": "sets gear and bearing loads"},
+        {"question": "Gear material and manufacturing?", "default": "case-hardened 20MnCr5 steel gears, module 1, ISO 6336 grade 7 (ASSUMED)", "why": "the AGMA/Lewis gear checks apply to steel only"},
+        {"question": "What is on the output (overhung load, shaft type)?", "default": "300 N overhung at 30 mm, 16 mm keyed shaft", "why": "sets bearing life and shaft diameter"}
+      ],
+      "manual": [
+        {"text": "Planetary assembly condition: (Zs + Zr)/N = ({z_sun:g}+{z_ring:g})/{n_planets:g} = {asm:g} must be an integer; planet teeth Zp = (Zr-Zs)/2 = {zp:g}", "src": "z_ring", "derive": {"asm": "(z_sun+z_ring)/n_planets", "zp": "(z_ring-z_sun)/2"}},
+        {"text": "Predicted output {t_out:.1f} N.m at {rpm_out:.0f} rpm (ideal ratio {r_tot:.2f}:1, efficiency {eff:.2f}); backlash and noise are not modelled", "src": "ratio_target", "derive": {"t_out": "motor_power_w/(motor_rpm*2*pi/60)*(1+z_ring/z_sun)**stages*stage_eff**stages", "rpm_out": "motor_rpm/(1+z_ring/z_sun)**stages", "r_tot": "(1+z_ring/z_sun)**stages", "eff": "stage_eff**stages"}}
+      ],
+      "risks": ["planet load sharing depends on manufacturing error - physical test needed", "AGMA/Lewis style checks are screening numbers, not a gear rating"]
+    },
+    "motion_plan": {
+      "aliases": ["motion plan", "motion planning", "pick and place", "pick-and-place", "trajectory", "path planning"],
+      "disciplines": ["mechatronic", "electronics"],
+      "implies": ["motor_driver"],
+      "params": {
+        "payload_kg": {"value": 0.3, "unit": "kg", "min": 0.02, "max": 5, "source": "desktop arm payload 100-500 g", "kw": ["payload", "carry", "carries", "lift", "pick", "hold"]},
+        "reach_mm": {"value": 300, "unit": "mm", "min": 100, "max": 1000, "source": "desktop arm reach 200-400 mm", "kw": ["reach", "reaches"]},
+        "sweep_deg": {"value": 90, "unit": "deg", "min": 30, "max": 360, "source": "pick and place positions ~90 deg apart on the base joint (ASSUMPTION; 180 deg exceeds a hobby servo at this speed)"},
+        "move_time_s": {"value": 2.0, "unit": "s", "min": 0.3, "max": 5, "source": "hobby arm 180 deg base swing 1.5-3 s (trapezoid, accel for 1/3 of the move)", "kw": ["move", "cycle"]},
+        "torque_limit_nm": {"value": 1.0, "unit": "N.m", "min": 0.1, "max": 10, "source": "MG996R stall ~1.0 N.m @6 V (datasheet 11 kg.cm)"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "common drive-torque margin practice"},
+        "pick_reach_ratio": {"value": 0.8, "unit": "", "min": 0.4, "max": 1.0, "source": "pick/place radius <= 80 % of reach (avoid the singular stretched pose)"},
+        "arm_mass_kg": {"value": 0.4, "unit": "kg", "min": 0.05, "max": 3, "source": "moving arm mass; a uniform rod of mass m at the tip has equivalent inertia m/3 (ASSUMPTION)"}
+      },
+      "cases": [
+        {"kind": "pose_cases", "id": "mp_pick", "case": {"id": "mp_pick", "payload_kg": "$payload_kg", "reach_mm": "=reach_mm*pick_reach_ratio", "description": "pick/place pose at 80 % reach with the payload (statics)"}, "reqs": [["payload_ok", "==", 1, "the arm holds {payload_kg:g} kg at the pick/place radius without exceeding joint torque limits"]], "where": ["arm", "joint", "trajectory", "mechanical"]},
+        {"kind": "motion_cases", "id": "mp_sweep", "case": {"id": "mp_sweep", "joint": "base", "range": [0, "$sweep_deg"], "payload_kg": "$payload_kg", "dynamic": true, "time_s": "$move_time_s", "torque_limit_nm": "$torque_limit_nm", "description": "design must declare a revolute MECH joint 'base'"}, "reqs": [["achieved_range", ">=", "$sweep_deg", "base joint reaches the full {sweep_deg:g} deg pick-to-place sweep"], ["sim_time_to_move_s", "<=", "$move_time_s", "the move completes within {move_time_s:g} s"], ["sim_motion_peak_torque_nm", "<=", "=torque_limit_nm/safety_factor", "peak base torque during the move <= actuator limit / safety ({torque_limit_nm:g} N.m / {safety_factor:g})"]], "where": ["trajectory", "base", "joint", "actuator"]},
+        {"kind": "actuator_cases", "id": "mp_base", "case": {"id": "mp_base", "motor": "hobby_servo", "description": "base joint, belt-equivalent: tip travel = reach x sweep over the move time (trapezoid: 1.5 x average speed)", "load": {"mass_kg": "=payload_kg+arm_mass_kg/3", "speed_mm_s": "=1.5*reach_mm*sweep_deg*3.14159265/180/move_time_s", "accel_mm_s2": "=4.5*reach_mm*sweep_deg*3.14159265/180/(move_time_s*move_time_s)", "vertical": false, "friction_coeff": 0.05, "safety": "$safety_factor", "drive": {"type": "belt", "pulley_radius_mm": "$reach_mm"}}}, "reqs": [["motor_torque_margin", ">=", 1, "base actuator torque margin >= 1 for the {sweep_deg:g} deg sweep in {move_time_s:g} s with {payload_kg:g} kg"], ["motor_speed_margin", ">=", 1, "base actuator speed margin >= 1"]], "where": ["actuator", "base", "joint"]}
+      ],
+      "subsystems": [
+        {"name": "Trajectory generator", "discipline": "mechatronic", "role": "IK for the pick/place poses and trapezoidal/S-curve joint interpolation at >= 50 Hz, with approach/lift waypoints (+50 mm)", "depends_on": []},
+        {"name": "Joint actuators", "discipline": "mechatronic", "role": "servo/stepper per joint sized for the peak accel torque of the trajectory", "depends_on": ["Trajectory generator"]},
+        {"name": "Controller board", "discipline": "electronics", "role": "MCU + servo PWM / step-dir driver, 5-6 V servo rail with enough current, E-stop", "depends_on": ["Joint actuators"]},
+        {"name": "Gripper sequencing", "discipline": "mechatronic", "role": "open/close dwell timed to the trajectory (0.3-0.5 s), grip force held by the servo", "depends_on": ["Trajectory generator"]}
+      ],
+      "interfaces": [
+        {"a": "Trajectory generator", "b": "Controller board", "kind": "electrical", "detail": "joint targets over UART/I2C or direct PWM generation at 50 Hz"},
+        {"a": "Joint actuators", "b": "Controller board", "kind": "electrical", "detail": "PWM / step-dir, supply sized for stall current of all servos"}
+      ],
+      "questions": [
+        {"question": "Where are the pick and place positions and what is the object?", "default": "pick at (200, 0, 20) mm, place at (0, 200, 20) mm, 30 mm cube of 100 g", "why": "sets the IK poses, sweep angle and gripper opening"},
+        {"question": "Cycle time target?", "default": "5 s per pick-and-place (two 2 s moves + 0.5 s dwell each)", "why": "sets joint speed/accel and thus actuator torque"},
+        {"question": "Open-loop servos or closed-loop with encoders?", "default": "hobby servos (open loop), 50 Hz command", "why": "decides whether positioning error needs feedback"}
+      ],
+      "manual": [
+        {"text": "Trapezoid profile ({move_time_s:g} s for {sweep_deg:g} deg): peak speed {v:.0f} deg/s, accel {a:.0f} deg/s^2, pick rate {pm:.0f} /min with 2 moves + dwell", "src": "move_time_s", "derive": {"v": "1.5*sweep_deg/move_time_s", "a": "4.5*sweep_deg/(move_time_s*move_time_s)", "pm": "60/(2*move_time_s+1)"}},
+        {"text": "Waypoints: home -> above pick (+50 mm) -> pick -> lift -> above place -> place -> lift -> home; avoid wrist singularities; check workspace with robot tool sample_workspace", "src": "pick_reach_ratio"}
+      ],
+      "risks": ["servo torque at stretched poses is the usual limit - choose pick/place radii <= 80 % reach", "no encoder feedback: positioning error from servo deadband and backlash (+-1 deg is +-5 mm at 300 mm)"]
+    }
+  },
+  "metric_bounds": {
+    "mass_g": [0.01, 1000000],
+    "volume_mm3": [1, 1000000000.0],
+    "bbox_x_mm": [0.5, 5000],
+    "bbox_y_mm": [0.5, 5000],
+    "bbox_z_mm": [0.5, 5000],
+    "min_wall_thickness_mm": [0.2, 100],
+    "safety_factor": [1, 100],
+    "first_mode_hz": [0.1, 100000],
+    "print_time_min": [1, 6000],
+    "filament_g": [0.1, 20000],
+    "reach_mm": [10, 5000],
+    "min_hole_diameter_mm": [0.5, 200],
+    "max_temp_c": [-60, 500],
+    "hole_count": [0, 1000],
+    "deflection_mm": [0, 1000],
+    "payload_ok": [0, 1],
+    "motor_torque_margin": [0, 1000],
+    "motor_speed_margin": [0, 1000]
+  },
+  "triggers": [
+    {
+      "name": "load",
+      "words": [],
+      "params": {
+        "load_kg": {"value": 0, "unit": "kg", "min": 0.01, "max": 500, "source": "stated in the prompt", "required": true, "re": "(?:hold|holds|holding|carry|carries|carrying|support|supports|supporting|bear|bears|lift|lifts|lifting|take|takes|withstand|withstands|weigh|weighs)\\D{0,16}?(\\d+(?:\\.\\d+)?)\\s*(kg|g|lb|lbs)\\b"},
+        "safety_factor": {"value": 2, "unit": "", "min": 1.5, "max": 5, "source": "static non-critical load practice (2x)"}
+      },
+      "cases": [
+        {"kind": "load_cases", "id": "stated_load", "case": {"id": "stated_load", "fixed": [{"axis": "z", "side": "min"}], "loads": [{"axis": "z", "side": "max", "force": [0, 0, "=-load_kg*9.81"]}], "description": ""}, "reqs": [["safety_factor", ">=", "$safety_factor", "the structure carries the stated {load_kg:g} kg (z-up, base fixed) with safety factor >= {safety_factor:g}"]], "where": [], "label": "the structure", "load": "the stated {load_kg:g} kg (z-up, base fixed)"}
+      ]
+    },
+    {
+      "name": "modal",
+      "words": ["vibrat", "resonan", "natural frequency", "wobble", "shake", "chatter", "rattle"],
+      "params": {
+        "min_hz": {"value": 100, "unit": "Hz", "min": 10, "max": 5000, "source": "keep the first mode above common excitation (motor/step/prop) frequencies", "re": "(\\d+(?:\\.\\d+)?)\\s*(khz|hz)\\b"}
+      },
+      "cases": [
+        {"kind": "modal_cases", "id": "trig_modal", "case": {"id": "trig_modal", "n_modes": 3, "fixed": [{"axis": "z", "side": "min"}]}, "reqs": [["first_mode_hz", ">=", "$min_hz", "first resonance of the part >= {min_hz:g} Hz (fixed at its base)"]], "where": []}
+      ]
+    },
+    {
+      "name": "thermal",
+      "words": ["dissipat", "heat sink", "heatsink", "overheat", "runs hot", "thermal", "cooling"],
+      "params": {
+        "power_w": {"value": 5, "unit": "W", "min": 0.1, "max": 200, "source": "dissipated power; typical small boards 1-10 W", "re": "(\\d+(?:\\.\\d+)?)\\s*(w|watts?)\\b"},
+        "max_temp_c": {"value": 60, "unit": "C", "min": 30, "max": 150, "source": "touch-safe housing 60 C; electronics 70-85 C", "re": "(?:below|under|<=?|max(?:imum)?|stay|stays|at most)\\D{0,8}?(\\d+(?:\\.\\d+)?)\\s*(?:°\\s*c|degrees?\\s*c(?:elsius)?|c)\\b"},
+        "h_wm2k": {"value": 10, "unit": "W/m2K", "min": 5, "max": 15, "source": "natural convection in air 5-15 W/m2K"},
+        "ambient_c": {"value": 25, "unit": "C", "min": 10, "max": 45, "source": "room ambient"}
+      },
+      "cases": [
+        {"kind": "thermal_cases", "id": "trig_thermal", "case": {"id": "trig_thermal", "ambient_c": "$ambient_c", "heat": [{"axis": "z", "side": "min", "power_w": "$power_w"}], "convection": [{"all": true, "h": "$h_wm2k", "ambient_c": "$ambient_c"}], "fixed_temp": []}, "reqs": [["max_temp_c", "<=", "$max_temp_c", "the part stays below {max_temp_c:g} C at {power_w:g} W (constant-h convection, no radiation)"]], "where": []}
+      ]
+    }
+  ],
+  "process_words": {
+    "cnc": ["cnc", "machined", "3-axis mill", "milled", "machinable"],
+    "sheet_metal": ["sheet metal", "sheet-metal", "laser-cut", "laser cut", "bent from", "press brake"],
+    "injection_mold": ["injection mold", "injection-mold", "injection moulded", "injection molded", "moldable", "moulded"],
+    "cast": ["die cast", "die-cast", "cast iron", "cast aluminium", "cast aluminum", "sand cast", "investment cast"]
+  },
+  "machine_defaults": {
+    "bolt_sf": {"value": 1.5, "unit": "", "min": 1.2, "max": 4, "source": "bolted joint separation/yield margin 1.5-2 (Shigley)"},
+    "bolt_grade": "8.8",
+    "spring_sf": {"value": 1.2, "unit": "", "min": 1.0, "max": 3, "source": "static spring shear margin 1.2 (Shigley)"},
+    "bearing_life_h": {"value": 5000, "unit": "h", "min": 500, "max": 50000, "source": "light-duty L10 3000-10000 h"}
+  }
+}

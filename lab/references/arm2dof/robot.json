@@ -1,0 +1,68 @@
+{
+ "name": "arm2dof",
+ "links": [
+  {
+   "name": "base",
+   "mass_g": 1.0,
+   "length_mm": 1.0
+  },
+  {
+   "name": "upperarm",
+   "mass_g": 20.0,
+   "length_mm": 112.0
+  },
+  {
+   "name": "forearm",
+   "mass_g": 25.0,
+   "length_mm": 142.0
+  }
+ ],
+ "joints": [
+  {
+   "name": "shoulder",
+   "parent": "base",
+   "child": "upperarm",
+   "type": "revolute",
+   "origin_xyz_mm": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "lower": -30,
+   "upper": 110,
+   "torque_max_nm": 1.4
+  },
+  {
+   "name": "elbow",
+   "parent": "upperarm",
+   "child": "forearm",
+   "type": "revolute",
+   "origin_xyz_mm": [
+    112.0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "lower": -10,
+   "upper": 150,
+   "torque_max_nm": 1.4
+  }
+ ],
+ "tip": {
+  "link": "forearm",
+  "xyz_mm": [
+   142.0,
+   0,
+   0
+  ]
+ }
+}

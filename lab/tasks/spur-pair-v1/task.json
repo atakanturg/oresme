@@ -1,0 +1,147 @@
+{
+ "id": "spur-pair-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low-medium",
+ "fairness_note": "Reference generated with the bd_warehouse gear library at the stated parameters; a model that uses the same library would reproduce it. The sweep checks relative tooth phase and profile, not strength.",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 49218.4425,
+   "mass_g": 61.0309,
+   "bbox_x_mm": 123.9233,
+   "bbox_y_mm": 83.8467,
+   "bbox_z_mm": 8.0,
+   "solid_count": 2.0,
+   "is_valid": 1.0,
+   "hole_count": 2.0,
+   "min_hole_diameter_mm": 6.0,
+   "max_hole_diameter_mm": 6.0,
+   "max_interference_mm3": 0.0001,
+   "min_gap_mm": 0.0
+  }
+ },
+ "reference": {
+  "id": "gears-ref_pair",
+  "name": "bd_warehouse SpurGear pair",
+  "urls": [
+   "https://github.com/gumyr/bd_warehouse"
+  ],
+  "files": [
+   "gears/ref_pair.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a pair of involute spur gears for 3D printing in PLA: module 2 mm, pressure angle 20 degrees, thickness 8 mm each. Gear A has 20 teeth and its axis passes through the origin; gear B has 40 teeth and its axis passes through (60, 0, z). Both axes are parallel to Z and both gears have a 6 mm central bore. Return ONE build123d Compound containing exactly two solids (gear A, gear B). The pair must mesh: the harness turns gear A through a full tooth pitch with gear B turning at the correct ratio and measures overlap between the gears at every step.",
+  "material": "PLA",
+  "frame_note": "Z is the gear axis and the print-bed normal. Gear A at the origin, gear B at x = 60 mm. Bore positions are measured from the min-X/min-Y corner of the whole pair.",
+  "motion": {
+   "centers": [
+    [
+     0,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "teeth": [
+    20,
+    40
+   ],
+   "steps": 12
+  },
+  "features": [
+   {
+    "id": "B1",
+    "x": 22.0,
+    "y": 42.0,
+    "d": 6.0,
+    "tol": 0.3,
+    "axis": "z"
+   },
+   {
+    "id": "B2",
+    "x": 82.0,
+    "y": 42.0,
+    "d": 6.0,
+    "tol": 0.3,
+    "axis": "z"
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "exactly two solids (the two gears)",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 2.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "overall length",
+    "metric": "bbox_x_mm",
+    "comparator": "==",
+    "target": 123.923,
+    "tolerance": 0.4
+   },
+   {
+    "id": "R4",
+    "text": "overall width",
+    "metric": "bbox_y_mm",
+    "comparator": "==",
+    "target": 83.8467,
+    "tolerance": 0.4
+   },
+   {
+    "id": "R5",
+    "text": "thickness",
+    "metric": "bbox_z_mm",
+    "comparator": "==",
+    "target": 8.0,
+    "tolerance": 0.3
+   },
+   {
+    "id": "R6",
+    "text": "6 mm bore in gear A at the specified position",
+    "metric": "feature_B1",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "6 mm bore in gear B at the specified position",
+    "metric": "feature_B2",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "no interference while meshing through a full pitch (<= 1 mm3 at every step)",
+    "metric": "max_interference_mm3",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "mass no more than the reference pair",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 61.6412,
+    "tolerance": 0
+   }
+  ]
+ }
+}

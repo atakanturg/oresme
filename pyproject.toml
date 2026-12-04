@@ -1,0 +1,36 @@
+[project]
+name = "oresme"
+version = "0.0.1"
+description = "Autonomous engineering agent for the physical world"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy"]
+cad = ["build123d", "trimesh", "numpy", "scipy", "sympy", "Pillow", "gmsh", "scikit-fem", "pint"]
+sim = ["mujoco", "pyspice"]
+firmware = ["platformio"]
+mcp = ["mcp>=2.3,<3"]
+all = ["oresme[cad,sim,firmware]"]
+
+[project.scripts]
+oresme = "oresme.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oresme"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"knowledge" = "oresme/knowledge"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/knowledge", "/tests", "/docs", "/LICENSES", "/LICENSE", "/NOTICE", "/README.md", "/CHANGELOG.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

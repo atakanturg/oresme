@@ -1,0 +1,35 @@
+__pycache__/
+.venv/
+*.egg-info/
+.oresme/
+.pytest_cache/
+lab/references/kicad_demos/
+lab/references/M1/
+lab/references/M2/
+lab/references/M5/
+lab/references/E5/
+lab/runs/
+lab/.cache/
+.DS_Store
+dist/
+build/
+*.stl
+*.3mf
+*.glb
+*.gif
+registry-gallery/
+lab/showcase*/
+lab/**/export/
+!tests/**/*.stl
+
+# registry bundles are deliverables: keep their geometry/render files despite the global ignores above
+!registry/**
+!registry/**/*.stl
+!registry/**/*.3mf
+!registry/**/*.glb
+!registry/**/*.gif
+
+# the homepage renders these models in real time (site/src5/gl.js); they ship with the site despite the global *.glb rule
+!site/models/*.glb
+# Local session transcripts exported to the repository root
+/2026-*-local-command-caveat*.txt

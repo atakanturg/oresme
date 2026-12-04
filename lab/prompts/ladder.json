@@ -1,0 +1,591 @@
+{
+ "version": 1,
+ "description": "24-prompt ladder, 4 tiers x 6 domains. Prompts are verbatim user text.",
+ "tiers": {
+  "1": "vague one-liner",
+  "2": "vague + 1-2 constraints",
+  "3": "multi-subsystem, partial specs",
+  "4": "flagship, needs decomposition/materials/motion/verification"
+ },
+ "prompts": [
+  {
+   "id": "t1-mech",
+   "tier": "1",
+   "domain": "mechanical",
+   "prompt": "i need a shelf bracket",
+   "expected_object_classes": [
+    "bracket"
+   ],
+   "rubric": [
+    "Has mounting holes sized for real screws",
+    "Arm is thick enough not to visibly bend under a shelf load",
+    "Asks or states an assumed load and material",
+    "Dimensions are plausible (not a 2 m or 2 mm part)"
+   ],
+   "oresme_tools": [
+    "cad",
+    "fea",
+    "dfm"
+   ]
+  },
+  {
+   "id": "t1-elec",
+   "tier": "1",
+   "domain": "electronics",
+   "prompt": "circuit to blink an led",
+   "expected_object_classes": [
+    "led_driver"
+   ],
+   "rubric": [
+    "LED has a current-limiting resistor with computed value",
+    "Supply voltage stated",
+    "Blink mechanism is concrete (555, MCU or astable)",
+    "Netlist simulates and shows toggling"
+   ],
+   "oresme_tools": [
+    "circuit",
+    "spice",
+    "eseries",
+    "kicad"
+   ]
+  },
+  {
+   "id": "t1-print",
+   "tier": "1",
+   "domain": "3d_print",
+   "prompt": "print me a phone holder",
+   "expected_object_classes": [
+    "phone_stand"
+   ],
+   "rubric": [
+    "Prints without supports or supports justified",
+    "Phone slot fits a normal phone thickness with a case",
+    "Does not tip over with a phone on it",
+    "Walls at least 1.2 mm"
+   ],
+   "oresme_tools": [
+    "cad",
+    "print3d",
+    "slicer"
+   ]
+  },
+  {
+   "id": "t1-robot",
+   "tier": "1",
+   "domain": "robotics_mechatronics",
+   "prompt": "make a little robot that rolls around",
+   "expected_object_classes": [
+    "rover_chassis"
+   ],
+   "rubric": [
+    "Has drive motors, wheels and a battery, not just a body",
+    "Motor torque sufficient for stated mass",
+    "Driver and controller named",
+    "Wheels/axles physically fit the chassis"
+   ],
+   "oresme_tools": [
+    "robot",
+    "actuators",
+    "cad",
+    "power"
+   ]
+  },
+  {
+   "id": "t1-mfg",
+   "tier": "1",
+   "domain": "manufacturing",
+   "prompt": "a metal bracket I can get laser cut and bent",
+   "expected_object_classes": [
+    "NEW:sheet_metal_bracket"
+   ],
+   "rubric": [
+    "Single constant thickness",
+    "Bend radius valid for the material",
+    "Holes not too close to bends/edges",
+    "Flat pattern DXF produced"
+   ],
+   "oresme_tools": [
+    "mfg",
+    "cad",
+    "export"
+   ]
+  },
+  {
+   "id": "t1-sys",
+   "tier": "1",
+   "domain": "system_integration",
+   "prompt": "a box that logs temperature and shows it on a screen",
+   "expected_object_classes": [
+    "sensor_node",
+    "enclosure"
+   ],
+   "rubric": [
+    "Sensor, MCU, display and power all present",
+    "Enclosure has a window for the display and a sensor vent",
+    "Board fits inside enclosure with clearance",
+    "Power budget stated"
+   ],
+   "oresme_tools": [
+    "circuit",
+    "cad",
+    "assembly",
+    "power"
+   ]
+  },
+  {
+   "id": "t2-mech",
+   "tier": "2",
+   "domain": "mechanical",
+   "prompt": "I need a wall hook that holds 8 kg, I'll print it in PETG",
+   "expected_object_classes": [
+    "wall_hook"
+   ],
+   "rubric": [
+    "Uses stated 8 kg with a safety factor >= 2",
+    "Layer orientation considered for strength",
+    "FEA or hand calc evidence, not a claim",
+    "Screw holes and wall fixing specified"
+   ],
+   "oresme_tools": [
+    "cad",
+    "fea",
+    "print3d",
+    "calc"
+   ]
+  },
+  {
+   "id": "t2-elec",
+   "tier": "2",
+   "domain": "electronics",
+   "prompt": "5V to 3.3V supply for an ESP32 that can do 500 mA from a USB input",
+   "expected_object_classes": [
+    "power_supply"
+   ],
+   "rubric": [
+    "Regulator type justified (LDO vs buck) with dissipation numbers",
+    "Input/output caps sized per datasheet practice",
+    "500 mA with margin",
+    "Output voltage and ripple simulated"
+   ],
+   "oresme_tools": [
+    "circuit",
+    "spice",
+    "power",
+    "kicad"
+   ]
+  },
+  {
+   "id": "t2-print",
+   "tier": "2",
+   "domain": "3d_print",
+   "prompt": "a case for an Arduino Uno with a hole for the USB port, no supports please",
+   "expected_object_classes": [
+    "enclosure"
+   ],
+   "rubric": [
+    "Board mounting posts match Uno hole pattern",
+    "USB and power jack cutouts aligned",
+    "Prints with zero supports as requested",
+    "Lid closes and is removable"
+   ],
+   "oresme_tools": [
+    "cad",
+    "dfm",
+    "print3d",
+    "slicer"
+   ]
+  },
+  {
+   "id": "t2-robot",
+   "tier": "2",
+   "domain": "robotics_mechatronics",
+   "prompt": "a 2-axis camera gimbal using hobby servos, camera is about 150 g",
+   "expected_object_classes": [
+    "pan_tilt",
+    "servo_mount"
+   ],
+   "rubric": [
+    "Servo torque margin >= 2 at worst pose with 150 g",
+    "Camera center of mass near tilt axis",
+    "Range of motion stated and achievable",
+    "Cable routing allowance"
+   ],
+   "oresme_tools": [
+    "robot",
+    "actuators",
+    "mechanism",
+    "cad"
+   ]
+  },
+  {
+   "id": "t2-mfg",
+   "tier": "2",
+   "domain": "manufacturing",
+   "prompt": "aluminium motor plate I can mill on a 3-axis machine with a 6 mm endmill",
+   "expected_object_classes": [
+    "motor_mount"
+   ],
+   "rubric": [
+    "Internal corner radius >= 3 mm",
+    "All features reachable in few setups",
+    "Pocket depth:width ratio reasonable",
+    "Material and thickness stated"
+   ],
+   "oresme_tools": [
+    "mfg",
+    "cad",
+    "dfm"
+   ]
+  },
+  {
+   "id": "t2-sys",
+   "tier": "2",
+   "domain": "system_integration",
+   "prompt": "battery powered soil moisture sensor that sends data over wifi and lasts a month",
+   "expected_object_classes": [
+    "plant_monitor"
+   ],
+   "rubric": [
+    "Battery capacity vs average current gives >= 30 days",
+    "Deep sleep duty cycle specified",
+    "Probe is corrosion-aware (capacitive)",
+    "Waterproof enclosure strategy"
+   ],
+   "oresme_tools": [
+    "power",
+    "circuit",
+    "calc",
+    "cad"
+   ]
+  },
+  {
+   "id": "t3-mech",
+   "tier": "3",
+   "domain": "mechanical",
+   "prompt": "standing desk frame, aluminium extrusion, supports 80 kg of monitors and a PC, about 140 cm wide, should not wobble",
+   "expected_object_classes": [
+    "monitor_stand",
+    "NEW:extrusion_frame"
+   ],
+   "rubric": [
+    "Profile and joint type chosen with rationale",
+    "Stated load carried at SF>=2",
+    "First mode above ~10 Hz so it does not wobble",
+    "Bill of materials with lengths and brackets",
+    "Fits 140 cm width"
+   ],
+   "oresme_tools": [
+    "frames",
+    "fea",
+    "modal_thermal",
+    "standard_parts",
+    "cad"
+   ]
+  },
+  {
+   "id": "t3-elec",
+   "tier": "3",
+   "domain": "electronics",
+   "prompt": "a small bench power supply: 0-12V adjustable, 1A, with a digital readout, in a printed case",
+   "expected_object_classes": [
+    "power_supply",
+    "enclosure",
+    "NEW:bench_psu"
+   ],
+   "rubric": [
+    "Regulation topology justified and simulated across 0-12 V",
+    "Current limit at 1 A actually works",
+    "Heat dissipation worst case computed and enclosure vented",
+    "Readout wiring and PCB produced",
+    "Case has controls and terminals placed sensibly"
+   ],
+   "oresme_tools": [
+    "circuit",
+    "spice",
+    "pcb",
+    "kicad",
+    "modal_thermal",
+    "cad",
+    "print3d"
+   ]
+  },
+  {
+   "id": "t3-print",
+   "tier": "3",
+   "domain": "3d_print",
+   "prompt": "a modular desk organizer with a phone dock, pen cups and a small drawer, printed in parts that snap together",
+   "expected_object_classes": [
+    "desk_organizer",
+    "phone_stand",
+    "NEW:snap_fit"
+   ],
+   "rubric": [
+    "Parts fit on a 220 mm bed",
+    "Drawer slides with specified clearance (>=0.3 mm)",
+    "Snap features sized for PLA/PETG strain",
+    "Print time and filament estimated from slicer",
+    "Assembly order feasible"
+   ],
+   "oresme_tools": [
+    "cad",
+    "assembly",
+    "print3d",
+    "slicer",
+    "fits"
+   ]
+  },
+  {
+   "id": "t3-robot",
+   "tier": "3",
+   "domain": "robotics_mechatronics",
+   "prompt": "two wheeled self balancing robot with an IMU, powered by 2S lipo, chassis printed",
+   "expected_object_classes": [
+    "rover_chassis",
+    "motor_driver",
+    "battery_pack",
+    "NEW:balancing_robot"
+   ],
+   "rubric": [
+    "Motor torque/speed margin from mass and lean angle",
+    "Battery runtime estimated",
+    "IMU placement near axle, rigid",
+    "Center of mass height justified",
+    "Driver current rating fits motor stall"
+   ],
+   "oresme_tools": [
+    "robot",
+    "actuators",
+    "power",
+    "circuit",
+    "cad",
+    "print3d"
+   ]
+  },
+  {
+   "id": "t3-mfg",
+   "tier": "3",
+   "domain": "manufacturing",
+   "prompt": "enclosure for an outdoor sensor made from folded 1.5 mm sheet aluminium with a gasketed lid and a cable gland",
+   "expected_object_classes": [
+    "NEW:sheet_metal_enclosure",
+    "enclosure"
+   ],
+   "rubric": [
+    "Constant 1.5 mm thickness and valid bend radii",
+    "Flat pattern with bend allowances",
+    "Gasket groove or flange sized for compression",
+    "Gland hole size and edge distance valid",
+    "Fasteners and corner relief specified"
+   ],
+   "oresme_tools": [
+    "mfg",
+    "cad",
+    "export",
+    "standard_parts"
+   ]
+  },
+  {
+   "id": "t3-sys",
+   "tier": "3",
+   "domain": "system_integration",
+   "prompt": "smart pet feeder: hopper, auger driven by a motor, load cell to weigh portions, wifi, printed body with a metal motor mount",
+   "expected_object_classes": [
+    "NEW:pet_feeder",
+    "motor_driver",
+    "bracket"
+   ],
+   "rubric": [
+    "Auger torque and speed sized with kibble load",
+    "Load cell range and amplifier chosen with resolution estimate",
+    "Motor driver, MCU and power supply specified",
+    "Body printable and food-safe material discussed",
+    "Interfaces between subsystems are consistent"
+   ],
+   "oresme_tools": [
+    "actuators",
+    "circuit",
+    "power",
+    "cad",
+    "print3d",
+    "mfg",
+    "assembly"
+   ]
+  },
+  {
+   "id": "t4-mech",
+   "tier": "4",
+   "domain": "mechanical",
+   "prompt": "design a compact two-stage planetary or spur gearbox, 20:1, for a 200 W brushless motor, with housing, bearings and shaft, and prove it survives",
+   "expected_object_classes": [
+    "gearbox",
+    "bearing_block",
+    "NEW:planetary_gearbox"
+   ],
+   "rubric": [
+    "Ratio exactly or within 1% of 20:1 by tooth counts",
+    "Gear tooth bending/contact check against 200 W torque",
+    "Bearings selected with life estimate",
+    "Housing stiffness/stress from FEA",
+    "Shaft fits and tolerances (ISO 286) specified",
+    "Assembly has no interference across the motion"
+   ],
+   "oresme_tools": [
+    "cad",
+    "parts",
+    "standard_parts",
+    "fea",
+    "fits",
+    "stackup",
+    "mechanism",
+    "assembly"
+   ]
+  },
+  {
+   "id": "t4-elec",
+   "tier": "4",
+   "domain": "electronics",
+   "prompt": "design a 2-channel audio amplifier board, 20 W per channel into 8 ohm, with volume control and protection, that I can send to a PCB fab",
+   "expected_object_classes": [
+    "audio_amp",
+    "power_supply"
+   ],
+   "rubric": [
+    "Output power at 8 ohm met in simulation with headroom",
+    "THD and bandwidth simulated",
+    "Short-circuit/DC offset protection present",
+    "Rails and heat dissipation computed with heatsink need",
+    "ERC/DRC clean and Gerbers produced",
+    "Thermal check of output devices"
+   ],
+   "oresme_tools": [
+    "circuit",
+    "spice",
+    "eseries",
+    "kicad",
+    "pcb",
+    "modal_thermal",
+    "calc"
+   ]
+  },
+  {
+   "id": "t4-print",
+   "tier": "4",
+   "domain": "3d_print",
+   "prompt": "a large print-in-place articulated desk lamp with a metal-free hinge system, printed on a 256 mm bed, with LEDs and a switch inside, and it must hold position at any angle",
+   "expected_object_classes": [
+    "desk_lamp",
+    "NEW:print_in_place_hinge"
+   ],
+   "rubric": [
+    "Hinge clearances satisfy print-in-place tolerance and actually separate",
+    "Friction/holding torque exceeds moment of lamp head",
+    "Parts fit on 256 mm bed in a good orientation",
+    "LED wiring paths and heat considered",
+    "Slicer result with no failing overhangs",
+    "Stability against tipping"
+   ],
+   "oresme_tools": [
+    "cad",
+    "assembly",
+    "mechanism",
+    "print3d",
+    "slicer",
+    "fea",
+    "fits",
+    "circuit"
+   ]
+  },
+  {
+   "id": "t4-robot",
+   "tier": "4",
+   "domain": "robotics_mechatronics",
+   "prompt": "a 4-DOF desktop robot arm with a gripper, reach 300 mm, payload 300 g, servo or stepper driven, with a controller board and a motion plan to pick and place",
+   "expected_object_classes": [
+    "robot_arm",
+    "gripper",
+    "motor_driver",
+    "NEW:motion_plan"
+   ],
+   "rubric": [
+    "Reach >= 300 mm verified from kinematics",
+    "Payload 300 g torque margin at worst pose for every joint",
+    "Link deflection and first mode checked",
+    "Controller, driver and power budget designed",
+    "Collision-free pick and place sweep",
+    "Gripper force sufficient to hold 300 g"
+   ],
+   "oresme_tools": [
+    "robot",
+    "actuators",
+    "mechanism",
+    "fea",
+    "modal_thermal",
+    "circuit",
+    "power",
+    "assembly",
+    "cad"
+   ]
+  },
+  {
+   "id": "t4-mfg",
+   "tier": "4",
+   "domain": "manufacturing",
+   "prompt": "production-ready CNC milled aluminium housing for a handheld sensor device, IP54, with threaded inserts, and a drawing package",
+   "expected_object_classes": [
+    "enclosure",
+    "NEW:cnc_housing",
+    "fasteners"
+   ],
+   "rubric": [
+    "Machinable on 3-axis in at most 3 setups with valid tool radii",
+    "Seal groove and IP54 strategy defined",
+    "Thread/insert holes sized to standard",
+    "Tolerances on mating features via ISO 286/stackup",
+    "Drawings/STEP/DXF exported",
+    "Mass and cost-driving features noted"
+   ],
+   "oresme_tools": [
+    "mfg",
+    "cad",
+    "dfm",
+    "fits",
+    "stackup",
+    "standard_parts",
+    "export",
+    "detail"
+   ]
+  },
+  {
+   "id": "t4-sys",
+   "tier": "4",
+   "domain": "system_integration",
+   "prompt": "autonomous plant-watering rover or station for a greenhouse: moisture sensing, pump, water tank, solar charging, enclosure, wifi, runs unattended for weeks, show me it works",
+   "expected_object_classes": [
+    "plant_monitor",
+    "power_supply",
+    "battery_pack",
+    "NEW:pump_system",
+    "enclosure"
+   ],
+   "rubric": [
+    "Energy budget closes: solar input vs average load across a dark week",
+    "Pump flow/head sized for tubing and tank",
+    "Sensor, MCU, pump driver and charger circuits simulated",
+    "Enclosure sealed with thermal check in sun",
+    "Subsystem interfaces consistent (voltage, connectors)",
+    "Verification evidence per subsystem rather than claims"
+   ],
+   "oresme_tools": [
+    "power",
+    "circuit",
+    "spice",
+    "pcb",
+    "cad",
+    "print3d",
+    "modal_thermal",
+    "assembly",
+    "calc"
+   ]
+  }
+ ]
+}

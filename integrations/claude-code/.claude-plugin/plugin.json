@@ -1,0 +1,12 @@
+{
+  "name": "oresme",
+  "displayName": "Oresme",
+  "version": "0.0.1",
+  "description": "Engineering harness: Claude designs, Oresme measures (CAD/FEA, electronics/PCB, 3D printing, robotics) and enforces the finish gate server-side",
+  "author": {
+    "name": "Oresme maintainers"
+  },
+  "repository": "https://github.com/atakanturg/oresme",
+  "license": "Apache-2.0",
+  "keywords": ["engineering", "cad", "fea", "electronics", "pcb", "3d-printing", "robotics", "mcp"]
+}

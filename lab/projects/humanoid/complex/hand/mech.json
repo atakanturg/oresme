@@ -1,0 +1,407 @@
+{
+ "joints": [
+  {
+   "name": "wrist_flex",
+   "type": "revolute",
+   "parent": "forearm_palmar",
+   "child": "carpus",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    -63.6
+   ],
+   "range": [
+    -50.0,
+    60.0
+   ]
+  },
+  {
+   "name": "wrist_dev",
+   "type": "revolute",
+   "parent": "carpus",
+   "child": "palm",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    -17.6
+   ],
+   "range": [
+    -25.0,
+    25.0
+   ]
+  },
+  {
+   "name": "index_mcp",
+   "type": "revolute",
+   "parent": "palm",
+   "child": "index_proximal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    27.0,
+    0.0,
+    83.0
+   ],
+   "range": [
+    0.0,
+    84.0
+   ]
+  },
+  {
+   "name": "index_pip",
+   "type": "revolute",
+   "parent": "index_proximal_phalanx",
+   "child": "index_middle_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    27.0,
+    0.0,
+    127.0
+   ],
+   "range": [
+    0.0,
+    92.0
+   ]
+  },
+  {
+   "name": "index_dip",
+   "type": "revolute",
+   "parent": "index_middle_phalanx",
+   "child": "index_distal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    27.0,
+    0.0,
+    153.0
+   ],
+   "range": [
+    0.0,
+    80.0
+   ]
+  },
+  {
+   "name": "middle_mcp",
+   "type": "revolute",
+   "parent": "palm",
+   "child": "middle_proximal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    9.0,
+    0.0,
+    88.0
+   ],
+   "range": [
+    0.0,
+    85.0
+   ]
+  },
+  {
+   "name": "middle_pip",
+   "type": "revolute",
+   "parent": "middle_proximal_phalanx",
+   "child": "middle_middle_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    9.0,
+    0.0,
+    135.0
+   ],
+   "range": [
+    0.0,
+    92.0
+   ]
+  },
+  {
+   "name": "middle_dip",
+   "type": "revolute",
+   "parent": "middle_middle_phalanx",
+   "child": "middle_distal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    9.0,
+    0.0,
+    163.0
+   ],
+   "range": [
+    0.0,
+    80.0
+   ]
+  },
+  {
+   "name": "ring_mcp",
+   "type": "revolute",
+   "parent": "palm",
+   "child": "ring_proximal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -9.0,
+    0.0,
+    83.0
+   ],
+   "range": [
+    0.0,
+    74.0
+   ]
+  },
+  {
+   "name": "ring_pip",
+   "type": "revolute",
+   "parent": "ring_proximal_phalanx",
+   "child": "ring_middle_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -9.0,
+    0.0,
+    126.0
+   ],
+   "range": [
+    0.0,
+    93.0
+   ]
+  },
+  {
+   "name": "ring_dip",
+   "type": "revolute",
+   "parent": "ring_middle_phalanx",
+   "child": "ring_distal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -9.0,
+    0.0,
+    152.0
+   ],
+   "range": [
+    0.0,
+    80.0
+   ]
+  },
+  {
+   "name": "pinky_mcp",
+   "type": "revolute",
+   "parent": "palm",
+   "child": "pinky_proximal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -27.0,
+    0.0,
+    75.0
+   ],
+   "range": [
+    0.0,
+    69.0
+   ]
+  },
+  {
+   "name": "pinky_pip",
+   "type": "revolute",
+   "parent": "pinky_proximal_phalanx",
+   "child": "pinky_middle_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -27.0,
+    0.0,
+    109.0
+   ],
+   "range": [
+    0.0,
+    95.0
+   ]
+  },
+  {
+   "name": "pinky_dip",
+   "type": "revolute",
+   "parent": "pinky_middle_phalanx",
+   "child": "pinky_distal_phalanx",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -27.0,
+    0.0,
+    129.0
+   ],
+   "range": [
+    0.0,
+    62.0
+   ]
+  },
+  {
+   "name": "thumb_cmc",
+   "type": "revolute",
+   "parent": "palm",
+   "child": "thumb_metacarpal",
+   "axis": [
+    0.8389498755164845,
+    -0.18142579952629215,
+    -0.5130767833737179
+   ],
+   "origin": [
+    51.5,
+    -5.0,
+    40.0
+   ],
+   "range": [
+    0.0,
+    60.0
+   ]
+  },
+  {
+   "name": "thumb_mcp",
+   "type": "revolute",
+   "parent": "thumb_metacarpal",
+   "child": "thumb_proximal_phalanx",
+   "axis": [
+    -0.060194186659820896,
+    -0.9928027853093123,
+    -0.10353400105489194
+   ],
+   "origin": [
+    70.46211362132523,
+    -9.550907269118056,
+    72.6148354286794
+   ],
+   "range": [
+    0.0,
+    60.0
+   ]
+  },
+  {
+   "name": "thumb_pip",
+   "type": "revolute",
+   "parent": "thumb_proximal_phalanx",
+   "child": "thumb_middle_phalanx",
+   "axis": [
+    -0.060194186659820896,
+    -0.9928027853093123,
+    -0.10353400105489194
+   ],
+   "origin": [
+    84.43419734230173,
+    -12.904207362152412,
+    96.64681942875896
+   ],
+   "range": [
+    0.0,
+    80.0
+   ]
+  },
+  {
+   "name": "thumb_dip",
+   "type": "revolute",
+   "parent": "thumb_middle_phalanx",
+   "child": "thumb_distal_phalanx",
+   "axis": [
+    -0.060194186659820896,
+    -0.9928027853093123,
+    -0.10353400105489194
+   ],
+   "origin": [
+    94.41425714299922,
+    -15.29942171431981,
+    113.81252228595864
+   ],
+   "range": [
+    0.0,
+    58.0
+   ]
+  }
+ ],
+ "drive": {
+  "joint": "middle_mcp"
+ },
+ "loops": [],
+ "rigid": {
+  "palm_pad": "palm",
+  "wrist_pin_flex": "carpus",
+  "wrist_pin_dev": "palm",
+  "forearm_dorsal": "forearm_palmar",
+  "servo_1": "forearm_palmar",
+  "spool_1": "forearm_palmar",
+  "servo_2": "forearm_palmar",
+  "spool_2": "forearm_palmar",
+  "servo_3": "forearm_palmar",
+  "spool_3": "forearm_palmar",
+  "servo_4": "forearm_palmar",
+  "spool_4": "forearm_palmar",
+  "servo_5": "forearm_palmar",
+  "spool_5": "forearm_palmar",
+  "servo_6": "forearm_palmar",
+  "spool_6": "forearm_palmar",
+  "index_pin_mcp": "index_proximal_phalanx",
+  "index_pin_pip": "index_middle_phalanx",
+  "index_pin_dip": "index_distal_phalanx",
+  "index_tip_pad": "index_distal_phalanx",
+  "middle_pin_mcp": "middle_proximal_phalanx",
+  "middle_pin_pip": "middle_middle_phalanx",
+  "middle_pin_dip": "middle_distal_phalanx",
+  "middle_tip_pad": "middle_distal_phalanx",
+  "ring_pin_mcp": "ring_proximal_phalanx",
+  "ring_pin_pip": "ring_middle_phalanx",
+  "ring_pin_dip": "ring_distal_phalanx",
+  "ring_tip_pad": "ring_distal_phalanx",
+  "pinky_pin_mcp": "pinky_proximal_phalanx",
+  "pinky_pin_pip": "pinky_middle_phalanx",
+  "pinky_pin_dip": "pinky_distal_phalanx",
+  "pinky_tip_pad": "pinky_distal_phalanx",
+  "thumb_pin_cmc": "thumb_metacarpal",
+  "thumb_pin_mcp": "thumb_proximal_phalanx",
+  "thumb_pin_pip": "thumb_middle_phalanx",
+  "thumb_pin_dip": "thumb_distal_phalanx",
+  "thumb_tip_pad": "thumb_distal_phalanx"
+ }
+}

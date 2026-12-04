@@ -1,0 +1,63 @@
+{
+ "id": "h6-tendon-hand",
+ "difficulty": "hard",
+ "discipline": "mechanical",
+ "prompt": "Tendon-driven 4-finger anthropomorphic hand: 3 phalanges per finger, 2 N fingertip force each, one servo per finger pair via a differential, tendon routing with pulleys, hand length 180 mm, printable in PETG without supports on critical bores.",
+ "playbook": {
+  "classes": [
+   "hand"
+  ],
+  "concept": true,
+  "refine": true
+ },
+ "acceptance": [
+  {
+   "id": "T1",
+   "text": "fingertip force >= 2 N",
+   "metric": "fingertip_force_n",
+   "comparator": ">=",
+   "target": 2
+  },
+  {
+   "id": "T2",
+   "text": "tendon path checks pass",
+   "metric": "tendon_check_fail",
+   "comparator": "==",
+   "target": 0
+  },
+  {
+   "id": "T3",
+   "text": "joint sweep interference 0",
+   "metric": "finger_sweep_interference_mm3",
+   "comparator": "<=",
+   "target": 1
+  },
+  {
+   "id": "T4",
+   "text": "hand length 180 +-10 mm",
+   "metric": "bbox_y_mm",
+   "comparator": "==",
+   "target": 180
+  },
+  {
+   "id": "T5",
+   "text": "phalanx stress SF >= 2",
+   "metric": "safety_factor@LC1",
+   "comparator": ">=",
+   "target": 2
+  }
+ ],
+ "required_artifacts": [
+  "concept(>=3 alternatives, hand-calc backed, rejection reasons)",
+  "backers for hand",
+  "weakest-link iteration"
+ ],
+ "failure_modes_targeted": [
+  "fused blob",
+  "unverified claim",
+  "stub detail",
+  "joint does not assemble",
+  "echoed measurement",
+  "passes gates but looks wrong"
+ ]
+}

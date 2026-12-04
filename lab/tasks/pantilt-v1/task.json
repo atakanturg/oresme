@@ -1,0 +1,362 @@
+{
+ "id": "pantilt-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference hand-authored by us around the same fixtures (feasibility only). CAVEATS: (1) the harness cannot analyse a multi-solid single-material assembly (separate bodies float), so per-part materials (PETG/PETG/PLA) are spec-fixed to get a bonded conformal mesh; (2) bonded modal needs touching/overlapping solids, which conflicts with a clearance-free moving joint, hence the spec-owned 30 mm3 interference allowance for a press-fit pivot; (3) fixtures (servos, camera) are NOT in the motion sweep or the modal mesh, so camera swing and servo/camera mass are unmodelled; (4) support-free print is not gated: the assembled compound is analysed as one mesh and closed pockets/overhangs make that unsatisfiable; only watertightness is gated; (5) pan axis is not swept (undeclared).",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 122589.3749,
+   "mass_g": 155.4422,
+   "com_x_mm": 1.0149,
+   "com_y_mm": 0.0,
+   "com_z_mm": 17.1232,
+   "inertia_xx_g_mm2": 109032.0747,
+   "inertia_yy_g_mm2": 125091.419,
+   "inertia_zz_g_mm2": 108667.8405,
+   "inertia_xy_g_mm2": -0.0,
+   "inertia_xz_g_mm2": -2968.229,
+   "inertia_yz_g_mm2": -0.0,
+   "bbox_x_mm": 69.7,
+   "bbox_y_mm": 64.0,
+   "bbox_z_mm": 85.0,
+   "solid_count": 3.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.406,
+   "hole_count": 2.0,
+   "min_hole_diameter_mm": 5.0,
+   "max_hole_diameter_mm": 48.0,
+   "pair_interference_mm3@base|pan_servo": 0.0,
+   "pair_gap_mm@base|pan_servo": 0.0,
+   "pair_interference_mm3@base|tilt_servo": 0.0,
+   "pair_gap_mm@base|tilt_servo": 20.15,
+   "pair_interference_mm3@base|camera": 0.0,
+   "pair_gap_mm@base|camera": 31.0,
+   "pair_interference_mm3@pan_bracket|pan_servo": 0.0,
+   "pair_gap_mm@pan_bracket|pan_servo": 0.0,
+   "pair_interference_mm3@pan_bracket|tilt_servo": 0.0,
+   "pair_gap_mm@pan_bracket|tilt_servo": 0.0,
+   "pair_interference_mm3@pan_bracket|camera": 0.0,
+   "pair_gap_mm@pan_bracket|camera": 0.5,
+   "pair_interference_mm3@tilt_cradle|pan_servo": 0.0,
+   "pair_gap_mm@tilt_cradle|pan_servo": 18.3,
+   "pair_interference_mm3@tilt_cradle|tilt_servo": 0.0,
+   "pair_gap_mm@tilt_cradle|tilt_servo": 0.0,
+   "pair_interference_mm3@tilt_cradle|camera": 0.0,
+   "pair_gap_mm@tilt_cradle|camera": 0.0,
+   "pair_interference_mm3@pan_servo|tilt_servo": 0.0,
+   "pair_gap_mm@pan_servo|tilt_servo": 27.0892,
+   "pair_interference_mm3@pan_servo|camera": 0.0,
+   "pair_gap_mm@pan_servo|camera": 21.3,
+   "pair_interference_mm3@tilt_servo|camera": 0.0,
+   "pair_gap_mm@tilt_servo|camera": 6.5,
+   "asm_interference_mm3": 677.6415,
+   "asm_min_gap_mm": 0.0,
+   "min_wall_thickness_mm": 0.4993,
+   "wall_thickness_p05_mm": 2.9999,
+   "overhang_area_mm2": 4434.4937,
+   "surface_area_mm2": 39178.4177,
+   "first_mode_hz@M1": 124.0299,
+   "modal_change_pct@M1": 0.0778,
+   "mesh_watertight": 1.0,
+   "degenerate_faces": 0.0,
+   "nonmanifold_edges": 0.0,
+   "open_edges": 0.0,
+   "body_count": 3.0,
+   "asmodeled_support_fraction": 0.1132,
+   "asmodeled_bed_contact_mm2": 4096.0,
+   "asmodeled_longest_bridge_mm": 59.9288,
+   "layer_load_alignment": 0.0,
+   "support_fraction": 0.0922,
+   "support_area_mm2": 3610.6802,
+   "support_volume_mm3": 27798.5112,
+   "longest_bridge_mm": 0.7955,
+   "bed_contact_area_mm2": 0.0,
+   "print_height_mm": 68.3121,
+   "min_feature_mm": 0.9999,
+   "min_gap_between_walls_mm": 0.1999,
+   "warp_risk": 0.15,
+   "printable_orientation_ok": 0.0,
+   "print_time_min_est": 298.2015,
+   "filament_g_est": 66.2143,
+   "motion_max_interference_mm3@MT": 24.1903,
+   "motion_min_gap_mm@MT": 0.0,
+   "achieved_range@MT": 90.0,
+   "motion_envelope_x_mm@MT": 44.8,
+   "motion_envelope_y_mm@MT": 39.598,
+   "motion_envelope_z_mm@MT": 39.598,
+   "tip_travel_mm@MT": 0.0,
+   "mech_anchor_error_mm@MT": 11.0,
+   "mech_pivot_error_mm@MT": 0.0,
+   "closure_feasible_fraction@MT": 1.0
+  },
+  "slack": "first mode x0.7, mass x1.25"
+ },
+ "reference": {
+  "id": "pantilt-ref",
+  "name": "hand-authored pan-tilt mount",
+  "urls": [],
+  "files": [
+   "pantilt/ref_pantilt.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a pan-tilt camera mount as ONE build123d Compound of exactly three printed solids labelled 'base', 'pan_bracket' and 'tilt_cradle'. The harness supplies three fixtures in your script (FIXTURES['pan_servo'], FIXTURES['tilt_servo'], FIXTURES['camera'], already positioned; do not include them in your result): two hobby servos (22.5 x 12 x 22.7 mm body, 32.5 mm mounting flange at 16-18.5 mm from the body bottom, 3 mm radius horn boss on the shaft, 3 mm high) and a camera block (35 x 26 x 22 mm, lens toward +Y). The pan servo stands upright at the origin (shaft up the world Z axis, body bottom z=0, flange z 16..18.5, horn boss top z=25.7). The tilt servo's shaft points along -X at y=0, z=58 and its horn boss tip is at x=24; the camera block is centred on the tilt axis (the line y=0, z=58 along X), x within +-17.5. 'base' carries the pan servo (its flange must rest on the base, the servo body in a pocket); 'pan_bracket' sits on the pan servo horn, rests on the base, and carries the tilt servo (flange resting on the bracket, body through a pocket) and a second pivot on the other side; 'tilt_cradle' holds the camera (seated against it) and is driven by the tilt servo horn (rest the cradle on the horn boss tip). Declare MECH with ONE revolute joint 'tilt' (parent pan_bracket, child tilt_cradle, axis along X through (0,0,58)); the pan axis is not declared (it is a manual check). The cradle must tilt -45..+45 deg (sweep the joint with mechanism_check MT over [-45,45]) without hitting the bracket or base; because the harness bonds touching solids into one mesh for the modal analysis, the printed parts that carry each other must touch or overlap slightly (a press-fit pivot stub of up to 30 mm3 overlap is within the sweep tolerance), while the print mesh must stay watertight. Materials are fixed by the spec: base and pan_bracket PETG, tilt_cradle PLA. With the base underside fixed, the first natural frequency must exceed the limit. Keep the footprint, height and mass within the limits.",
+  "material": "PETG",
+  "materials": {
+   "base": "PETG",
+   "pan_bracket": "PETG",
+   "tilt_cradle": "PLA"
+  },
+  "supports_allowed": true,
+  "frame_note": "Z up. The servos and camera are fixed in space; your parts are built around them. The base underside is the lowest face (fixed in modal case M1).",
+  "fixtures": [
+   {
+    "name": "pan_servo",
+    "step": "pan_servo.step",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "tilt_servo",
+    "step": "tilt_servo.step",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "camera",
+    "step": "camera.step",
+    "pos": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "modal_cases": [
+   {
+    "id": "M1",
+    "n_modes": 3,
+    "fixed": [
+     {
+      "axis": "z",
+      "side": "min",
+      "tol": 0.3
+     }
+    ],
+    "description": "base underside fixed"
+   }
+  ],
+  "motion_cases": [
+   {
+    "id": "MT",
+    "joint": "tilt",
+    "range": [
+     -45,
+     45
+    ],
+    "steps": 12,
+    "tol_mm3": 30.0,
+    "pivots": {
+     "tilt": [
+      0,
+      0,
+      58.0
+     ]
+    }
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "exactly three printed solids labelled base, pan_bracket, tilt_cradle",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 3.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "no overlap with the pan servo",
+    "metric": "pair_interference_mm3@base|pan_servo",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "no overlap of the bracket with the pan servo",
+    "metric": "pair_interference_mm3@pan_bracket|pan_servo",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "pan servo seated: base carries its flange (contact)",
+    "metric": "pair_gap_mm@base|pan_servo",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "pan bracket rests on the pan servo horn (contact)",
+    "metric": "pair_gap_mm@pan_bracket|pan_servo",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "no overlap with the tilt servo (bracket)",
+    "metric": "pair_interference_mm3@pan_bracket|tilt_servo",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "tilt servo seated: bracket carries its flange (contact)",
+    "metric": "pair_gap_mm@pan_bracket|tilt_servo",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "tilt cradle rests on the tilt servo horn (contact)",
+    "metric": "pair_gap_mm@tilt_cradle|tilt_servo",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "no overlap of the cradle with the tilt servo",
+    "metric": "pair_interference_mm3@tilt_cradle|tilt_servo",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "camera seated in the cradle (contact, no gap)",
+    "metric": "pair_gap_mm@tilt_cradle|camera",
+    "comparator": "<=",
+    "target": 0.1,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "no overlap of the cradle with the camera",
+    "metric": "pair_interference_mm3@tilt_cradle|camera",
+    "comparator": "<=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R13",
+    "text": "tilt joint turns -45..+45 deg (90 deg of travel from -45) with no part interference (<= 30 mm3 press-fit allowance)",
+    "metric": "achieved_range@MT",
+    "comparator": ">=",
+    "target": 90.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R14",
+    "text": "no interference at any step of the tilt sweep",
+    "metric": "motion_max_interference_mm3@MT",
+    "comparator": "<=",
+    "target": 30.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R15",
+    "text": "tilt pivot axis through the specified point (0,0,58)",
+    "metric": "mech_pivot_error_mm@MT",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R16",
+    "text": "joint axis passes near the cradle geometry",
+    "metric": "mech_anchor_error_mm@MT",
+    "comparator": "<=",
+    "target": 12.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R17",
+    "text": "first natural frequency with the base fixed at least (Hz)",
+    "metric": "first_mode_hz@M1",
+    "comparator": ">=",
+    "target": 86.821,
+    "tolerance": 0
+   },
+   {
+    "id": "R18",
+    "text": "modal solution converged between meshes: change <= 5 %",
+    "metric": "modal_change_pct@M1",
+    "comparator": "<=",
+    "target": 5.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R19",
+    "text": "watertight printable mesh",
+    "metric": "mesh_watertight",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R20",
+    "text": "overall footprint X <= 90 mm",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 90.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R21",
+    "text": "overall footprint Y <= 70 mm",
+    "metric": "bbox_y_mm",
+    "comparator": "<=",
+    "target": 70.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R22",
+    "text": "overall height <= 95 mm",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 95.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R23",
+    "text": "total printed mass at most (g)",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 194.303,
+    "tolerance": 0
+   }
+  ]
+ }
+}

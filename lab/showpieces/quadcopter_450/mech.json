@@ -1,0 +1,120 @@
+{
+ "joints": [
+  {
+   "name": "rotor_1",
+   "type": "revolute",
+   "parent": "world",
+   "child": "propeller_1",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    159.0990257669732,
+    159.09902576697317,
+    0.0
+   ],
+   "range": [
+    -3600.0,
+    3600.0
+   ]
+  },
+  {
+   "name": "rotor_2",
+   "type": "gear",
+   "parent": "world",
+   "child": "propeller_2",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -159.09902576697317,
+    159.0990257669732,
+    0.0
+   ],
+   "ratio": 1.0,
+   "of": "rotor_1"
+  },
+  {
+   "name": "rotor_3",
+   "type": "belt",
+   "parent": "world",
+   "child": "propeller_3",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -159.09902576697323,
+    -159.09902576697317,
+    0.0
+   ],
+   "ratio": 1.0,
+   "of": "rotor_1"
+  },
+  {
+   "name": "rotor_4",
+   "type": "gear",
+   "parent": "world",
+   "child": "propeller_4",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    159.09902576697314,
+    -159.09902576697323,
+    0.0
+   ],
+   "ratio": 1.0,
+   "of": "rotor_1"
+  }
+ ],
+ "drive": {
+  "joint": "rotor_1"
+ },
+ "loops": [],
+ "rigid": {
+  "prop_adapter_1": "propeller_1",
+  "prop_nut_1": "propeller_1",
+  "motor_1_bell": "propeller_1",
+  "motor_1_magnets": "propeller_1",
+  "motor_1_shaft": "propeller_1",
+  "prop_screw_1_1": "propeller_1",
+  "prop_screw_1_2": "propeller_1",
+  "prop_screw_1_3": "propeller_1",
+  "prop_screw_1_4": "propeller_1",
+  "prop_adapter_2": "propeller_2",
+  "prop_nut_2": "propeller_2",
+  "motor_2_bell": "propeller_2",
+  "motor_2_magnets": "propeller_2",
+  "motor_2_shaft": "propeller_2",
+  "prop_screw_2_1": "propeller_2",
+  "prop_screw_2_2": "propeller_2",
+  "prop_screw_2_3": "propeller_2",
+  "prop_screw_2_4": "propeller_2",
+  "prop_adapter_3": "propeller_3",
+  "prop_nut_3": "propeller_3",
+  "motor_3_bell": "propeller_3",
+  "motor_3_magnets": "propeller_3",
+  "motor_3_shaft": "propeller_3",
+  "prop_screw_3_1": "propeller_3",
+  "prop_screw_3_2": "propeller_3",
+  "prop_screw_3_3": "propeller_3",
+  "prop_screw_3_4": "propeller_3",
+  "prop_adapter_4": "propeller_4",
+  "prop_nut_4": "propeller_4",
+  "motor_4_bell": "propeller_4",
+  "motor_4_magnets": "propeller_4",
+  "motor_4_shaft": "propeller_4",
+  "prop_screw_4_1": "propeller_4",
+  "prop_screw_4_2": "propeller_4",
+  "prop_screw_4_3": "propeller_4",
+  "prop_screw_4_4": "propeller_4"
+ }
+}

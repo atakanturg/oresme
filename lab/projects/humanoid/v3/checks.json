@@ -1,0 +1,287 @@
+{
+ "neutral": [],
+ "sweeps": [
+  {
+   "joint": "left_hip_roll",
+   "deg": -12.5,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_roll",
+   "deg": 17.5,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_roll",
+   "deg": -6.25,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_roll",
+   "deg": 8.75,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_pitch",
+   "deg": -100.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_pitch",
+   "deg": 25.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_pitch",
+   "deg": -50.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_hip_pitch",
+   "deg": 12.5,
+   "new_hits": []
+  },
+  {
+   "joint": "left_knee",
+   "deg": 80.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_knee",
+   "deg": 40.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_pitch",
+   "deg": -40.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_pitch",
+   "deg": 40.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_pitch",
+   "deg": -20.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_pitch",
+   "deg": 20.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_roll",
+   "deg": -20.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_roll",
+   "deg": 7.5,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_roll",
+   "deg": -10.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_ankle_roll",
+   "deg": 3.75,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_roll",
+   "deg": -10.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_roll",
+   "deg": 35.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_roll",
+   "deg": -5.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_roll",
+   "deg": 17.5,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_pitch",
+   "deg": -60.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_pitch",
+   "deg": 10.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_pitch",
+   "deg": -30.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_shoulder_pitch",
+   "deg": 5.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_elbow",
+   "deg": 95.0,
+   "new_hits": []
+  },
+  {
+   "joint": "left_elbow",
+   "deg": 47.5,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_yaw",
+   "deg": -80.0,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_yaw",
+   "deg": 80.0,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_yaw",
+   "deg": -40.0,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_yaw",
+   "deg": 40.0,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_pitch",
+   "deg": -25.0,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_pitch",
+   "deg": 25.0,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_pitch",
+   "deg": -12.5,
+   "new_hits": []
+  },
+  {
+   "joint": "neck_pitch",
+   "deg": 12.5,
+   "new_hits": []
+  }
+ ],
+ "measured_limits": {
+  "left_hip_roll": {
+   "nominal": [
+    -25,
+    35
+   ],
+   "measured": [
+    -12.5,
+    17.5
+   ]
+  },
+  "left_hip_pitch": {
+   "nominal": [
+    -100,
+    40
+   ],
+   "measured": [
+    -100.0,
+    25.0
+   ]
+  },
+  "left_knee": {
+   "nominal": [
+    0,
+    100
+   ],
+   "measured": [
+    0.0,
+    80.0
+   ]
+  },
+  "left_ankle_pitch": {
+   "nominal": [
+    -40,
+    40
+   ],
+   "measured": [
+    -40.0,
+    40.0
+   ]
+  },
+  "left_ankle_roll": {
+   "nominal": [
+    -20,
+    20
+   ],
+   "measured": [
+    -20.0,
+    7.5
+   ]
+  },
+  "left_shoulder_roll": {
+   "nominal": [
+    -10,
+    90
+   ],
+   "measured": [
+    -10.0,
+    35.0
+   ]
+  },
+  "left_shoulder_pitch": {
+   "nominal": [
+    -60,
+    120
+   ],
+   "measured": [
+    -60.0,
+    10.0
+   ]
+  },
+  "left_elbow": {
+   "nominal": [
+    0,
+    120
+   ],
+   "measured": [
+    0.0,
+    95.0
+   ]
+  },
+  "neck_yaw": {
+   "nominal": [
+    -80,
+    80
+   ],
+   "measured": [
+    -80.0,
+    80.0
+   ]
+  },
+  "neck_pitch": {
+   "nominal": [
+    -25,
+    25
+   ],
+   "measured": [
+    -25.0,
+    25.0
+   ]
+  }
+ }
+}

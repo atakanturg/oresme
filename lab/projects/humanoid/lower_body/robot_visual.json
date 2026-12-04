@@ -1,0 +1,312 @@
+{
+  "name": "oresme_humanoid_biped_lower_body",
+  "units": {
+    "length": "mm",
+    "revolute_position": "deg",
+    "mass": "g"
+  },
+  "links": [
+    {
+      "name": "pelvis",
+      "solid": 0
+    },
+    {
+      "name": "left_hip_yaw",
+      "solid": 1
+    },
+    {
+      "name": "left_hip_roll",
+      "solid": 2
+    },
+    {
+      "name": "left_thigh",
+      "solid": 3
+    },
+    {
+      "name": "left_shin",
+      "solid": 4
+    },
+    {
+      "name": "left_ankle_pitch",
+      "solid": 5
+    },
+    {
+      "name": "left_foot",
+      "solid": 6
+    },
+    {
+      "name": "right_hip_yaw",
+      "solid": 7
+    },
+    {
+      "name": "right_hip_roll",
+      "solid": 8
+    },
+    {
+      "name": "right_thigh",
+      "solid": 9
+    },
+    {
+      "name": "right_shin",
+      "solid": 10
+    },
+    {
+      "name": "right_ankle_pitch",
+      "solid": 11
+    },
+    {
+      "name": "right_foot",
+      "solid": 12
+    }
+  ],
+  "joints": [
+    {
+      "name": "left_hip_yaw",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "left_hip_yaw",
+      "origin_xyz_mm": [
+        0,
+        55,
+        -15
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "lower": -45,
+      "upper": 45,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "left_hip_roll",
+      "type": "revolute",
+      "parent": "left_hip_yaw",
+      "child": "left_hip_roll",
+      "origin_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "lower": -30,
+      "upper": 30,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "left_hip_pitch",
+      "type": "revolute",
+      "parent": "left_hip_roll",
+      "child": "left_thigh",
+      "origin_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -60,
+      "upper": 100,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "left_knee_pitch",
+      "type": "revolute",
+      "parent": "left_thigh",
+      "child": "left_shin",
+      "origin_xyz_mm": [
+        0,
+        0,
+        -190
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": 0,
+      "upper": 125,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "left_ankle_pitch",
+      "type": "revolute",
+      "parent": "left_shin",
+      "child": "left_ankle_pitch",
+      "origin_xyz_mm": [
+        0,
+        0,
+        -185
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -50,
+      "upper": 45,
+      "velocity": 35,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "left_ankle_roll",
+      "type": "revolute",
+      "parent": "left_ankle_pitch",
+      "child": "left_foot",
+      "origin_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "lower": -25,
+      "upper": 25,
+      "velocity": 35,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "right_hip_yaw",
+      "type": "revolute",
+      "parent": "pelvis",
+      "child": "right_hip_yaw",
+      "origin_xyz_mm": [
+        0,
+        -55,
+        -15
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "lower": -45,
+      "upper": 45,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "right_hip_roll",
+      "type": "revolute",
+      "parent": "right_hip_yaw",
+      "child": "right_hip_roll",
+      "origin_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "lower": -30,
+      "upper": 30,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "right_hip_pitch",
+      "type": "revolute",
+      "parent": "right_hip_roll",
+      "child": "right_thigh",
+      "origin_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -60,
+      "upper": 100,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "right_knee_pitch",
+      "type": "revolute",
+      "parent": "right_thigh",
+      "child": "right_shin",
+      "origin_xyz_mm": [
+        0,
+        0,
+        -190
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": 0,
+      "upper": 125,
+      "velocity": 40,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "right_ankle_pitch",
+      "type": "revolute",
+      "parent": "right_shin",
+      "child": "right_ankle_pitch",
+      "origin_xyz_mm": [
+        0,
+        0,
+        -185
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "lower": -50,
+      "upper": 45,
+      "velocity": 35,
+      "torque_max_nm": 3.0
+    },
+    {
+      "name": "right_ankle_roll",
+      "type": "revolute",
+      "parent": "right_ankle_pitch",
+      "child": "right_foot",
+      "origin_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "lower": -25,
+      "upper": 25,
+      "velocity": 35,
+      "torque_max_nm": 3.0
+    }
+  ],
+  "tip": {
+    "link": "right_foot",
+    "xyz_mm": [
+      95,
+      0,
+      -10
+    ]
+  }
+}

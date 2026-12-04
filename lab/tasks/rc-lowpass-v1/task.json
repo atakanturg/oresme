@@ -1,0 +1,114 @@
+{
+ "id": "rc-lowpass-v1",
+ "discipline": "electronics",
+ "version": 1,
+ "contamination_risk": "high",
+ "fairness_note": "Reference is a textbook design whose component values come from standard design formulas; its spec was verified by simulation. It is NOT a manufacturer-published component set (the source app notes were not read in full).",
+ "derivation": {
+  "published_spec": {
+   "f3dB_hz": 1000.0,
+   "gain_at_10kHz_db": -20.04
+  },
+  "reference_measured": {
+   "f3dB_hz": 1000.0006445646077,
+   "gain_at_10kHz_db": -20.04321681185017
+  },
+  "source_url": "https://en.wikipedia.org/wiki/Low-pass_filter#Simple_infinite_impulse_response_filter",
+  "source_note": "Horowitz & Hill, The Art of Electronics 3rd ed., Sec 1.7 (RC filters): f3dB=1/(2*pi*R*C)"
+ },
+ "reference": {
+  "id": "circuit-C1",
+  "name": "First-order RC low-pass, fc=1 kHz",
+  "urls": [
+   "https://en.wikipedia.org/wiki/Low-pass_filter#Simple_infinite_impulse_response_filter"
+  ],
+  "files": [
+   "circuits/C1.dut.json"
+  ]
+ },
+ "spec": {
+  "objective": "Design a passive first-order low-pass filter from IN to OUT: -3 dB corner at 1 kHz (within 5%), unity gain at low frequency, at least 19 dB attenuation at 10 kHz. No active parts.",
+  "discipline": "electronics",
+  "material": "PLA",
+  "frame_note": "Interface nets (fixed by the fixture): IN (stimulus), OUT (measured), GND, VP (+5 V), VN (-5 V). Name your own internal nets freely. Pin numbers, not names.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "corner 1 kHz +/-5%",
+    "metric": "ac:OUT:f3db_hz",
+    "comparator": "==",
+    "target": 1000,
+    "tolerance": 50
+   },
+   {
+    "id": "R2",
+    "text": "low-frequency gain within 0.5 dB of 0 dB",
+    "metric": "ac:OUT:dc_gain_db",
+    "comparator": ">=",
+    "target": -0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "at least 19 dB down at 10 kHz",
+    "metric": "ac:OUT:gain_db@10000",
+    "comparator": "<=",
+    "target": -19,
+    "tolerance": 0
+   }
+  ],
+  "sim": {
+   "fixture": {
+    "parts": [
+     {
+      "ref": "V1",
+      "lib": "Simulation_SPICE:VDC",
+      "value": "AC 1",
+      "_pins": {
+       "1": [
+        "1",
+        "",
+        "passive",
+        0.0,
+        5.08,
+        270.0
+       ],
+       "2": [
+        "2",
+        "",
+        "passive",
+        0.0,
+        -5.08,
+        90.0
+       ]
+      }
+     }
+    ],
+    "nets": {
+     "IN": [
+      "V1.1"
+     ],
+     "GND": [
+      "V1.2"
+     ]
+    },
+    "power_flags": [
+     "GND",
+     "IN"
+    ]
+   },
+   "analysis": [
+    ".ac dec 100 1 1meg"
+   ],
+   "probes": {
+    "ac": [
+     "OUT"
+    ],
+    "gains_at_hz": [
+     10000
+    ],
+    "ac_in": "IN"
+   }
+  }
+ }
+}

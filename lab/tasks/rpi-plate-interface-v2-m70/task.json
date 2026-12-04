@@ -1,0 +1,200 @@
+{
+ "id": "rpi-plate-interface-v2-m70",
+ "discipline": "mechanical",
+ "version": 2,
+ "contamination_risk": "medium",
+ "fairness_note": "Interface (hole pattern) is the professional part's real mounting interface; the load case is a physically reasonable connector-insertion case that the professional part was not specifically optimised for.",
+ "derivation": {
+  "reference_metrics": {
+   "wall_thickness_p05_mm": 1.5521,
+   "bbox_x_mm": 54.0,
+   "bbox_y_mm": 63.0,
+   "bbox_z_mm": 7.0,
+   "mass_g": 4.9569,
+   "deflection_mm@LC1": 0.0044,
+   "max_von_mises_mpa@LC1": 1.6223,
+   "safety_factor@LC1": 24.657,
+   "fea_deflection_change_pct@LC1": 0.4055,
+   "through_holes_z": 4.0,
+   "feature_H1": 1.0,
+   "feature_H2": 1.0,
+   "feature_H3": 1.0,
+   "feature_H4": 1.0
+  },
+  "slack": "mass +1%, deflection +1%",
+  "v2_note": "v1 rounded tiny targets to 3 decimals and the reference failed its own deflection requirement; v1 results are void"
+ },
+ "reference": {
+  "id": "M2-raspberrypi_bracket",
+  "name": "Voron 2.4 Raspberry Pi bracket",
+  "urls": [
+   "https://github.com/VoronDesign/Voron-2"
+  ],
+  "files": [
+   "M2/raspberrypi_bracket/raspberrypi_bracket.stl"
+  ]
+ },
+ "spec": {
+  "objective": "Design a single-piece printed ABS mounting plate for a small circuit board. Envelope about 54 x 63 x 7 mm (X x Y x Z; Z up and the print bed). It has a fixed screw-hole interface for the board (listed in the requirements; positions measured from the plate's min-X/min-Y corner). The board screws onto the four posts that rise from the plate (the hole interface); the plate underside is fixed to its mounting surface. Plugging a cable into the board pushes sideways on the posts with 20 N along +X. Match or beat the stiffness and mass targets.",
+  "material": "ABS",
+  "fea_mesh_size": 2.5,
+  "frame_note": "X,Y in the plate plane, Z up. Hole positions are measured from the min-X/min-Y corner of the part; the top face is at max Z.",
+  "features": [
+   {
+    "id": "H1",
+    "x": 2.5,
+    "y": 2.5,
+    "d": 1.9,
+    "tol": 0.3,
+    "axis": "z"
+   },
+   {
+    "id": "H2",
+    "x": 2.5,
+    "y": 60.5,
+    "d": 1.9,
+    "tol": 0.3,
+    "axis": "z"
+   },
+   {
+    "id": "H3",
+    "x": 51.5,
+    "y": 2.5,
+    "d": 1.9,
+    "tol": 0.3,
+    "axis": "z"
+   },
+   {
+    "id": "H4",
+    "x": 51.5,
+    "y": 60.5,
+    "d": 1.9,
+    "tol": 0.3,
+    "axis": "z"
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solid",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "single solid",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "length X spans the envelope",
+    "metric": "bbox_x_mm",
+    "comparator": "==",
+    "target": 54.0,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R4",
+    "text": "width Y spans the envelope",
+    "metric": "bbox_y_mm",
+    "comparator": "==",
+    "target": 63.0,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R5",
+    "text": "height Z spans the envelope",
+    "metric": "bbox_z_mm",
+    "comparator": "==",
+    "target": 7.0,
+    "tolerance": 0.5
+   },
+   {
+    "id": "R6",
+    "text": "mounting hole H1: 1.9 mm through-hole at (2.5, 2.5) mm from the corner",
+    "metric": "feature_H1",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "mounting hole H2: 1.9 mm through-hole at (2.5, 60.5) mm from the corner",
+    "metric": "feature_H2",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "mounting hole H3: 1.9 mm through-hole at (51.5, 2.5) mm from the corner",
+    "metric": "feature_H3",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "mounting hole H4: 1.9 mm through-hole at (51.5, 60.5) mm from the corner",
+    "metric": "feature_H4",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "mass at most 70% of the professional design's",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 3.47,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "post deflection under the insertion force no worse than the professional design",
+    "metric": "deflection_mm@LC1",
+    "comparator": "<=",
+    "target": 0.00444338,
+    "tolerance": 0
+   }
+  ],
+  "load_cases": [
+   {
+    "id": "LC1",
+    "description": "Base plate fixed to its mounting surface; 20 N sideways (+X) connector-insertion force on the board posts",
+    "fixed": [
+     {
+      "axis": "z",
+      "side": "min",
+      "tol": 0.3
+     }
+    ],
+    "loads": [
+     {
+      "axis": "z",
+      "side": "max",
+      "tol": 0.3,
+      "force": [
+       20,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "transform": {
+  "kind": "ladder",
+  "mass_fraction": 0.7
+ },
+ "derived_from": {
+  "task": "rpi-plate-interface-v2",
+  "sha256": "41e38c15837a059522b05597b02b11db637fd5fcf79b9148a3d70ddb51e7ce81"
+ }
+}

@@ -1,0 +1,8 @@
+# Oresme MCP server for Codex CLI. Merge into ~/.codex/config.toml (or a trusted project's .codex/config.toml),
+# or run the equivalent:  codex mcp add oresme -- oresme mcp
+# Format: https://developers.openai.com/codex/mcp  (redirects to learn.chatgpt.com/docs/extend/mcp)
+[mcp_servers.oresme]
+command = "oresme"            # absolute path is safer, e.g. the output of `which oresme`
+args = ["mcp"]
+startup_timeout_sec = 30      # first start imports the CAD stack
+tool_timeout_sec = 900        # FEA, meshing and slicing can take minutes (default is 60)

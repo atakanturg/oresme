@@ -1,0 +1,117 @@
+{
+ "id": "C1",
+ "title": "First-order RC low-pass, fc=1 kHz",
+ "source_url": "https://en.wikipedia.org/wiki/Low-pass_filter#Simple_infinite_impulse_response_filter",
+ "source_note": "Horowitz & Hill, The Art of Electronics 3rd ed., Sec 1.7 (RC filters): f3dB=1/(2*pi*R*C)",
+ "published_spec": {
+  "f3dB_hz": 1000.0,
+  "gain_at_10kHz_db": -20.04
+ },
+ "circuit": {
+  "parts": [
+   {
+    "ref": "V1",
+    "lib": "Simulation_SPICE:VDC",
+    "value": "AC 1",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      5.08,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -5.08,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "R1",
+    "lib": "Device:R",
+    "value": "1k",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   },
+   {
+    "ref": "C1",
+    "lib": "Device:C",
+    "value": "159.155n",
+    "_pins": {
+     "1": [
+      "1",
+      "",
+      "passive",
+      0.0,
+      3.81,
+      270.0
+     ],
+     "2": [
+      "2",
+      "",
+      "passive",
+      0.0,
+      -3.81,
+      90.0
+     ]
+    }
+   }
+  ],
+  "nets": {
+   "IN": [
+    "V1.1",
+    "R1.1"
+   ],
+   "OUT": [
+    "R1.2",
+    "C1.1"
+   ],
+   "GND": [
+    "V1.2",
+    "C1.2"
+   ]
+  },
+  "power_flags": [
+   "GND",
+   "IN"
+  ]
+ },
+ "analysis": [
+  ".ac dec 100 1 1meg"
+ ],
+ "probes": {
+  "ac": [
+   "OUT"
+  ],
+  "gains_at_hz": [
+   10000
+  ]
+ },
+ "measured": {
+  "f3dB_hz": 1000.0006445646077,
+  "gain_at_10kHz_db": -20.04321681185017
+ },
+ "contamination_risk": "high"
+}

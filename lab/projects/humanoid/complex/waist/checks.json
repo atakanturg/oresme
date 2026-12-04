@@ -1,0 +1,158 @@
+{
+ "name": "waist",
+ "parts": 35,
+ "valid": true,
+ "mass_g": 1632.9,
+ "com_mm": [
+  -0.3,
+  2.6,
+  45.5
+ ],
+ "bbox_mm": [
+  118.0,
+  168.1,
+  219.2
+ ],
+ "build_s": 2.0,
+ "largest_parts_bbox": [
+  [
+   "pelvis_base",
+   [
+    112.0,
+    168.1,
+    40.0
+   ],
+   116.8
+  ],
+  [
+   "torso_mount",
+   [
+    96.0,
+    130.0,
+    47.6
+   ],
+   91.7
+  ],
+  [
+   "pitch_cradle",
+   [
+    78.0,
+    49.5,
+    120.6
+   ],
+   183.2
+  ],
+  [
+   "waist_outer_race",
+   [
+    118.0,
+    118.0,
+    14.0
+   ],
+   55.1
+  ],
+  [
+   "yaw_turntable",
+   [
+    104.0,
+    104.0,
+    75.6
+   ],
+   180.2
+  ],
+  [
+   "waist_pin_pitch",
+   [
+    8.0,
+    83.4,
+    8.0
+   ],
+   4.2
+  ]
+ ],
+ "printed_pla_solid_g": 709.2,
+ "detail": {
+  "detail_score": 82.85,
+  "detail_distinct_parts": 11.0,
+  "detail_face_count": 278.0,
+  "detail_round_chamfer_faces": 45.0,
+  "detail_round_chamfer_ratio": 0.1619,
+  "detail_curved_face_ratio": 0.5108,
+  "detail_hole_count": 0.0,
+  "detail_material_count": 3.0,
+  "detail_slab_count": 0.0,
+  "detail_slab_fraction": 0.0,
+  "detail_near_slab_count": 24.0,
+  "detail_bbox_fill_mean": 0.5217
+ },
+ "joint_metrics": {
+  "assembly_connected_components": 1.0,
+  "joint_count": 3.0,
+  "joint_pin_engaged": 2.0,
+  "joint_pin_missing": 1.0,
+  "fused_joint_count": 0.0,
+  "joint_clearance_min_mm": 0.2,
+  "joint_clearance_max_mm": 0.3
+ },
+ "joint_metrics_s": 12.8,
+ "rest_interference_pairs": [],
+ "rest_interference_s": 1.0,
+ "poses": {
+  "neutral": {
+   "q": {},
+   "interference": []
+  },
+  "bow_30": {
+   "q": {
+    "waist_pitch": 30
+   },
+   "interference": []
+  },
+  "lean_back_20": {
+   "q": {
+    "waist_pitch": -20
+   },
+   "interference": []
+  },
+  "twist_50": {
+   "q": {
+    "waist_yaw": 50
+   },
+   "interference": []
+  },
+  "side_bend_20": {
+   "q": {
+    "waist_roll": 20
+   },
+   "interference": []
+  },
+  "combined": {
+   "q": {
+    "waist_yaw": 40,
+    "waist_pitch": 25,
+    "waist_roll": -15
+   },
+   "interference": []
+  }
+ },
+ "sweeps": {
+  "waist_yaw": [],
+  "waist_pitch": [],
+  "waist_roll": []
+ },
+ "bed_oversize_parts": [],
+ "extra": {
+  "constants": {
+   "ZP": 66.0,
+   "ZR": 146.6,
+   "ring_od": 118,
+   "ring_bore": 62,
+   "balls": 24,
+   "ball_d": 6.0,
+   "cable_bore_mm": [
+    62,
+    30
+   ]
+  }
+ }
+}

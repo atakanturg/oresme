@@ -1,0 +1,57 @@
+{
+  "profile": "jerk-limited S-curve, stop at every waypoint",
+  "samples": 327,
+  "duration_s": 6.447936028389132,
+  "joint_order": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee_pitch",
+    "left_ankle_pitch",
+    "left_ankle_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee_pitch",
+    "right_ankle_pitch",
+    "right_ankle_roll"
+  ],
+  "sample_period_s_nominal": 0.01984848484848485,
+  "max_velocity_deg_s": {
+    "left_hip_yaw": 0.0,
+    "left_hip_roll": 0.0,
+    "left_hip_pitch": 13.443208446128235,
+    "left_knee_pitch": 24.0,
+    "left_ankle_pitch": 12.631578947368421,
+    "left_ankle_roll": 0.0,
+    "right_hip_yaw": 0.0,
+    "right_hip_roll": 0.0,
+    "right_hip_pitch": 5.052631578947368,
+    "right_knee_pitch": 11.522750096681344,
+    "right_ankle_pitch": 4.421052631578947,
+    "right_ankle_roll": 0.0
+  },
+  "max_acceleration_deg_s2": {
+    "left_hip_yaw": 0.0,
+    "left_hip_roll": 0.0,
+    "left_hip_pitch": 42.0,
+    "left_knee_pitch": 60.0,
+    "left_ankle_pitch": 31.578947368421055,
+    "left_ankle_roll": 0.0,
+    "right_hip_yaw": 0.0,
+    "right_hip_roll": 0.0,
+    "right_hip_pitch": 12.631578947368421,
+    "right_knee_pitch": 36.0,
+    "right_ankle_pitch": 11.052631578947368,
+    "right_ankle_roll": 0.0
+  },
+  "outputs": [
+    "joint_trajectory.csv",
+    "ros2_joint_trajectory.yaml"
+  ],
+  "collision_check": {
+    "verdict": "not_run",
+    "reason": "no --step supplied"
+  },
+  "note": "Trajectory is an offline command reference. Collision checking is only the sampled rigid-CAD path check when --step is supplied; no feedback, watchdog, torque/current limit, or hardware validation is included."
+}

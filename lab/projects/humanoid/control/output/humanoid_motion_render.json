@@ -1,0 +1,14 @@
+{
+  "frames": 24,
+  "duration_s": 5.91746,
+  "step_solids": 6,
+  "joint_order": [
+    "shoulder_yaw",
+    "shoulder_pitch",
+    "elbow_pitch",
+    "wrist_pitch"
+  ],
+  "gif": "lab/projects/humanoid/control/output/humanoid_motion.gif",
+  "contact_sheet": "lab/projects/humanoid/control/output/humanoid_motion_contact.png",
+  "note": "Rigid-link rendering of an offline trajectory; no physics, collision verdict, or hardware control is implied."
+}

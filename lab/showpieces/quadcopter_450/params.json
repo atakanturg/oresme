@@ -1,0 +1,17 @@
+{
+ "diagonal_motor_to_motor_mm": 450,
+ "prop_diameter_mm": 254,
+ "prop_pitch_deg": 10,
+ "plate_spacing_mm": 53,
+ "battery_mm": [
+  90,
+  34,
+  26
+ ],
+ "motor": {
+  "Rb": 14,
+  "hs": 8,
+  "shaft_d": 3,
+  "bearing": "623"
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "_note": "Numbers read via web search on 2026-10-30 (search snippets of manufacturer pages and retailer listings; the ROBOTIS e-manual pages themselves failed WebFetch with an expired TLS certificate, so they were NOT read directly). rated_torque_nm for the Dynamixel parts is an ASSUMED continuous figure (~1/3 of stall; the datasheets give stall only and ROBOTIS states stall is not a continuous rating). Reflected rotor inertia (armature) is not published for any of these and is an assumption in the simulation.",
+  "actuators": [
+    {"id": "XL430-W250", "name": "ROBOTIS Dynamixel XL430-W250-T", "voltage_v": 12, "stall_torque_nm": 1.5, "rated_torque_nm": 0.5, "no_load_rpm": 61, "mass_kg": 0.0572, "stall_current_a": null,
+     "dims_mm": [28.5, 34.0, 46.5], "gear_ratio": 258.5, "assumed_fields": ["rated_torque_nm", "dims_mm"],
+     "sources": ["https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/", "https://servodatabase.com/servo/dynamixel/xl430-w250-t", "https://robotis.us/robotis-blog/xl430-price-change-xseries-accessories"],
+     "notes": "stall 1.5 N.m and 61 rpm at 12.0 V; 1.4 N.m / 57 rpm at 11.1 V; 1.0 N.m / 47 rpm at 9 V (e-manual via search). A ROBOTIS blog chart gives 59 rpm at 12 V."},
+    {"id": "XM430-W350", "name": "ROBOTIS Dynamixel XM430-W350-T/R", "voltage_v": 12, "stall_torque_nm": 4.1, "rated_torque_nm": 1.4, "no_load_rpm": 46, "mass_kg": 0.082, "stall_current_a": 2.3,
+     "dims_mm": [28.5, 34.0, 46.5], "gear_ratio": 353.5, "assumed_fields": ["rated_torque_nm", "dims_mm"],
+     "sources": ["https://emanual.robotis.com/docs/en/dxl/x/xm430-w350", "https://www.robotshop.com/products/robotis-dynamixel-xm430-w350-r-smart-servo-actuator", "https://besomi.com/jo_en/xm430-w350-r-dynamixel-robx0052.html"],
+     "notes": "4.1 N.m stall at 12 V / 2.3 A, 46 rpm no-load, 82 g. One retailer (generationrobots.com) labels 4.8 N.m as stall; ROBOTIS table was used."},
+    {"id": "XM540-W270", "name": "ROBOTIS Dynamixel XM540-W270-T/R", "voltage_v": 12, "stall_torque_nm": 10.6, "rated_torque_nm": 3.5, "no_load_rpm": 30, "mass_kg": 0.165, "stall_current_a": 4.4,
+     "dims_mm": [33.5, 44.0, 58.5], "gear_ratio": 272.5, "assumed_fields": ["rated_torque_nm", "dims_mm"],
+     "sources": ["https://emanual.robotis.com/docs/en/dxl/x/xm540-w270", "https://www.robotshop.com/products/robotis-dynamixel-xm540-w270-r-smart-servo-actuator", "https://servodatabase.com/servo/dynamixel/xm540-w270-r"],
+     "notes": "10.6 N.m stall at 12 V / 4.4 A, 30 rpm, 165 g, 272.5:1 (retailers + ROBOTIS brochure per search summary)."},
+    {"id": "STS3215", "name": "Feetech STS3215-C018 (12 V, 30 kg.cm)", "voltage_v": 12, "stall_torque_nm": 2.94, "rated_torque_nm": 0.98, "no_load_rpm": 45, "mass_kg": 0.055, "stall_current_a": 2.7,
+     "dims_mm": [24.7, 35.0, 45.2], "gear_ratio": 345, "assumed_fields": ["gear_ratio", "dims_mm"],
+     "sources": ["https://eckstein-shop.de/Motors?mf=1602", "https://servodatabase.com/servo/feetech/st3215", "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf", "https://openelab.io/da/products/feetech-sts3215-c018-servo-12v"],
+     "notes": "30 kg.cm peak / 10 kg.cm rated at 12 V, 0.222 s/60 deg (=45 rpm), 2.7 A stall, 55 g from ONE database (servodatabase.com). Other SKUs: C001 6-8.4 V is 19.5 kg.cm at 7.4 V."},
+    {"id": "LX-16A", "name": "Hiwonder/LewanSoul LX-16A bus servo (7.4 V)", "voltage_v": 7.4, "stall_torque_nm": 1.91, "rated_torque_nm": 0.64, "no_load_rpm": 52.6, "mass_kg": 0.054, "stall_current_a": 2.7,
+     "dims_mm": [26.0, 36.0, 50.0], "gear_ratio": null, "assumed_fields": ["rated_torque_nm", "dims_mm"],
+     "sources": ["https://openelab.io/products/lx-16a-bus-servo", "https://shop.pimoroni.com/products/metal-gear-serial-servo", "https://servodatabase.com/servo/hiwonder/lx16a", "https://cdn.robotshop.com/rbm/a5e9ab51-86bc-497b-adac-003de3088fb7/9/92896585-5e83-4c7c-a663-650b81e5978b/67e9729b_lx-16a-serial-bus-servo-user-manual.pdf"],
+     "notes": "19.5 kg.cm stall at 7.4 V per user manual (17 kg.cm at 6 V), 0.19 s/60 deg at 7.4 V (one listing says 0.14), 53-54 g, 6-8.4 V, 240 deg travel in servo mode (not a full-rotation joint)."},
+    {"id": "AK60-6", "name": "CubeMars AK60-6 V1.1 KV140 (BLDC + 6:1 planetary)", "voltage_v": 24, "stall_torque_nm": 9.0, "rated_torque_nm": 3.0, "no_load_rpm": 560, "mass_kg": 0.368, "stall_current_a": 22.7,
+     "dims_mm": [39.5, 79.0, 79.0], "gear_ratio": 6, "assumed_fields": ["dims_mm (box envelope of a 79 dia x 39.5 cylinder)"],
+     "sources": ["https://uk.robotshop.com/products/cubemars-ak60-6-v11-kv140-ak-series-robotic-actuator", "https://www.cubemars.com/goods-1147-AK60+-+6+V11.html", "https://www.cubemars.com/images/file/20230703/1688352405877552.pdf"],
+     "notes": "Peak 9 N.m / rated 3 N.m, 368 g, rated speed 420 rpm, max 560 rpm; retailer-derived table (cubemars.com PDF not opened). One retailer lists 1.5 kg net weight, judged an error (24.46 N.m/kg matches 9/0.368)."},
+    {"id": "AK70-10", "name": "CubeMars AK70-10 KV100 (BLDC + 10:1 planetary)", "voltage_v": 48, "stall_torque_nm": 24.8, "rated_torque_nm": 8.3, "no_load_rpm": 310, "mass_kg": 0.521, "stall_current_a": 23.2,
+     "dims_mm": [44.0, 90.0, 90.0], "gear_ratio": 10, "assumed_fields": ["dims_mm", "no_load_rpm (rated speed used)"],
+     "sources": ["https://www.robotshop.com/products/cubemars-ak70-10-kv100-ak-series-robotic-actuator", "https://cubemars.com/goods-1031-AK70-10.html"],
+     "notes": "Peak 24.8 / rated 8.3 N.m, 521 g (a Formula-Student write-up suggests 521-621 g depending on revision), 24/48 V, rated 310 rpm at 48 V. Does not fit the humanoid envelope; listed for sizing reference only."}
+  ]
+}

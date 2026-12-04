@@ -1,0 +1,356 @@
+{
+ "id": "arm2dof-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference hand-authored by us (feasibility only). CAVEATS: (1) assembly FEA needs a bonded mesh, only available with >=2 per-part materials (PETG/PETG/PLA are spec-fixed) and touching/overlapping solids; (2) the 100 mm3 motion tolerance is spec-owned and also admits a small real collision; (3) robot link masses are replaced in scoring by the CAD mass of the solid with the same name (rod model of the declared length_mm), COM assumed at mid-length; (4) A1 is a design-independent lever model (belt of radius 250 mm), the motor is chosen as the lightest passing smart_servo member unless sizing.json names one, so the margin does not depend on the geometry; (5) support-free print is not gated (assembled compound analysed as one mesh); only watertightness; (6) tip_deflection_mm (servo compliance only) is not used; deflection comes from FEA.",
+ "derivation": {
+  "reference_metrics": {
+   "volume_mm3": 105238.6941,
+   "mass_g": 132.7183,
+   "com_x_mm": 67.722,
+   "com_y_mm": 2.8656,
+   "com_z_mm": -0.0,
+   "inertia_xx_g_mm2": 47280.9862,
+   "inertia_yy_g_mm2": 977459.6437,
+   "inertia_zz_g_mm2": 955073.2061,
+   "inertia_xy_g_mm2": -92291.0866,
+   "inertia_xz_g_mm2": 0.0,
+   "inertia_yz_g_mm2": 0.0,
+   "bbox_x_mm": 289.0,
+   "bbox_y_mm": 32.4,
+   "bbox_z_mm": 80.0,
+   "solid_count": 3.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.3601,
+   "hole_count": 2.0,
+   "min_hole_diameter_mm": 9.0,
+   "max_hole_diameter_mm": 9.0,
+   "asm_interference_mm3": 168.625,
+   "asm_min_gap_mm": 0.0,
+   "min_wall_thickness_mm": 0.4993,
+   "wall_thickness_p05_mm": 5.4823,
+   "overhang_area_mm2": 3033.4785,
+   "surface_area_mm2": 29577.3176,
+   "max_displacement_mm@LC1": 1.9091,
+   "deflection_mm@LC1": 1.9091,
+   "max_von_mises_mpa@LC1": 22.0928,
+   "fea_deflection_change_pct@LC1": 0.9352,
+   "fea_stress_growth_pct@LC1": -8.2698,
+   "safety_factor@LC1": 2.0369,
+   "safety_factor_printed@LC1": 1.1203,
+   "mesh_watertight": 1.0,
+   "degenerate_faces": 0.0,
+   "nonmanifold_edges": 0.0,
+   "open_edges": 0.0,
+   "body_count": 3.0,
+   "asmodeled_support_fraction": 0.1026,
+   "asmodeled_bed_contact_mm2": 600.0,
+   "asmodeled_longest_bridge_mm": 10.0002,
+   "layer_load_alignment": 0.0,
+   "support_fraction": 0.193,
+   "support_area_mm2": 5707.3097,
+   "support_volume_mm3": 94749.9432,
+   "longest_bridge_mm": 20.0002,
+   "bed_contact_area_mm2": 4000.0,
+   "print_height_mm": 32.4,
+   "min_feature_mm": 0.4993,
+   "min_gap_between_walls_mm": 0.1999,
+   "warp_risk": 0.7738,
+   "printable_orientation_ok": 0.0,
+   "print_time_min_est": 294.7977,
+   "filament_g_est": 66.4592,
+   "motion_max_interference_mm3@MS": 86.5509,
+   "motion_min_gap_mm@MS": 0.0,
+   "achieved_range@MS": 140.0,
+   "motion_envelope_x_mm@MS": 360.8731,
+   "motion_envelope_y_mm@MS": 20.2,
+   "motion_envelope_z_mm@MS": 401.0,
+   "tip_travel_mm@MS": 136.6602,
+   "mech_anchor_error_mm@MS": 1.0,
+   "mech_pivot_error_mm@MS": 0.0,
+   "closure_feasible_fraction@MS": 1.0,
+   "motion_max_interference_mm3@ME": 86.5509,
+   "motion_min_gap_mm@ME": 0.0,
+   "achieved_range@ME": 160.0,
+   "motion_envelope_x_mm@ME": 284.9756,
+   "motion_envelope_y_mm@ME": 20.2,
+   "motion_envelope_z_mm@ME": 186.658,
+   "tip_travel_mm@ME": 198.0178,
+   "mech_anchor_error_mm@ME": 1.0,
+   "closure_feasible_fraction@ME": 1.0,
+   "motor_torque_margin@A1": 1.6315,
+   "motor_speed_margin@A1": 19.0447,
+   "motor_thermal_ok@A1": 1.0,
+   "joint_torque_nm@P1": 0.7099,
+   "reach_mm@P1": 254.0,
+   "payload_ok@P1": 1.0,
+   "sim_peak_joint_torque_nm@P1": 0.8519,
+   "tip_deflection_mm@P1": 1.4015,
+   "sim_stable@P1": 1.0
+  },
+  "slack": "mass x1.3, deflection x1.5, safety factor x0.5; reach 254 vs 245; motor margin as per DB"
+ },
+ "reference": {
+  "id": "arm2dof-ref",
+  "name": "hand-authored 2-DOF arm",
+  "urls": [],
+  "files": [
+   "arm2dof/ref_arm2dof.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a 2-DOF planar robot arm printed in PETG/PLA, as ONE build123d Compound of exactly three labelled solids: 'base' (PETG), 'upperarm' (PETG) and 'forearm' (PLA); materials are fixed by the spec. The arm moves in the vertical XZ plane (Z up, gravity -Z); both joint axes are parallel to Y. The shoulder axis passes through the origin (0,0,0); lay the arm out along +X in the modelled (zero) pose, links stacked along Y so they cannot collide. Declare MECH with two revolute joints named 'shoulder' (parent base, child upperarm) and 'elbow' (parent upperarm, child forearm), choosing the axis sign so that positive angles raise the arm; declare the same chain with set_robot (links named like the solids, CAD solid index or mass_g+length_mm with the joint torque_max_nm; harness link masses come from the CAD solids named like the links; tip at the end of the forearm). Spec-owned checks: mechanism MS sweeps the shoulder over [-30,110] deg, ME the elbow over [-10,150] deg (both must complete with no interference; the harness allows 100 mm3 of constant overlap so press-fit pivot pins are possible); robot pose case P1 holds a 0.25 kg payload at the tip with worst-case pose reaching >= 240 mm, joint torque limit 1.4 N.m; the arm's maximum reach over your declared joint limits must be at least 245 mm; actuator case A1 sizes the shoulder servo from the smart-servo family in the motor database (size_motor A1) and needs torque margin >= 1.5. Static deflection: load case LC1 fixes the base underside and hangs 2.45 N from the outer end of the arm (extended pose); because the harness meshes touching or overlapping solids as ONE bonded body, the parts that carry each other must touch or overlap slightly (e.g. pins pressed into bores), while the print mesh stays watertight. Keep the size and mass within the limits.",
+  "material": "PETG",
+  "materials": {
+   "base": "PETG",
+   "upperarm": "PETG",
+   "forearm": "PLA"
+  },
+  "supports_allowed": true,
+  "frame_note": "Z up; arm in the XZ plane at y~0, stacked along Y. The base underside is the lowest face (fixed in LC1). Shoulder pivot at the origin.",
+  "load_cases": [
+   {
+    "id": "LC1",
+    "description": "Base underside fixed; 0.25 kg payload (2.45 N) hangs from the outer end of the arm in the extended pose",
+    "fixed": [
+     {
+      "axis": "z",
+      "side": "min",
+      "tol": 0.3
+     }
+    ],
+    "loads": [
+     {
+      "axis": "x",
+      "side": "max",
+      "tol": 1.0,
+      "force": [
+       0,
+       0,
+       -2.45
+      ]
+     }
+    ]
+   }
+  ],
+  "motion_cases": [
+   {
+    "id": "MS",
+    "joint": "shoulder",
+    "range": [
+     -30,
+     110
+    ],
+    "steps": 14,
+    "tol_mm3": 100.0,
+    "pivots": {
+     "shoulder": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "id": "ME",
+    "joint": "elbow",
+    "range": [
+     -10,
+     150
+    ],
+    "steps": 16,
+    "tol_mm3": 100.0
+   }
+  ],
+  "pose_cases": [
+   {
+    "id": "P1",
+    "payload_kg": 0.25,
+    "reach_mm": 240,
+    "torque_limit_nm": 1.4,
+    "description": "0.25 kg at the tip, worst-case sampled pose reaching >= 240 mm; joint torque limit 1.4 N.m (smart-servo class)"
+   }
+  ],
+  "actuator_cases": [
+   {
+    "id": "A1",
+    "motor": "smart_servo",
+    "load": {
+     "mass_kg": 0.35,
+     "speed_mm_s": 50,
+     "vertical": true,
+     "safety": 1.0,
+     "drive": {
+      "type": "belt",
+      "pulley_radius_mm": 250,
+      "efficiency": 1.0
+     }
+    },
+    "description": "shoulder joint holds an equivalent 0.35 kg (payload + arm) at a 250 mm lever; the harness models the lever as a belt drive of radius 250 mm"
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "exactly three solids: 'base', 'upperarm', 'forearm'",
+    "metric": "solid_count",
+    "comparator": "==",
+    "target": 3.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "shoulder turns -30..+110 deg (140 deg of travel from -30) with no interference",
+    "metric": "achieved_range@MS",
+    "comparator": ">=",
+    "target": 135.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "no interference at any step of the shoulder sweep (<= 100 mm3 press-fit allowance)",
+    "metric": "motion_max_interference_mm3@MS",
+    "comparator": "<=",
+    "target": 100.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "shoulder axis through the origin",
+    "metric": "mech_pivot_error_mm@MS",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R6",
+    "text": "elbow turns -10..+150 deg (160 deg of travel from -10) with no interference",
+    "metric": "achieved_range@ME",
+    "comparator": ">=",
+    "target": 155.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R7",
+    "text": "no interference at any step of the elbow sweep (<= 100 mm3 press-fit allowance)",
+    "metric": "motion_max_interference_mm3@ME",
+    "comparator": "<=",
+    "target": 100.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "reach (max over the declared joint limits) at least (mm)",
+    "metric": "reach_mm@P1",
+    "comparator": ">=",
+    "target": 245.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "payload held at full extension within the 1.4 N.m joint limit",
+    "metric": "payload_ok@P1",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "hold simulation stable",
+    "metric": "sim_stable@P1",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "servo torque margin at the shoulder (available / required) at least",
+    "metric": "motor_torque_margin@A1",
+    "comparator": ">=",
+    "target": 1.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "servo speed margin at least",
+    "metric": "motor_speed_margin@A1",
+    "comparator": ">=",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R13",
+    "text": "servo does not overheat",
+    "metric": "motor_thermal_ok@A1",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R14",
+    "text": "static deflection of the arm under the payload load case at most (mm)",
+    "metric": "deflection_mm@LC1",
+    "comparator": "<=",
+    "target": 2.86361,
+    "tolerance": 0
+   },
+   {
+    "id": "R15",
+    "text": "safety factor under the payload load case at least",
+    "metric": "safety_factor@LC1",
+    "comparator": ">=",
+    "target": 1.01843,
+    "tolerance": 0
+   },
+   {
+    "id": "R16",
+    "text": "FEA converged between meshes: change <= 5 %",
+    "metric": "fea_deflection_change_pct@LC1",
+    "comparator": "<=",
+    "target": 5.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R17",
+    "text": "watertight printable mesh",
+    "metric": "mesh_watertight",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R18",
+    "text": "overall length (X) <= 300 mm",
+    "metric": "bbox_x_mm",
+    "comparator": "<=",
+    "target": 300.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R19",
+    "text": "overall height (Z) <= 120 mm",
+    "metric": "bbox_z_mm",
+    "comparator": "<=",
+    "target": 120.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R20",
+    "text": "total mass at most (g)",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 172.534,
+    "tolerance": 0
+   }
+  ]
+ }
+}

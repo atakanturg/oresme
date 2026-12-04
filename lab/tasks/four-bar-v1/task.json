@@ -1,0 +1,173 @@
+{
+ "id": "four-bar-v1",
+ "discipline": "mechanical",
+ "version": 1,
+ "contamination_risk": "low",
+ "fairness_note": "Reference is hand-authored; linkage figures are closed-form (cosine law) and cross-checked against the numeric loop solve.",
+ "derivation": {
+  "analytic_swing_deg": -53.937,
+  "analytic_min_transmission_deg": 44.476,
+  "reference_metrics": {
+   "volume_mm3": 42668.8389,
+   "mass_g": 54.1894,
+   "com_x_mm": 51.9503,
+   "com_y_mm": 9.029,
+   "com_z_mm": -0.6284,
+   "inertia_xx_g_mm2": 36182.4347,
+   "inertia_yy_g_mm2": 85951.3928,
+   "inertia_zz_g_mm2": 121124.0508,
+   "inertia_xy_g_mm2": -6920.901,
+   "inertia_xz_g_mm2": -342.6504,
+   "inertia_yz_g_mm2": -2780.1969,
+   "bbox_x_mm": 140.0,
+   "bbox_y_mm": 114.2551,
+   "bbox_z_mm": 13.0,
+   "solid_count": 8.0,
+   "is_valid": 1.0,
+   "convexity_ratio": 0.3963,
+   "hole_count": 6.0,
+   "min_hole_diameter_mm": 4.2,
+   "max_hole_diameter_mm": 4.4,
+   "asm_interference_mm3": 0.0,
+   "asm_min_gap_mm": 0.1,
+   "mech_joint_count": 3.0,
+   "mech_loop_count": 1.0
+  }
+ },
+ "reference": {
+  "id": "four-bar-ref",
+  "name": "hand-authored crank-rocker",
+  "urls": [],
+  "files": [
+   "four_bar/ref_four_bar.step"
+  ]
+ },
+ "spec": {
+  "objective": "Design a planar four-bar crank-rocker linkage in PETG as ONE build123d Compound of labelled solids: 'ground' (a base plate), 'crank', 'coupler', 'rocker' and any pin hardware (pins labelled pin_*). Ground pivots are fixed: crank axis through (0,0) and rocker axis through (100,0), both along Z. Declare MECH with three revolute joints named 'crank' (parent ground, child crank, origin (0,0,0)), 'coupler' (parent crank, child coupler, origin at the crank-coupler pin) and 'rocker' (parent ground, child rocker, origin (100,0,0)), drive {'joint':'crank'}, and ONE loop {'a':'coupler','b':'rocker','point':[x,y,z]} at the coupler-rocker pin, with the CAD modelled in a closed pose. Stack the links in Z so they never collide (e.g. coupler above crank and rocker). The crank must turn a full 360 degrees; the output rocker must swing at least 50 degrees with transmission angle above 40 degrees. Use mechanism_check M1.",
+  "material": "PETG",
+  "frame_note": "Z up, mechanism in the XY plane, ground plate below the links.",
+  "motion_cases": [
+   {
+    "id": "M1",
+    "joint": "crank",
+    "output": "rocker",
+    "range": [
+     0,
+     360
+    ],
+    "steps": 12,
+    "tol_mm3": 0.5,
+    "pivots": {
+     "crank": [
+      0,
+      0,
+      0
+     ],
+     "rocker": [
+      100,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "valid solids",
+    "metric": "is_valid",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R2",
+    "text": "no static overlap between parts",
+    "metric": "asm_interference_mm3",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R3",
+    "text": "rocker swings at least 50 degrees while the crank turns 360",
+    "metric": "output_angle_range_deg@M1",
+    "comparator": ">=",
+    "target": 50.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R4",
+    "text": "transmission angle stays above 40 degrees",
+    "metric": "min_transmission_angle_deg@M1",
+    "comparator": ">=",
+    "target": 40.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R5",
+    "text": "crank turns fully: the loop closes at every crank angle",
+    "metric": "closure_feasible_fraction@M1",
+    "comparator": "==",
+    "target": 1.0,
+    "tolerance": 1e-06
+   },
+   {
+    "id": "R6",
+    "text": "no singular / locking pose",
+    "metric": "singularity_flag@M1",
+    "comparator": "==",
+    "target": 0.0,
+    "tolerance": 1e-06
+   },
+   {
+    "id": "R7",
+    "text": "links never interfere during the sweep",
+    "metric": "motion_max_interference_mm3@M1",
+    "comparator": "<=",
+    "target": 0.5,
+    "tolerance": 0
+   },
+   {
+    "id": "R8",
+    "text": "ground pivots at the specified positions",
+    "metric": "mech_pivot_error_mm@M1",
+    "comparator": "<=",
+    "target": 0.05,
+    "tolerance": 0
+   },
+   {
+    "id": "R9",
+    "text": "joint axes sit on the link geometry",
+    "metric": "mech_anchor_error_mm@M1",
+    "comparator": "<=",
+    "target": 4.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R10",
+    "text": "swept envelope width <= 170 mm",
+    "metric": "motion_envelope_x_mm@M1",
+    "comparator": "<=",
+    "target": 170.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R11",
+    "text": "swept envelope depth <= 150 mm",
+    "metric": "motion_envelope_y_mm@M1",
+    "comparator": "<=",
+    "target": 150.0,
+    "tolerance": 0
+   },
+   {
+    "id": "R12",
+    "text": "mass no more than 1.5x the reference",
+    "metric": "mass_g",
+    "comparator": "<=",
+    "target": 81.2841,
+    "tolerance": 0
+   }
+  ]
+ }
+}

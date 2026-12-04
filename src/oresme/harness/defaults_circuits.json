@@ -1,0 +1,313 @@
+{
+ "_doc": "Electronics object classes with structural must-include checklists (tools/circ_checklist.py ITEMS). Merged into defaults.json objects by load_defaults; `extend` adds a checklist to an existing class.",
+ "objects": {
+  "class_d_amp": {
+   "aliases": [
+    "class-d",
+    "class d",
+    "class-d amplifier",
+    "class d amplifier"
+   ],
+   "params": {},
+   "checklist": [
+    "has_mosfet_halfbridge",
+    "lc_filter",
+    "power_stage_decoupling",
+    "gate_series_r",
+    "gate_pulldown",
+    "input_protection",
+    "bulk_cap"
+   ],
+   "hints": [
+    "Model the switching stage (comparator vs triangle/PWM source, complementary half-bridge or DRV8871 H-bridge BTL) so the LC filter sees real PWM; fsw >= 10x the audio band; Butterworth 2nd-order LC for a load R: L = sqrt2*R/(2*pi*fc), C = 1/(sqrt2*pi*fc*R) with fc ~ 20-30 kHz.",
+    "Claim: gain or output amplitude at 1 kHz, attenuation at fsw, no DC across the speaker at zero input, inductor ripple current below its saturation (E-RATE-IND). xcheck the LC corner with 1/(2*pi*sqrt(L*C))."
+   ]
+  },
+  "usb_pd_sink": {
+   "aliases": [
+    "usb-c pd",
+    "usb pd",
+    "pd sink",
+    "power delivery sink",
+    "usb-c power delivery",
+    "usb-c pd sink"
+   ],
+   "params": {},
+   "checklist": [
+    "has_pd",
+    "input_protection",
+    "tvs_on_connectors",
+    "bulk_cap",
+    "has_regulator",
+    "power_stage_decoupling"
+   ],
+   "hints": [
+    "A PD sink needs the Type-C CC lines handled by a PD controller part (CH224K) and a rail path from VBUS: TVS above the highest negotiated voltage (e.g. 24 V standoff for 20 V), bulk cap, then the converter. Sim VBUS at the HIGHEST requested voltage (12 V or 20 V), not 5 V.",
+    "Claim output voltage at full load AND at the highest/lowest input voltage (two simulations or .step via probes.sweep), and xcheck the buck ripple: dI = (Vin-Vout)*D/(L*fsw), dV = dI/(8*fsw*C)."
+   ]
+  },
+  "battery_charger": {
+   "aliases": [
+    "battery charger",
+    "li-ion charger",
+    "lipo charger",
+    "charger board",
+    "li-ion battery charger",
+    "lithium charger"
+   ],
+   "params": {},
+   "checklist": [
+    "has_charger",
+    "input_protection",
+    "supply_monitor",
+    "shunt_in_path",
+    "bulk_cap",
+    "fuse_or_clamp"
+   ],
+   "hints": [
+    "Charger IC (MCP73831) with PROG resistor: IREG = 1000/RPROG; model the cell with Device:Battery (soc 0.1 = deep, 0.99 = full) and run at several states of charge. Claim charge current in CC phase, VBAT at termination (<= 4.2 V), input fuse/TVS.",
+    "Add a divider + sense resistor (and amplifier) to monitor battery voltage and current; overdischarge protection needs a real protector part or a comparator cutting the load below ~2.8 V per cell."
+   ]
+  },
+  "thermocouple_frontend": {
+   "aliases": [
+    "thermocouple",
+    "thermocouple front-end",
+    "cold-junction",
+    "cold junction"
+   ],
+   "params": {},
+   "checklist": [
+    "temp_sensor",
+    "rc_lowpass",
+    "has_opamp",
+    "adc_input_clamp"
+   ],
+   "hints": [
+    "Type K source is Device:Thermocouple 'K <hot degC>' referenced to the circuit temperature; cold-junction compensation is either an AD8495 (5 mV/degC, SENSE tied to OUT) or an NTC/IC sensor + amplifier. Use .temp / probes.temps [0,25,50] to prove the output does not follow the ambient.",
+    "Claim output at hot = 0 and 400 degC (both bounds) over ambient temperatures; xcheck 400 degC output against 5 mV/degC * T (~+/-0.5 % from K nonlinearity); the ADC must never exceed its rail (clamp)."
+   ]
+  },
+  "mcu_sensor_node": {
+   "aliases": [
+    "mcu sensor node",
+    "rp2040",
+    "esp32",
+    "esp8266",
+    "stm32 sensor"
+   ],
+   "params": {},
+   "checklist": [
+    "has_mcu",
+    "has_regulator",
+    "i2c_pullups",
+    "tvs_on_connectors",
+    "bulk_cap"
+   ],
+   "hints": [
+    "MCU is the PICO board part (RP2040) with 'assign' for the pin-function check; sensors BME280 (3.3 V max) and MCP9808 on the I2C bus with pull-ups to 3V3; a 5 V device needs a level shifter (BSS138 pair) - never connect 5 V to a 3.3 V pin; ESD array (USBLC6) on the USB/connector lines; LDO with the datasheet input/output caps.",
+    "Claim 3V3 rail level under load, I2C high level at the sensors, 5 V side level through the shifter; xcheck the LDO dissipation (Vin-Vout)*I against the rating."
+   ]
+  },
+  "current_loop_4_20ma": {
+   "aliases": [
+    "4-20 ma",
+    "4-20ma",
+    "4 to 20 ma",
+    "current loop",
+    "4-20 ma transmitter",
+    "loop-powered"
+   ],
+   "params": {},
+   "checklist": [
+    "reverse_polarity",
+    "fuse_or_clamp",
+    "has_opamp",
+    "rc_lowpass"
+   ],
+   "patterns": [
+    "\\b4\\s*(?:-|\u2013|to)\\s*20\\s*ma\\b"
+   ],
+   "hints": [
+    "Loop-powered: the transmitter sinks 4..20 mA from the loop supply; sim at 24 V and the loop-supply extremes (12 V / 30 V); reverse-polarity element and a clamp/TVS across the loop terminals. Claim current at 0 V and full-scale input (both bounds), compliance: lowest loop voltage that still regulates 20 mA.",
+    "xcheck I = 4 mA + Vin*16 mA/Vfull (sense resistor and gain) against the simulated loop current."
+   ]
+  },
+  "daq_frontend": {
+   "aliases": [
+    "data acquisition",
+    "anti-alias",
+    "anti-aliasing",
+    "adc driver",
+    "daq"
+   ],
+   "params": {},
+   "checklist": [
+    "rc_lowpass",
+    "has_opamp",
+    "has_adc",
+    "adc_input_clamp"
+   ],
+   "hints": [
+    "State the ADC sample rate fs (MCP3201: <= 100 ksps); an anti-alias filter must reach >= 6.02*bits dB at fs - fc or the design must say it relies on oversampling; claim the -3 dB corner (both bounds) AND the attenuation at fs-fc. Op-amp driver: swing and Ib at 0 V / full-scale; ADC input RC charge bucket (R ~ tens of ohms, C ~ 1 nF) per the ADC datasheet.",
+    "xcheck the corner: 1/(2*pi*R*C) per stage; claim the gain at DC (should be 1) and clamp diodes/series R for over-range."
+   ]
+  },
+  "pwm_led_dimmer": {
+   "aliases": [
+    "pwm led",
+    "led strip",
+    "led dimmer",
+    "pwm dimming",
+    "led dimming",
+    "pwm led driver"
+   ],
+   "params": {},
+   "checklist": [
+    "has_555_or_comparator",
+    "gate_series_r",
+    "gate_pulldown",
+    "reverse_polarity",
+    "bulk_cap"
+   ],
+   "hints": [
+    "Oscillator/comparator PWM (>= 200 Hz, ideally 1-20 kHz) driving a logic-level MOSFET (IRLZ44N) with gate resistor + pull-down; claim duty vs potentiometer position (0.1 and 0.9 wiper), LED-string current at 100 % duty (<= 1.5 A), MOSFET dissipation I^2*Rds.",
+    "Reverse-polarity / fuse on the 12 V input, bulk cap; xcheck frequency = 1/(0.693*(R1+2*R2)*C) style formulas for a 555 against the simulated frequency."
+   ]
+  },
+  "function_generator": {
+   "aliases": [
+    "function generator",
+    "555 oscillator",
+    "555 timer",
+    "555-based"
+   ],
+   "params": {},
+   "checklist": [
+    "has_555_or_comparator",
+    "bulk_cap"
+   ],
+   "hints": [
+    "555 astable: f = 1.44/((R1+2*R2)*C), duty = (R1+R2)/(R1+2*R2); triangle from an RC integrator (amplitude falls with frequency) or op-amp integrator. Claim frequency at both ends of the stated range with the pot at its limits. xcheck the formula above."
+   ]
+  },
+  "joint_driver": {
+   "aliases": [
+    "joint driver",
+    "servo driver",
+    "bldc driver",
+    "joint power stage",
+    "humanoid joint",
+    "actuator driver"
+   ],
+   "params": {},
+   "checklist": [
+    "has_mosfet_halfbridge",
+    "shunt_in_path",
+    "sense_amp",
+    "flag_output",
+    "power_stage_decoupling",
+    "gate_series_r",
+    "gate_pulldown",
+    "input_protection"
+   ],
+   "hints": [
+    "H-bridge (DRV8871/FET pair) with a LOW-SIDE shunt in the real motor-current path (not a test source), amplifier (INA180) -> comparator threshold for stall/overcurrent flag to a connector, supply bulk + ceramic, TVS on the supply, current limit (ILIM resistor).",
+    "Bench: model the motor as R + L (+ back-EMF source) and run a stall step; claim shunt-amp voltage at the stall current and the flag threshold crossing; xcheck Vsense = I*Rshunt*gain."
+   ]
+  },
+  "battery_protection": {
+   "aliases": [
+    "battery protection",
+    "pack protection",
+    "bms",
+    "over-discharge",
+    "cell protection",
+    "battery pack protection"
+   ],
+   "params": {},
+   "checklist": [
+    "fuse_or_clamp",
+    "supply_monitor",
+    "shunt_in_path"
+   ],
+   "hints": [
+    "Cell model with Device:Battery (series count, soc); fuse in series with the pack, TVS/clamp, a divider monitoring voltage into a comparator/ADC with UVLO below 2.8 V per cell, and a shunt for current. Claim the UVLO trip voltage (both bounds) and the pack-fuse current margin."
+   ]
+  },
+  "estop_watchdog": {
+   "aliases": [
+    "e-stop",
+    "estop",
+    "emergency stop",
+    "watchdog"
+   ],
+   "params": {},
+   "checklist": [
+    "estop_path",
+    "watchdog"
+   ],
+   "hints": [
+    "E-stop: a normally-closed switch in SERIES with the enable/gate-drive or relay coil, so a broken wire stops the motors; watchdog: a retriggerable timeout (555 monostable or RC + comparator) that drops the enable when the MCU stops pulsing. Claim the timeout (both bounds) and that the enable is off with no heartbeat."
+   ]
+  },
+  "power_distribution": {
+   "aliases": [
+    "brown-out",
+    "brownout",
+    "power distribution",
+    "brown out"
+   ],
+   "params": {},
+   "checklist": [
+    "has_regulator",
+    "supply_monitor",
+    "bulk_cap"
+   ],
+   "hints": [
+    "Show the 5 V and 3V3 rails with their input/output capacitors, a supervisor/comparator divider for brown-out (reset below ~2.9 V on 3V3), and the behaviour of the rail while Vin falls (temp or .dc sweep of the supply). Claim the 3V3 value at nominal and the brown-out trip voltage."
+   ]
+  },
+  "servo_bus": {
+   "aliases": [
+    "servo bus",
+    "servo power",
+    "servo power bus",
+    "12 servos",
+    "12-channel servo"
+   ],
+   "params": {},
+   "checklist": [
+    "bulk_cap",
+    "input_protection",
+    "fuse_or_clamp",
+    "soft_start"
+   ],
+   "hints": [
+    "12 hobby servos: stall ~1 A each (12 A) plus ~0.5 A typical; size the bus bulk capacitance for the step (dV = I*dt/C), fuse for the stall budget and a soft-start/inrush limit (PMOS with RC gate, or NTC) so the supply and the connector are not overstressed by charging the bulk capacitors. Claim the inrush peak current and bus droop on a 6-servo step."
+   ]
+  }
+ },
+ "extend": {
+  "motor_driver": {
+   "checklist": [
+    "has_mosfet_halfbridge",
+    "shunt_in_path",
+    "sense_amp",
+    "flag_output",
+    "bulk_cap",
+    "power_stage_decoupling",
+    "input_protection"
+   ]
+  },
+  "sensor_node": {
+   "checklist": [
+    "has_mcu",
+    "has_regulator",
+    "i2c_pullups",
+    "tvs_on_connectors",
+    "bulk_cap"
+   ]
+  }
+ }
+}

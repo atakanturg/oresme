@@ -1,0 +1,44 @@
+{
+  "id": "finger-gripper-v1",
+  "discipline": "mechanical",
+  "version": 1,
+  "contamination_risk": "low",
+  "fairness_note": "Hand-authored reference is a feasibility fixture, not a professional design. The original draft treated the pin as another printed part and asked for support-free printing; v1 instead specifies a purchased 4 mm pin and permits limited supports (<=5% aggregate) because the real pin is standard hardware and the fork geometry needs localized support. The 5 N finger load is a selected-part, fixed-root linear isotropic FEA screen only; it does not validate hinge load transfer, tendon actuation or grip force. Layer adhesion, fatigue, tendon friction, pin wear and actual material strength need physical testing. The harness printability aggregate evaluates the separated printed solids individually.",
+  "reference": {"id": "finger-gripper-ref", "name": "hand-authored articulated finger fixture", "urls": [], "files": ["finger_gripper/ref_finger_gripper.step"]},
+  "spec": {
+    "objective": "Design a compact, single-finger articulation and payload-screen demo in PETG as exactly two separate labelled printed solids: palm and finger. The finger should have a 60-70 mm X extent, an 8-14 mm Y width and a 4.2 mm nominal root bore. The pin is purchased 4 mm hardware and is not included in the printed geometry; include clearance bores in the palm ears and finger root. Do not claim a tendon drive; tendon routing is not covered by acceptance. The harness flexes joint 'flex' from 0 to 70 degrees about the Y axis through the specified hinge point. A harness-owned selected-part load case clamps only the finger root and applies 5 N downward at its fingertip; keep FEA factor of safety >= 2 and tip deflection <= 1 mm. This ideal root clamp is a static beam screening case, not a revolute-joint/contact or grasp simulation. Keep the hinge pivot within 0.5 mm of the specified point and avoid collisions throughout travel. Return separate, watertight parts that can be printed individually with supports where needed; do not print the assembled mechanism as one fused body.",
+    "material": "PETG",
+    "materials": {"palm": "PETG", "finger": "PETG"},
+    "fea_mesh_size": 1.0,
+    "supports_allowed": true,
+    "frame_note": "Z up; palm near the origin, flexing finger initially along +X and rotating upward. Hinge axis parallel to Y at (28,0,10). LC1 is an idealized, harness-applied fixed clamp of the finger's root region only; it excludes the palm and pin. It screens the printed finger beam under a fingertip payload and does not model the hinge contact.",
+    "load_cases": [{"id": "LC1", "part": "finger", "description": "Selected-part beam screen: clamp the finger root at minimum X and apply 5 N downward at the fingertip (maximum X). Palm, pin, hinge contact and tendon force are excluded.", "fixed": [{"axis": "x", "side": "min", "tol": 0.8}], "loads": [{"axis": "x", "side": "max", "tol": 0.8, "force": [0, 0, -5]}]}],
+    "motion_cases": [{"id": "FLEX", "joint": "flex", "range": [0, 70], "steps": 14, "tol_mm3": 1.0, "pivots": {"flex": [28, 0, 10]}}],
+    "manual_checks": [
+      {"text":"Fit and retain a purchased 4 mm hinge pin; verify clearance, axial retention and low-friction movement on the printed parts."},
+      {"text":"If adding tendon actuation, design and test the cable route, capstan attachment, excursion, friction and force transmission; this task has no validated tendon model."},
+      {"text":"Physically test PETG strength, layer adhesion, wear and fatigue before using the finger for a real payload or human-facing grasp."}
+    ],
+    "requirements": [
+      {"id":"R1","text":"Valid CAD solids","metric":"is_valid","comparator":"==","target":1},
+      {"id":"R2","text":"Exactly the two printed parts palm and finger","metric":"solid_count","comparator":"==","target":2},
+      {"id":"R3","text":"Finger flex travel at least 65 degrees","metric":"achieved_range@FLEX","comparator":">=","target":65},
+      {"id":"R4","text":"No collision during flex sweep","metric":"motion_max_interference_mm3@FLEX","comparator":"<=","target":1},
+      {"id":"R5","text":"Hinge axis through the specified pivot","metric":"mech_pivot_error_mm@FLEX","comparator":"<=","target":0.5},
+      {"id":"R6","text":"At least two hinge bores (palm ears and finger bore)","metric":"hole_count","comparator":">=","target":2},
+      {"id":"R7","text":"Hinge bore fits a 4 mm pin with clearance","metric":"min_hole_diameter_mm","comparator":">=","target":3.8},
+      {"id":"R8","text":"Largest bore <= 4.8 mm","metric":"max_hole_diameter_mm","comparator":"<=","target":4.8},
+      {"id":"R9","text":"Finger length in X is at least 60 mm","metric":"part_bbox_x_mm@finger","comparator":">=","target":60},
+      {"id":"R10","text":"Finger length in X is at most 70 mm","metric":"part_bbox_x_mm@finger","comparator":"<=","target":70},
+      {"id":"R11","text":"Finger width in Y is 8-14 mm","metric":"part_bbox_y_mm@finger","comparator":">=","target":8},
+      {"id":"R12","text":"Finger width in Y is 8-14 mm","metric":"part_bbox_y_mm@finger","comparator":"<=","target":14},
+      {"id":"R13","text":"Overall envelope X <= 105 mm","metric":"bbox_x_mm","comparator":"<=","target":105},
+      {"id":"R14","text":"Overall envelope Y <= 25 mm","metric":"bbox_y_mm","comparator":"<=","target":25},
+      {"id":"R15","text":"Overall envelope Z <= 25 mm","metric":"bbox_z_mm","comparator":"<=","target":25},
+      {"id":"R16","text":"Every printed part is watertight","metric":"mesh_watertight","comparator":"==","target":1},
+      {"id":"R17","text":"Combined support volume stays below 5% when the two parts are printed separately","metric":"support_fraction","comparator":"<=","target":0.05},
+      {"id":"R18","text":"At least 2x safety factor for the 5 N tip payload","metric":"safety_factor@LC1","comparator":">=","target":2},
+      {"id":"R19","text":"Tip deflection under the harness payload <= 1 mm","metric":"deflection_mm@LC1","comparator":"<=","target":1}
+    ]
+  }
+}

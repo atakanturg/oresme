@@ -1,0 +1,22 @@
+{
+ "pan_motor": {
+  "Rb": 26,
+  "hs": 15,
+  "shaft_d": 8,
+  "bearing": "608"
+ },
+ "tilt_motor": {
+  "Rb": 17,
+  "hs": 8,
+  "shaft_d": 3,
+  "bearing": "623"
+ },
+ "camera": {
+  "x": 48,
+  "y": 36,
+  "z": 34,
+  "lens_d": 24,
+  "lens_len": 22
+ },
+ "tilt_range_deg": 30
+}

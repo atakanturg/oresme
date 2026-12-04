@@ -1,0 +1,55 @@
+neutral hits 0 1 s
+  blocked left_hip_roll -15.0 [('left_foot_sole', 'right_foot', 23339.6), ('left_foot', 'right_foot', 12427.0), ('left_foot', 'right_foot_cuff', 5980.6), ('act_left_ankle_roll', 'right_foot', 4223.4), ('left_foot_sole', 'act_right_ankle_roll', 3618.5)]
+  blocked left_hip_roll 20.0 [('left_thigh', 'left_hand_palm', 480.3)]
+limit left_hip_roll [-25, 35] -> [-12.5, 17.5]
+  blocked left_hip_pitch 27.5 [('left_hiprollcap', 'left_thigh', 266.4)]
+limit left_hip_pitch [-100, 40] -> [-100.0, 25.0]
+  blocked left_knee 85.0 [('left_thigh', 'left_shank', 902.0)]
+limit left_knee [0, 100] -> [0.0, 80.0]
+limit left_ankle_pitch [-40, 40] -> [-40.0, 40.0]
+  blocked left_ankle_roll 10.0 [('left_ankle_front_plate', 'left_foot', 125.4)]
+limit left_ankle_roll [-20, 20] -> [-20.0, 7.5]
+  blocked left_shoulder_roll 40.0 [('left_shoulder_bridge', 'left_shoulder_plate', 103.4)]
+limit left_shoulder_roll [-10, 90] -> [-10.0, 35.0]
+  blocked left_shoulder_pitch 12.5 [('left_shoulder_plate', 'left_uarm', 116.7)]
+limit left_shoulder_pitch [-60, 120] -> [-60.0, 10.0]
+  blocked left_elbow 100.0 [('left_uarm', 'left_farm', 199.0)]
+limit left_elbow [0, 120] -> [0.0, 95.0]
+limit neck_yaw [-80, 80] -> [-80.0, 80.0]
+limit neck_pitch [-25, 25] -> [-25.0, 25.0]
+verify left_hip_roll -12.5 0
+verify left_hip_roll 17.5 0
+verify left_hip_roll -6.25 0
+verify left_hip_roll 8.75 0
+verify left_hip_pitch -100.0 0
+verify left_hip_pitch 25.0 0
+verify left_hip_pitch -50.0 0
+verify left_hip_pitch 12.5 0
+verify left_knee 80.0 0
+verify left_knee 40.0 0
+verify left_ankle_pitch -40.0 0
+verify left_ankle_pitch 40.0 0
+verify left_ankle_pitch -20.0 0
+verify left_ankle_pitch 20.0 0
+verify left_ankle_roll -20.0 0
+verify left_ankle_roll 7.5 0
+verify left_ankle_roll -10.0 0
+verify left_ankle_roll 3.75 0
+verify left_shoulder_roll -10.0 0
+verify left_shoulder_roll 35.0 0
+verify left_shoulder_roll -5.0 0
+verify left_shoulder_roll 17.5 0
+verify left_shoulder_pitch -60.0 0
+verify left_shoulder_pitch 10.0 0
+verify left_shoulder_pitch -30.0 0
+verify left_shoulder_pitch 5.0 0
+verify left_elbow 95.0 0
+verify left_elbow 47.5 0
+verify neck_yaw -80.0 0
+verify neck_yaw 80.0 0
+verify neck_yaw -40.0 0
+verify neck_yaw 40.0 0
+verify neck_pitch -25.0 0
+verify neck_pitch 25.0 0
+verify neck_pitch -12.5 0
+verify neck_pitch 12.5 0

@@ -1,0 +1,66 @@
+{
+ "joints": [
+  {
+   "name": "sun",
+   "type": "revolute",
+   "parent": "world",
+   "child": "sun_gear",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -720.0,
+    720.0
+   ]
+  },
+  {
+   "name": "carrier",
+   "type": "belt",
+   "parent": "world",
+   "child": "carrier_rear",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ratio": 0.25,
+   "of": "sun"
+  }
+ ],
+ "drive": {
+  "joint": "sun"
+ },
+ "loops": [],
+ "rigid": {
+  "input_shaft": "sun_gear",
+  "carrier_front_output": "carrier_rear",
+  "carrier_bearing_608": "carrier_rear",
+  "planet_1": "carrier_rear",
+  "planet_2": "carrier_rear",
+  "planet_3": "carrier_rear",
+  "planet_pin_1": "carrier_rear",
+  "planet_pin_2": "carrier_rear",
+  "planet_pin_3": "carrier_rear",
+  "planet_1_bearing_a": "carrier_rear",
+  "planet_1_bearing_b": "carrier_rear",
+  "planet_2_bearing_a": "carrier_rear",
+  "planet_2_bearing_b": "carrier_rear",
+  "planet_3_bearing_a": "carrier_rear",
+  "planet_3_bearing_b": "carrier_rear",
+  "carrier_screw_1": "carrier_rear",
+  "carrier_screw_2": "carrier_rear",
+  "carrier_screw_3": "carrier_rear"
+ }
+}

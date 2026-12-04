@@ -1,0 +1,266 @@
+{
+ "joints": [
+  {
+   "name": "crank",
+   "type": "revolute",
+   "parent": "world",
+   "child": "crankshaft",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "range": [
+    -3600.0,
+    3600.0
+   ]
+  },
+  {
+   "name": "cam",
+   "type": "belt",
+   "parent": "world",
+   "child": "camshaft",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    198.0
+   ],
+   "ratio": 0.5,
+   "of": "crank"
+  },
+  {
+   "name": "rod_1",
+   "type": "revolute",
+   "parent": "crankshaft",
+   "child": "rod_1",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -75.0,
+    0.0,
+    20.0
+   ],
+   "range": [
+    -3600.0,
+    3600.0
+   ]
+  },
+  {
+   "name": "piston_1",
+   "type": "prismatic",
+   "parent": "world",
+   "child": "piston_1",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -75.0,
+    0.0,
+    90.0
+   ],
+   "range": [
+    -200.0,
+    200.0
+   ]
+  },
+  {
+   "name": "rod_2",
+   "type": "revolute",
+   "parent": "crankshaft",
+   "child": "rod_2",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    -25.0,
+    0.0,
+    -20.0
+   ],
+   "range": [
+    -3600.0,
+    3600.0
+   ]
+  },
+  {
+   "name": "piston_2",
+   "type": "prismatic",
+   "parent": "world",
+   "child": "piston_2",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -25.0,
+    0.0,
+    50.0
+   ],
+   "range": [
+    -200.0,
+    200.0
+   ]
+  },
+  {
+   "name": "rod_3",
+   "type": "revolute",
+   "parent": "crankshaft",
+   "child": "rod_3",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    25.0,
+    0.0,
+    -20.0
+   ],
+   "range": [
+    -3600.0,
+    3600.0
+   ]
+  },
+  {
+   "name": "piston_3",
+   "type": "prismatic",
+   "parent": "world",
+   "child": "piston_3",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    25.0,
+    0.0,
+    50.0
+   ],
+   "range": [
+    -200.0,
+    200.0
+   ]
+  },
+  {
+   "name": "rod_4",
+   "type": "revolute",
+   "parent": "crankshaft",
+   "child": "rod_4",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "origin": [
+    75.0,
+    0.0,
+    20.0
+   ],
+   "range": [
+    -3600.0,
+    3600.0
+   ]
+  },
+  {
+   "name": "piston_4",
+   "type": "prismatic",
+   "parent": "world",
+   "child": "piston_4",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    75.0,
+    0.0,
+    90.0
+   ],
+   "range": [
+    -200.0,
+    200.0
+   ]
+  }
+ ],
+ "drive": {
+  "joint": "crank"
+ },
+ "loops": [
+  {
+   "a": "rod_1",
+   "b": "piston_1",
+   "point": [
+    -75.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "a": "rod_2",
+   "b": "piston_2",
+   "point": [
+    -25.0,
+    0.0,
+    50.0
+   ]
+  },
+  {
+   "a": "rod_3",
+   "b": "piston_3",
+   "point": [
+    25.0,
+    0.0,
+    50.0
+   ]
+  },
+  {
+   "a": "rod_4",
+   "b": "piston_4",
+   "point": [
+    75.0,
+    0.0,
+    90.0
+   ]
+  }
+ ],
+ "rigid": {
+  "crank_sprocket": "crankshaft",
+  "flywheel": "crankshaft",
+  "flywheel_bolt_1": "crankshaft",
+  "flywheel_bolt_2": "crankshaft",
+  "flywheel_bolt_3": "crankshaft",
+  "flywheel_bolt_4": "crankshaft",
+  "flywheel_bolt_5": "crankshaft",
+  "flywheel_bolt_6": "crankshaft",
+  "wrist_pin_1": "piston_1",
+  "ring_1_1": "piston_1",
+  "ring_1_2": "piston_1",
+  "wrist_pin_2": "piston_2",
+  "ring_2_1": "piston_2",
+  "ring_2_2": "piston_2",
+  "wrist_pin_3": "piston_3",
+  "ring_3_1": "piston_3",
+  "ring_3_2": "piston_3",
+  "wrist_pin_4": "piston_4",
+  "ring_4_1": "piston_4",
+  "ring_4_2": "piston_4",
+  "cam_sprocket": "camshaft"
+ }
+}

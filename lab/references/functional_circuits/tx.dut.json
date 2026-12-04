@@ -1,0 +1,64 @@
+{
+  "circuit": {
+    "parts": [
+      {
+        "ref": "U1",
+        "lib": "Simulation_SPICE:OPAMP",
+        "value": "LM358"
+      },
+      {
+        "ref": "Q1",
+        "lib": "Transistor_BJT:Q_NPN_EBC",
+        "value": "2N2222"
+      },
+      {
+        "ref": "RS",
+        "lib": "Device:R",
+        "value": "240",
+        "pkg": "1206"
+      },
+      {
+        "ref": "RB",
+        "lib": "Device:R",
+        "value": "1k"
+      },
+      {
+        "ref": "C1",
+        "lib": "Device:C",
+        "value": "100n"
+      }
+    ],
+    "nets": {
+      "VLOOP": [
+        "U1.3",
+        "C1.1"
+      ],
+      "GND": [
+        "U1.4",
+        "RS.2",
+        "C1.2"
+      ],
+      "CTRL": [
+        "U1.1"
+      ],
+      "SENSE": [
+        "U1.2",
+        "RS.1",
+        "Q1.1"
+      ],
+      "BASE": [
+        "U1.5",
+        "RB.1"
+      ],
+      "BASER": [
+        "RB.2",
+        "Q1.2"
+      ],
+      "COLL": [
+        "Q1.3"
+      ]
+    }
+  },
+  "analysis": [],
+  "probes": {}
+}
